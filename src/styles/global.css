@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #fbf8f2;
+  --color-ink: #1c1917;
+  --color-muted: #6b6359;
+  --color-rule: #e4ddd0;
+  --color-accent: #1d4e89;
+  --color-accent-soft: #e5ecf5;
+  --color-body: #2a2522;
+  --color-quote: #4a413a;
+  --color-code-bg: #f0ebe1;
+  --color-code-ink: #173d6b;
+  --color-card: #ffffff;
+}
+
+/* Tema escuro: o script no <head> define data-theme (preferência salva ou a do sistema). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #181613;
+  --color-ink: #ede6da;
+  --color-muted: #a39a8d;
+  --color-rule: #3a342d;
+  --color-accent: #7fa9e0;
+  --color-accent-soft: #1c2836;
+  --color-body: #d9d1c4;
+  --color-quote: #cbbfae;
+  --color-code-bg: #2a2622;
+  --color-code-ink: #a9c6ee;
+  --color-card: #211e1a;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Linha dupla clássica de jornal */
+.rule-double {
+  border-top: 3px double var(--color-ink);
+}
+
+/* ---------- Corpo do post ---------- */
+.prose-post {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.75;
+  color: var(--color-body);
+}
+.prose-post > * + * {
+  margin-top: 1.15em;
+}
+.prose-post h1,
+.prose-post h2,
+.prose-post h3,
+.prose-post h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  scroll-margin-top: 5rem;
+}
+.prose-post h1 {
+  font-size: 1.85rem;
+}
+.prose-post h2 {
+  font-size: 1.55rem;
+}
+.prose-post h2::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  background: var(--color-accent);
+  margin-bottom: 0.6rem;
+}
+.prose-post h3 {
+  font-size: 1.25rem;
+}
+.prose-post h4 {
+  font-size: 1.05rem;
+}
+.prose-post h2 + *,
+.prose-post h3 + *,
+.prose-post h4 + * {
+  margin-top: 0;
+}
+.prose-post a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.prose-post a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose-post strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.prose-post ul,
+.prose-post ol {
+  padding-left: 1.4em;
+}
+.prose-post ul {
+  list-style: disc;
+}
+.prose-post ol {
+  list-style: decimal;
+}
+.prose-post li + li {
+  margin-top: 0.35em;
+}
+.prose-post li::marker {
+  color: var(--color-accent);
+}
+.prose-post blockquote {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 0.9em 1.2em;
+  border-radius: 0 0.4em 0.4em 0;
+  color: var(--color-quote);
+  font-style: italic;
+}
+.prose-post hr {
+  border: 0;
+  text-align: center;
+  margin: 2.5em 0;
+}
+.prose-post hr::after {
+  content: "* * *";
+  letter-spacing: 0.6em;
+  color: var(--color-muted);
+}
+.prose-post code {
+  font-family: var(--font-mono);
+  background: var(--color-code-bg);
+  border-radius: 0.3em;
+  padding: 0.12em 0.4em;
+  font-size: 0.82em;
+  color: var(--color-code-ink);
+}
+.prose-post pre {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border-radius: 0.5em;
+  padding: 1.1em 1.3em;
+  overflow-x: auto;
+  border: 1px solid #2c2724;
+}
+.prose-post pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.85em;
+  color: inherit;
+}
+.prose-post img {
+  border-radius: 0.4em;
+  border: 1px solid var(--color-rule);
+  margin-inline: auto;
+}
+.prose-post table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose-post th,
+.prose-post td {
+  border-bottom: 1px solid var(--color-rule);
+  padding: 0.6em 0.8em;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-post th {
+  border-bottom: 2px solid var(--color-ink);
+  font-weight: 700;
+}
+
+/* Capitular no lide do destaque */
+.lede > p:first-child::first-letter {
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.85;
+  font-weight: 800;
+  padding: 0.08em 0.1em 0 0;
+  color: var(--color-accent);
+}
+
+/* Imagens no corpo do post: o texto alternativo vira legenda */
+.prose-post p:has(> img:only-child) {
+  margin-block: 2em;
+  text-align: center;
+}
+.prose-post img[alt]:not([alt=""]) + em,
+.prose-post p:has(> img:only-child) + p > em:only-child {
+  display: block;
+  margin-top: -1.2em;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Glossário (tooltip de termos) ---------- */
+.prose-post .gloss {
+  position: relative;
+  text-decoration: underline dotted var(--color-muted);
+  text-underline-offset: 3px;
+  cursor: help;
+  color: inherit;
+}
+.prose-post a.gloss {
+  text-decoration-color: var(--color-accent);
+}
+.prose-post .gloss::after {
+  content: attr(data-def);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.4rem);
+  z-index: 10;
+  width: max-content;
+  max-width: min(20rem, 80vw);
+  padding: 0.55em 0.8em;
+  border-radius: 0.4em;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.45;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.prose-post .gloss:hover::after,
+.prose-post .gloss:focus::after {
+  opacity: 1;
+}
+
+/* ---------- Pré-requisitos e relacionados ---------- */
+.post-links {
+  font-family: var(--font-sans);
+  border: 1px solid var(--color-rule);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-card);
+  border-radius: 0.4em;
+  padding: 1em 1.3em;
+}
+.post-links h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.post-links ul {
+  margin-top: 0.5em;
+  list-style: none;
+}
+.post-links li + li {
+  margin-top: 0.3em;
+}
+.post-links a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.post-links a:hover {
+  text-decoration: underline;
+}

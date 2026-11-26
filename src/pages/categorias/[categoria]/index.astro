@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import FeaturedSection from '../../../components/FeaturedSection.astro';
+import { getCategories, getPostsByCategory, formatCategoryName } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const categories = await getCategories();
+  return categories.map((category) => ({
+    params: { categoria: category.slug },
+  }));
+}
+
+const { categoria } = Astro.params;
+const posts = await getPostsByCategory(categoria);
+const categoryName = formatCategoryName(categoria);
+const [headline, ...rest] = posts;
+const secondary = rest.slice(0, 2);
+const others = rest.slice(2);
+---
+
+<BaseLayout title={categoryName}>
+  <header class="mb-10">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b-2 border-ink pb-3">
+      <h1 class="font-sans text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">{categoryName}</h1>
+      <p class="pb-1.5 text-sm text-muted">{posts.length} publicaç{posts.length === 1 ? 'ão' : 'ões'}</p>
+    </div>
+  </header>
+  {headline ? (
+    <>
+      <FeaturedSection headline={headline} secondary={secondary} showCategory={false} />
+      {others.length > 0 && (
+        <section>
+          <h2 class="rule-double mb-6 pt-3 font-sans text-sm font-bold uppercase tracking-widest text-ink">Mais em {categoryName}</h2>
+          <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((post) => <PostCard post={post} showCategory={false} />)}
+          </div>
+        </section>
+      )}
+    </>
+  ) : (
+    <p class="text-center text-muted">Nenhuma página nesta categoria ainda.</p>
+  )}
+</BaseLayout>
