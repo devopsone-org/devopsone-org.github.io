@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#171717"/>
-  <g transform="translate(12,12) scale(1.6667)" fill="#7fa9e0">
-    <path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 0 1 6 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/>
-  </g>
+  <title>DevOpsOne</title>
+  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="59" y2="0"><stop offset="0" stop-color="#5b8fe0"/><stop offset="1" stop-color="#9fd8f2"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="#181613"/>
+  <g transform="translate(1 9) scale(.85)"><path d="M32 32C26 16 5 16 5 32S26 48 32 32 59 16 59 32 38 48 32 32Z" fill="none" stroke="url(#g)" stroke-width="6.5" stroke-linejoin="round"/><path d="M28.12 38.45C29.70 36.71 31.04 34.56 32.00 32.00C32.96 29.44 34.30 27.29 35.88 25.55" fill="none" stroke="#181613" stroke-width="10.0"/><path d="M24.22 41.68C27.46 39.71 30.32 36.48 32.00 32.00C33.68 27.52 36.54 24.29 39.78 22.32" fill="none" stroke="url(#g)" stroke-width="6.5"/></g>
+  <circle cx="50" cy="14" r="11" fill="#fbf8f2" stroke="#181613" stroke-width="3"/><path transform="translate(46 6.9) scale(1.1)" d="M0 3 4.4 0H7.2V13H3.6V4.3L0 6.4Z" fill="#181613"/>
 </svg>
