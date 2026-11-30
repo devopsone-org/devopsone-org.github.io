@@ -1,7 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 976 976">
   <title>DevOpsOne</title>
-  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="59" y2="0"><stop offset="0" stop-color="#5b8fe0"/><stop offset="1" stop-color="#9fd8f2"/></linearGradient></defs>
-  <rect width="64" height="64" rx="14" fill="#181613"/>
-  <g transform="translate(1 9) scale(.85)"><path d="M32 32C26 16 5 16 5 32S26 48 32 32 59 16 59 32 38 48 32 32Z" fill="none" stroke="url(#g)" stroke-width="6.5" stroke-linejoin="round"/><path d="M28.12 38.45C29.70 36.71 31.04 34.56 32.00 32.00C32.96 29.44 34.30 27.29 35.88 25.55" fill="none" stroke="#181613" stroke-width="10.0"/><path d="M24.22 41.68C27.46 39.71 30.32 36.48 32.00 32.00C33.68 27.52 36.54 24.29 39.78 22.32" fill="none" stroke="url(#g)" stroke-width="6.5"/></g>
-  <circle cx="50" cy="14" r="11" fill="#fbf8f2" stroke="#181613" stroke-width="3"/><path transform="translate(46 6.9) scale(1.1)" d="M0 3 4.4 0H7.2V13H3.6V4.3L0 6.4Z" fill="#181613"/>
+  <rect x="24" y="24" width="976" height="976" rx="200" fill="#f9f6ef"/>
+  <path d="M512 512C430 420 380 368 290 368C170 368 105 440 105 512S170 656 290 656C380 656 430 604 512 512S644 368 734 368C854 368 919 440 919 512S854 656 734 656C644 656 594 604 512 512Z" fill="none" stroke="#1c1a17" stroke-width="72"/>
+  <path d="M290 368C380 368 430 420 512 512S644 656 734 656" fill="none" stroke="#f9f6ef" stroke-width="104"/>
+  <path d="M290 368C380 368 430 420 512 512S644 656 734 656" fill="none" stroke="#1c1a17" stroke-width="72"/>
+  <g stroke="#f9f6ef" stroke-width="14">
+    <circle cx="105" cy="512" r="66" fill="#1c1a17"/>
+    <circle cx="352" cy="388" r="66" fill="#1c1a17"/>
+    <circle cx="352" cy="636" r="66" fill="#1c1a17"/>
+    <circle cx="672" cy="388" r="66" fill="#1f4e8c"/>
+    <circle cx="919" cy="512" r="66" fill="#1f4e8c"/>
+    <circle cx="672" cy="636" r="66" fill="#1f4e8c"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="105" cy="512" r="20" stroke-width="12" stroke-dasharray="7.85 7.85" stroke-linecap="butt"/>
+    <circle cx="105" cy="512" r="13"/>
+    <path d="M326 372l22 12-22 12M358 400h26"/>
+    <path d="M334 638l12 15 24-34"/>
+    <path d="M884 512h20l8-22 11 44 9-22h21"/>
+    <path d="M688 646A20 20 0 1 1 682 622"/>
+    <path d="M680 610l4 14-14 3" />
+  </g>
+  <g fill="#fff"><circle cx="660" cy="401" r="11"/><circle cx="679" cy="393" r="15"/><circle cx="697" cy="403" r="9"/><rect x="646" y="402" width="60" height="10" rx="5"/></g>
 </svg>
