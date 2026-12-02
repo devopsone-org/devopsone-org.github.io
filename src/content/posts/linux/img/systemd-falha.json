@@ -1,0 +1,16 @@
+{
+  "categoria": "Linux",
+  "titulo": ["Serviço caiu?", "systemd conta tudo"],
+  "subtitulo": "status diz o quê, journalctl diz por quê.",
+  "janela": "root@srv: ~",
+  "prompt": "#",
+  "comandos": [
+    {"cmd": "systemctl status minha-api", "saida": ["× minha-api.service - API de pedidos", "     Active: failed (Result: exit-code)"], "explicacao": "Falhou e o systemd desistiu de reiniciar."},
+    {"cmd": "journalctl -u minha-api -n 3 -o cat", "saida": ["Error: Cannot find module /opt/minha-api/server.js", "minha-api.service: Main process exited, code=exited, status=1/FAILURE", "minha-api.service: Failed with result 'exit-code'."], "explicacao": "O erro real está no log da unit, não no status."},
+    {"cmd": "systemctl restart minha-api", "saida": [], "explicacao": "Corrigido o caminho do ExecStart, sobe de novo."},
+    {"cmd": "systemctl is-active minha-api", "saida": ["active"], "explicacao": "Pronto para scripts e health checks."}
+  ],
+  "segundos_por_comando": 2.4,
+  "rodape": "Mudou o arquivo da unit? systemctl daemon-reload antes.",
+  "arquivo_saida": "systemd-falha.gif"
+}

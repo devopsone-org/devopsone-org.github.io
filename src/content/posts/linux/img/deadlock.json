@@ -1,0 +1,47 @@
+{
+  "categoria": "Linux",
+  "titulo": [
+    "Deadlock: cada uma",
+    "espera pela outra"
+  ],
+  "subtitulo": "Dois locks pegos em ordens diferentes.",
+  "raias": [
+    "Thread 1",
+    "Thread 2"
+  ],
+  "estado": {
+    "rotulo": "locks em uso",
+    "inicial": "nenhum"
+  },
+  "eventos": [
+    {
+      "raia": 0,
+      "t": 1,
+      "texto": "pega o lock A",
+      "estado": "A: T1"
+    },
+    {
+      "raia": 1,
+      "t": 2,
+      "texto": "pega o lock B",
+      "estado": "A: T1, B: T2"
+    },
+    {
+      "raia": 0,
+      "t": 3,
+      "texto": "espera o B"
+    },
+    {
+      "raia": 1,
+      "t": 4,
+      "texto": "espera o A",
+      "alerta": true
+    }
+  ],
+  "conflito": {
+    "t": 4,
+    "texto": "espera circular: ninguém avança"
+  },
+  "rodape": "A saída: todas as threads pegam os locks na mesma ordem.",
+  "arquivo_saida": "deadlock.gif"
+}

@@ -1,0 +1,30 @@
+{
+  "categoria": "Linux",
+  "titulo": ["Rede fora? Teste", "de baixo para cima"],
+  "subtitulo": "Uma camada por vez, até achar a que quebrou.",
+  "janela": "ops@srv01: ~",
+  "prompt": "$",
+  "comandos": [
+    {"cmd": "ip -br addr",
+     "saida": ["lo     UNKNOWN  127.0.0.1/8",
+               "eth0   UP       10.0.2.15/24"],
+     "explicacao": "Interface UP e com IP. O host está na rede."},
+    {"cmd": "ip route",
+     "saida": ["default via 10.0.2.1 dev eth0",
+               "10.0.2.0/24 dev eth0 proto kernel"],
+     "explicacao": "Tem rota default. Sem ela, só a rede local responde."},
+    {"cmd": "ping -c1 10.0.2.1",
+     "saida": ["64 bytes from 10.0.2.1: icmp_seq=1 ttl=64 time=0.4 ms"],
+     "explicacao": "O gateway responde: a rede local está ok."},
+    {"cmd": "dig +short api.exemplo.com",
+     "saida": ["203.0.113.10"],
+     "explicacao": "O DNS resolve. Falta testar a porta, não o ping."},
+    {"cmd": "nc -vz 203.0.113.10 443",
+     "saida": ["nc: connect to 203.0.113.10 port 443 (tcp) failed:",
+               "Connection refused"],
+     "explicacao": "Achou: o host existe, mas nada escuta na 443."}
+  ],
+  "segundos_por_comando": 2.4,
+  "rodape": "link → IP → rota → gateway → DNS → porta.",
+  "arquivo_saida": "troubleshooting-rede.gif"
+}

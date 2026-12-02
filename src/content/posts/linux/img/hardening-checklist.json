@@ -1,0 +1,16 @@
+{
+  "categoria": "Linux",
+  "titulo": ["Hardening básico", "de um servidor Linux"],
+  "subtitulo": "Seis itens que reduzem a superfície de ataque.",
+  "estilo": "check",
+  "itens": [
+    {"titulo": "SSH só com chave",              "texto": "PasswordAuthentication no"},
+    {"titulo": "Sem login direto como root",    "texto": "PermitRootLogin no"},
+    {"titulo": "Só os serviços necessários",    "texto": "ss -tulpn e desabilite o resto"},
+    {"titulo": "SELinux ou AppArmor ativos",    "texto": "enforcing, nunca disabled"},
+    {"titulo": "Atualizações de segurança",     "texto": "automáticas e monitoradas"},
+    {"titulo": "Capabilities no lugar de root", "texto": "só o privilégio que o processo usa"}
+  ],
+  "rodape": "Use o CIS Benchmark como referência e teste antes.",
+  "arquivo_saida": "hardening-checklist.gif"
+}

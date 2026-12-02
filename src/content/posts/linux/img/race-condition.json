@@ -1,0 +1,47 @@
+{
+  "categoria": "Linux",
+  "titulo": [
+    "Race condition:",
+    "o depósito que sumiu"
+  ],
+  "subtitulo": "Ler, calcular e gravar não é uma operação só.",
+  "raias": [
+    "Thread 1 (+50)",
+    "Thread 2 (−20)"
+  ],
+  "estado": {
+    "rotulo": "saldo",
+    "inicial": "100"
+  },
+  "eventos": [
+    {
+      "raia": 0,
+      "t": 1,
+      "texto": "lê 100"
+    },
+    {
+      "raia": 1,
+      "t": 2,
+      "texto": "lê 100"
+    },
+    {
+      "raia": 0,
+      "t": 3,
+      "texto": "grava 150",
+      "estado": "150"
+    },
+    {
+      "raia": 1,
+      "t": 4,
+      "texto": "grava 80",
+      "estado": "80",
+      "alerta": true
+    }
+  ],
+  "conflito": {
+    "t": 2,
+    "texto": "as duas leram o mesmo valor"
+  },
+  "rodape": "Esperado: 130. Com um lock, a Thread 2 espera a 1 terminar.",
+  "arquivo_saida": "race-condition.gif"
+}

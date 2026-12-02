@@ -1,0 +1,46 @@
+{
+  "categoria": "Linux",
+  "titulo": [
+    "umask 022:",
+    "por que o arquivo nasce 644"
+  ],
+  "subtitulo": "A umask tira permissões do padrão, bit a bit.",
+  "agrupamento": 3,
+  "simbolos": "rwx",
+  "linhas": [
+    {
+      "rotulo": "Padrão",
+      "decimal": "666",
+      "bits": "110110110"
+    },
+    {
+      "rotulo": "umask",
+      "decimal": "022",
+      "bits": "000010010"
+    },
+    {
+      "rotulo": "Resultado",
+      "operacao": "AND NOT",
+      "destaque": true
+    }
+  ],
+  "faixas": [
+    {
+      "inicio": 0,
+      "fim": 2,
+      "nome": "dono"
+    },
+    {
+      "inicio": 3,
+      "fim": 5,
+      "nome": "grupo"
+    },
+    {
+      "inicio": 6,
+      "fim": 8,
+      "nome": "outros"
+    }
+  ],
+  "rodape": "Arquivos partem de 666; diretórios de 777, e viram 755.",
+  "arquivo_saida": "umask-022.gif"
+}
