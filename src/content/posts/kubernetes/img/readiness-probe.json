@@ -1,0 +1,77 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": [
+    "Readiness probe:",
+    "quem recebe tráfego"
+  ],
+  "subtitulo": "Pod que falha na readiness sai do Service, sem reiniciar.",
+  "nos": [
+    {
+      "id": "cli",
+      "nome": "Cliente",
+      "col": 0,
+      "lin": 1
+    },
+    {
+      "id": "svc",
+      "nome": "Service",
+      "col": 1,
+      "lin": 1,
+      "destaque": true,
+      "icone": "kubernetes"
+    },
+    {
+      "id": "p1",
+      "nome": "Pod A",
+      "col": 3,
+      "lin": 0,
+      "detalhe": "Ready 1/1"
+    },
+    {
+      "id": "p2",
+      "nome": "Pod B",
+      "col": 3,
+      "lin": 1,
+      "detalhe": "Ready 1/1"
+    },
+    {
+      "id": "p3",
+      "nome": "Pod C",
+      "col": 1,
+      "lin": 2,
+      "detalhe": "/ready → 503"
+    }
+  ],
+  "ligacoes": [
+    {
+      "de": "cli",
+      "para": "svc"
+    },
+    {
+      "de": "svc",
+      "para": "p1"
+    },
+    {
+      "de": "svc",
+      "para": "p2"
+    },
+    {
+      "de": "svc",
+      "para": "p3",
+      "tipo": "bloqueado"
+    }
+  ],
+  "grupos": [
+    {
+      "nome": "Cluster",
+      "nos": [
+        "svc",
+        "p1",
+        "p2",
+        "p3"
+      ]
+    }
+  ],
+  "rodape": "Liveness reinicia. Readiness só tira do balanceamento.",
+  "arquivo_saida": "readiness-probe.gif"
+}

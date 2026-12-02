@@ -1,0 +1,98 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": [
+    "Ingress: um IP,",
+    "várias aplicações"
+  ],
+  "subtitulo": "O controller lê as regras e roteia por host e path.",
+  "nos": [
+    {
+      "id": "cli",
+      "nome": "Cliente",
+      "col": 0,
+      "lin": 1,
+      "detalhe": "HTTPS"
+    },
+    {
+      "id": "lb",
+      "nome": "LoadBalancer",
+      "col": 1,
+      "lin": 1,
+      "detalhe": "1 IP público"
+    },
+    {
+      "id": "ing",
+      "nome": "Ingress",
+      "col": 2,
+      "lin": 1,
+      "detalhe": "L7 · TLS",
+      "destaque": true
+    },
+    {
+      "id": "sa",
+      "nome": "Service web",
+      "col": 3,
+      "lin": 0
+    },
+    {
+      "id": "pa",
+      "nome": "Pods web",
+      "col": 4,
+      "lin": 0
+    },
+    {
+      "id": "sb",
+      "nome": "Service api",
+      "col": 3,
+      "lin": 2
+    },
+    {
+      "id": "pb",
+      "nome": "Pods api",
+      "col": 4,
+      "lin": 2
+    }
+  ],
+  "ligacoes": [
+    {
+      "de": "cli",
+      "para": "lb"
+    },
+    {
+      "de": "lb",
+      "para": "ing"
+    },
+    {
+      "de": "ing",
+      "para": "sa",
+      "rotulo": "/"
+    },
+    {
+      "de": "ing",
+      "para": "sb",
+      "rotulo": "/api"
+    },
+    {
+      "de": "sa",
+      "para": "pa"
+    },
+    {
+      "de": "sb",
+      "para": "pb"
+    }
+  ],
+  "grupos": [
+    {
+      "nome": "Cluster",
+      "nos": [
+        "ing",
+        "sa",
+        "pa",
+        "sb",
+        "pb"
+      ]
+    }
+  ],
+  "rodape": "Sem Ingress Controller, o recurso Ingress não faz nada.",
+  "arquivo_saida": "ingress-roteamento.gif"
+}

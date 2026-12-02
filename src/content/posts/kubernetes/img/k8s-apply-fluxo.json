@@ -1,0 +1,25 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["O que acontece", "num kubectl apply"],
+  "subtitulo": "Todos falam com o API Server. Ninguém fala entre si.",
+  "etapas": [
+    {"nome": "kubectl",            "descricao": "você, com o YAML",        "detalhe": "apply"},
+    {"nome": "API Server",         "descricao": "autentica e valida",      "detalhe": ":6443"},
+    {"nome": "etcd",               "descricao": "guarda o estado",         "detalhe": ":2379"},
+    {"nome": "Controller Manager", "descricao": "Deployment → ReplicaSet", "detalhe": "watch"},
+    {"nome": "Scheduler",          "descricao": "escolhe o nó",            "detalhe": "watch"},
+    {"nome": "kubelet",            "descricao": "roda o Pod no nó",        "detalhe": "containerd"}
+  ],
+  "passos": [
+    {"tipo": "ida",   "de": 0, "para": 1, "texto": "O kubectl envia o Deployment para o API Server."},
+    {"tipo": "ida",   "de": 1, "para": 2, "texto": "O API Server valida e grava o objeto no etcd."},
+    {"tipo": "ida",   "de": 1, "para": 3, "texto": "O controller vê o Deployment novo e cria o ReplicaSet e os Pods."},
+    {"tipo": "ida",   "de": 1, "para": 4, "texto": "O Scheduler vê Pods sem nó e escolhe um para cada."},
+    {"tipo": "ida",   "de": 1, "para": 5, "texto": "O kubelet do nó escolhido vê o Pod e pede ao runtime para rodar."},
+    {"tipo": "volta", "de": 5, "para": 1, "texto": "O kubelet reporta o status de volta: Running."}
+  ],
+  "legenda": {"ida": "comando e watch", "volta": "status"},
+  "segundos_por_passo": 1.1,
+  "pausa_final_segundos": 1.0,
+  "arquivo_saida": "k8s-apply-fluxo.gif"
+}

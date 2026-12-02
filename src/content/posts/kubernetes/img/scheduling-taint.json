@@ -1,0 +1,21 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["Scheduler: onde", "o Pod pode rodar"],
+  "subtitulo": "Affinity atrai, taint repele. O que sobra é pontuado.",
+  "nos": [
+    {"id": "pod",  "nome": "Pod web",         "col": 0, "lin": 1, "detalhe": "quer disk=ssd"},
+    {"id": "sch",  "nome": "Scheduler",       "col": 1, "lin": 1, "destaque": true, "icone": "kubernetes"},
+    {"id": "na",   "nome": "node-a",          "col": 3, "lin": 1, "detalhe": "disk=ssd"},
+    {"id": "nb",   "nome": "node-b · hdd",    "col": 1, "lin": 0},
+    {"id": "ng",   "nome": "node-gpu · taint", "col": 1, "lin": 2}
+  ],
+  "ligacoes": [
+    {"de": "pod", "para": "sch"},
+    {"de": "sch", "para": "na"},
+    {"de": "sch", "para": "nb", "tipo": "bloqueado"},
+    {"de": "sch", "para": "ng", "tipo": "bloqueado"}
+  ],
+  "grupos": [{"nome": "Cluster", "nos": ["sch", "na", "nb", "ng"]}],
+  "rodape": "Toleration só permite. Quem direciona é a affinity.",
+  "arquivo_saida": "scheduling-taint.gif"
+}

@@ -1,0 +1,76 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": [
+    "kubelet: três",
+    "tomadas padrão"
+  ],
+  "subtitulo": "CRI roda, CNI conecta, CSI guarda.",
+  "nos": [
+    {
+      "id": "api",
+      "nome": "API Server",
+      "col": 0,
+      "lin": 1
+    },
+    {
+      "id": "kl",
+      "nome": "kubelet",
+      "col": 1,
+      "lin": 1,
+      "destaque": true,
+      "icone": "kubernetes"
+    },
+    {
+      "id": "cri",
+      "nome": "CRI · containerd",
+      "col": 3,
+      "lin": 0,
+      "detalhe": "ou CRI-O"
+    },
+    {
+      "id": "cni",
+      "nome": "CNI · Cilium",
+      "col": 3,
+      "lin": 1,
+      "detalhe": "ou Calico, Flannel"
+    },
+    {
+      "id": "csi",
+      "nome": "CSI · driver",
+      "col": 3,
+      "lin": 2,
+      "detalhe": "EBS, Ceph, NFS"
+    }
+  ],
+  "ligacoes": [
+    {
+      "de": "api",
+      "para": "kl"
+    },
+    {
+      "de": "kl",
+      "para": "cri"
+    },
+    {
+      "de": "kl",
+      "para": "cni"
+    },
+    {
+      "de": "kl",
+      "para": "csi"
+    }
+  ],
+  "grupos": [
+    {
+      "nome": "Nó",
+      "nos": [
+        "kl",
+        "cri",
+        "cni",
+        "csi"
+      ]
+    }
+  ],
+  "rodape": "Troque a implementação, mantenha os manifests.",
+  "arquivo_saida": "kubelet-interfaces.gif"
+}

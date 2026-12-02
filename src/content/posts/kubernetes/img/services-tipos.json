@@ -1,0 +1,25 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["Services: cada tipo", "se apoia no anterior"],
+  "subtitulo": "LoadBalancer usa NodePort, que usa ClusterIP.",
+  "nos": [
+    {"id": "cli", "nome": "Cliente",      "col": 0, "lin": 1},
+    {"id": "lb",  "nome": "LoadBalancer", "col": 1, "lin": 1, "detalhe": "IP público"},
+    {"id": "np",  "nome": "NodePort",     "col": 2, "lin": 1, "detalhe": ":30080"},
+    {"id": "svc", "nome": "ClusterIP",    "col": 3, "lin": 1, "detalhe": "10.96.0.12", "destaque": true, "icone": "kubernetes"},
+    {"id": "p1",  "nome": "Pod",          "col": 4, "lin": 0, "detalhe": "10.244.1.5"},
+    {"id": "p2",  "nome": "Pod",          "col": 4, "lin": 1, "detalhe": "10.244.2.8"},
+    {"id": "p3",  "nome": "Pod",          "col": 4, "lin": 2, "detalhe": "10.244.3.2"}
+  ],
+  "ligacoes": [
+    {"de": "cli", "para": "lb"},
+    {"de": "lb",  "para": "np"},
+    {"de": "np",  "para": "svc"},
+    {"de": "svc", "para": "p1"},
+    {"de": "svc", "para": "p2"},
+    {"de": "svc", "para": "p3"}
+  ],
+  "grupos": [{"nome": "Cluster", "nos": ["np", "svc", "p1", "p2", "p3"]}],
+  "rodape": "O IP do Pod muda. O do Service, não.",
+  "arquivo_saida": "services-tipos.gif"
+}

@@ -1,0 +1,15 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["OOMKilled: quando o", "limit de memória age"],
+  "subtitulo": "Memória não se estica como CPU: passou do limit, o kernel mata.",
+  "janela": "dev@lab: ~",
+  "prompt": "$",
+  "comandos": [
+    {"cmd": "kubectl apply -f memhog.yaml", "saida": ["pod/memhog created"], "explicacao": "Limit de 128Mi para um processo que só aloca."},
+    {"cmd": "kubectl get pod memhog", "saida": ["NAME     READY   STATUS      RESTARTS   AGE", "memhog   0/1     OOMKilled   0          7s"], "explicacao": "Em segundos o cgroup estoura e o kernel mata o processo."},
+    {"cmd": "kubectl describe pod memhog | grep -A2 State:", "saida": ["    State:          Terminated", "      Reason:       OOMKilled", "      Exit Code:    137"], "explicacao": "137 = 128 + 9: morto por SIGKILL. O Reason confirma o motivo."}
+  ],
+  "segundos_por_comando": 2.6,
+  "rodape": "Limit de memória é teto. Request é o que o scheduler reserva.",
+  "arquivo_saida": "oomkilled.gif"
+}
