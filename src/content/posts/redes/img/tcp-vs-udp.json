@@ -1,0 +1,17 @@
+{
+  "categoria": "Redes",
+  "titulo": ["TCP vs UDP"],
+  "subtitulo": "Confiabilidade de um lado, simplicidade do outro.",
+  "esquerda": {"nome": "TCP", "sub": "orientado a conexão"},
+  "direita":  {"nome": "UDP", "sub": "datagramas soltos"},
+  "linhas": [
+    {"criterio": "Início",        "esquerda": "handshake de 3 vias", "direita": "envia direto",       "vencedor": "direita"},
+    {"criterio": "Entrega",       "esquerda": "ACK e retransmissão", "direita": "sem garantia",       "vencedor": "esquerda"},
+    {"criterio": "Ordem",         "esquerda": "garantida",           "direita": "não garantida",      "vencedor": "esquerda"},
+    {"criterio": "Cabeçalho",     "esquerda": "20 a 60 bytes",       "direita": "8 bytes",            "vencedor": "direita"},
+    {"criterio": "Congestionamento", "esquerda": "controla sozinho", "direita": "fica com a aplicação"},
+    {"criterio": "Usos",          "esquerda": "HTTP/1.1, HTTP/2, SSH", "direita": "DNS, VoIP, QUIC"}
+  ],
+  "rodape": "O HTTP/3 roda sobre UDP e refaz a confiabilidade no QUIC.",
+  "arquivo_saida": "tcp-vs-udp.gif"
+}

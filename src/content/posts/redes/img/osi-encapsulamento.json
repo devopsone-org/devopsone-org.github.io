@@ -1,0 +1,17 @@
+{
+  "categoria": "Redes",
+  "titulo": ["OSI: o que cada", "camada acrescenta"],
+  "subtitulo": "Ao descer a pilha, o dado ganha um cabeçalho por camada.",
+  "camadas": [
+    {"nome": "Aplicação",    "descricao": "o que o usuário usa",      "detalhe": "HTTP · DNS · SSH"},
+    {"nome": "Apresentação", "descricao": "formato e criptografia",   "detalhe": "TLS · JSON"},
+    {"nome": "Sessão",       "descricao": "abre e mantém o diálogo",  "detalhe": "sessões"},
+    {"nome": "Transporte",   "descricao": "portas · vira segmento",   "detalhe": "TCP · UDP"},
+    {"nome": "Rede",         "descricao": "IP · vira pacote",         "detalhe": "roteador"},
+    {"nome": "Enlace",       "descricao": "MAC · vira quadro",        "detalhe": "switch"},
+    {"nome": "Física",       "descricao": "vira bits no meio",        "detalhe": "cabo · fibra · Wi-Fi"}
+  ],
+  "destaque": "cima_para_baixo",
+  "rodape": "No destino, cada camada tira o seu cabeçalho e entrega acima.",
+  "arquivo_saida": "osi-encapsulamento.gif"
+}

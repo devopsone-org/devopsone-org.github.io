@@ -1,0 +1,16 @@
+{
+  "categoria": "Redes",
+  "titulo": ["TLS 1.3: uma ida e", "volta e está cifrado"],
+  "subtitulo": "O cliente já manda a chave no primeiro pacote.",
+  "participantes": ["Navegador", "Servidor TLS", "Aplicação"],
+  "mensagens": [
+    {"de": 0, "para": 1, "texto": "ClientHello + key share", "rtt": 1},
+    {"de": 1, "para": 0, "texto": "ServerHello + certificado", "cifrada": true},
+    {"de": 0, "para": 1, "texto": "Finished + GET /login", "cifrada": true, "rtt": 2},
+    {"de": 1, "para": 2, "texto": "GET /login (HTTP puro)"},
+    {"de": 2, "para": 1, "texto": "200 OK"},
+    {"de": 1, "para": 0, "texto": "200 OK", "cifrada": true}
+  ],
+  "rodape": "No TLS 1.2 eram duas idas e voltas antes do GET.",
+  "arquivo_saida": "tls13-sequencia.gif"
+}

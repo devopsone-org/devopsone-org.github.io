@@ -1,0 +1,41 @@
+{
+  "categoria": "Redes",
+  "titulo": [
+    "/26 em binário:",
+    "onde a rede acaba"
+  ],
+  "subtitulo": "A máscara separa os bits de rede dos de host.",
+  "agrupamento": 8,
+  "linhas": [
+    {
+      "rotulo": "IP",
+      "decimal": "192.168.10.70",
+      "bits": "11000000101010000000101001000110"
+    },
+    {
+      "rotulo": "Máscara",
+      "decimal": "255.255.255.192",
+      "bits": "11111111111111111111111111000000"
+    },
+    {
+      "rotulo": "Rede",
+      "operacao": "AND",
+      "destaque": true
+    }
+  ],
+  "faixas": [
+    {
+      "inicio": 0,
+      "fim": 25,
+      "nome": "rede"
+    },
+    {
+      "inicio": 26,
+      "fim": 31,
+      "nome": "host",
+      "alerta": true
+    }
+  ],
+  "rodape": "6 bits de host: 64 endereços, 62 utilizáveis.",
+  "arquivo_saida": "subnet-26-bits.gif"
+}

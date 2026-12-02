@@ -1,0 +1,26 @@
+{
+  "categoria": "Redes",
+  "titulo": ["Como o DNS acha", "o IP de um nome"],
+  "subtitulo": "O resolver faz as perguntas. Você só espera a resposta.",
+  "etapas": [
+    {"nome": "Cliente",      "descricao": "stub resolver do SO",   "detalhe": "cache local"},
+    {"nome": "Resolver",     "descricao": "recursivo, com cache",  "detalhe": ":53"},
+    {"nome": "Root",         "descricao": "topo da hierarquia",    "detalhe": "."},
+    {"nome": "TLD",          "descricao": "servidores do .com",    "detalhe": ".com"},
+    {"nome": "Autoritativo", "descricao": "dono da zona",          "detalhe": "exemplo.com"}
+  ],
+  "passos": [
+    {"tipo": "ida",   "de": 0, "para": 1, "texto": "O cliente pergunta ao resolver: qual o IP de www.exemplo.com?"},
+    {"tipo": "ida",   "de": 1, "para": 2, "texto": "Sem nada em cache, o resolver começa pelo root."},
+    {"tipo": "volta", "de": 2, "para": 1, "texto": "O root não sabe o IP, mas indica os servidores do .com."},
+    {"tipo": "ida",   "de": 1, "para": 3, "texto": "O resolver repete a pergunta ao TLD .com."},
+    {"tipo": "volta", "de": 3, "para": 1, "texto": "O TLD indica os servidores NS de exemplo.com."},
+    {"tipo": "ida",   "de": 1, "para": 4, "texto": "O resolver pergunta a quem tem autoridade sobre a zona."},
+    {"tipo": "volta", "de": 4, "para": 1, "texto": "Resposta oficial: registro A 203.0.113.10, TTL 300."},
+    {"tipo": "volta", "de": 1, "para": 0, "texto": "O resolver guarda em cache pelo TTL e responde ao cliente."}
+  ],
+  "legenda": {"ida": "consulta", "volta": "resposta"},
+  "segundos_por_passo": 1.0,
+  "pausa_final_segundos": 1.0,
+  "arquivo_saida": "dns-resolucao.gif"
+}

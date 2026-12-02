@@ -1,0 +1,18 @@
+{
+  "categoria": "Redes",
+  "titulo": ["TCP: três mensagens", "para abrir, quatro para fechar"],
+  "subtitulo": "Antes do primeiro byte útil, uma ida e volta inteira.",
+  "participantes": ["Cliente", "Servidor"],
+  "mensagens": [
+    {"de": 0, "para": 1, "texto": "SYN (seq = x)", "rtt": 1},
+    {"de": 1, "para": 0, "texto": "SYN-ACK (seq = y, ack = x+1)"},
+    {"de": 0, "para": 1, "texto": "ACK + GET /", "rtt": 2},
+    {"de": 1, "para": 0, "texto": "200 OK"},
+    {"de": 0, "para": 1, "texto": "FIN"},
+    {"de": 1, "para": 0, "texto": "ACK"},
+    {"de": 1, "para": 0, "texto": "FIN"},
+    {"de": 0, "para": 1, "texto": "ACK: cliente em TIME_WAIT"}
+  ],
+  "rodape": "Quem fecha primeiro espera em TIME_WAIT antes de liberar a porta.",
+  "arquivo_saida": "tcp-handshake.gif"
+}
