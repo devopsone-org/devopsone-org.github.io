@@ -1,0 +1,14 @@
+{
+  "categoria": "SRE",
+  "titulo": ["Seu SLO de 99,9%", "em minutos"],
+  "subtitulo": "O error budget transforma uma porcentagem em tempo.",
+  "numero": {"valor": 43.2, "decimais": 1, "sufixo": "min", "rotulo": "de falha permitida em 30 dias com SLO de 99,9%."},
+  "barra": {"rotulo": "Error budget consumido no mês", "valor": 62, "alerta": 80, "rotulo_alerta": "congelar releases"},
+  "itens": [
+    {"valor": "7h12",     "rotulo": "com 99%"},
+    {"valor": "43 min",   "rotulo": "com 99,9%"},
+    {"valor": "4min19s",  "rotulo": "com 99,99%"}
+  ],
+  "rodape": "Cada nove a mais custa bem mais que o anterior.",
+  "arquivo_saida": "slo-error-budget.gif"
+}

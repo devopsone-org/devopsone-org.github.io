@@ -1,0 +1,60 @@
+{
+  "categoria": "Resiliência",
+  "titulo": [
+    "Circuit breaker:",
+    "três estados"
+  ],
+  "subtitulo": "Parar de chamar quem está doente.",
+  "estados": [
+    {
+      "id": "closed",
+      "nome": "CLOSED",
+      "detalhe": "chamadas passam"
+    },
+    {
+      "id": "open",
+      "nome": "OPEN",
+      "detalhe": "falha rápida",
+      "alerta": true
+    },
+    {
+      "id": "half",
+      "nome": "HALF-OPEN",
+      "detalhe": "1 chamada de teste"
+    }
+  ],
+  "transicoes": [
+    {
+      "de": "closed",
+      "para": "open",
+      "evento": "5 timeouts",
+      "falha": true
+    },
+    {
+      "de": "open",
+      "para": "half",
+      "evento": "após 30 s"
+    },
+    {
+      "de": "half",
+      "para": "closed",
+      "evento": "teste ok"
+    },
+    {
+      "de": "half",
+      "para": "open",
+      "evento": "teste falhou",
+      "falha": true
+    }
+  ],
+  "roteiro": [
+    "closed",
+    "open",
+    "half",
+    "open",
+    "half",
+    "closed"
+  ],
+  "rodape": "O breaker não conserta a dependência; ele dá tempo a ela.",
+  "arquivo_saida": "circuit-breaker-estados.gif"
+}

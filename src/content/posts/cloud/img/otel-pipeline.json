@@ -1,0 +1,24 @@
+{
+  "categoria": "Observabilidade",
+  "titulo": ["Métricas, logs e traces", "num só pipeline"],
+  "subtitulo": "A app instrumenta uma vez; o Collector distribui.",
+  "nos": [
+    {"id": "app",  "nome": "App", "col": 0, "lin": 1, "icone": "opentelemetry", "detalhe": "SDK OTel"},
+    {"id": "col",  "nome": "OTel Collector", "col": 1, "lin": 1, "destaque": true, "icone": "opentelemetry"},
+    {"id": "prom", "nome": "Prometheus", "col": 2, "lin": 0, "icone": "prometheus", "detalhe": "métricas"},
+    {"id": "loki", "nome": "Loki", "col": 2, "lin": 1, "detalhe": "logs"},
+    {"id": "tempo","nome": "Tempo", "col": 2, "lin": 2, "detalhe": "traces"},
+    {"id": "graf", "nome": "Grafana", "col": 3, "lin": 1, "icone": "grafana"}
+  ],
+  "ligacoes": [
+    {"de": "app", "para": "col"},
+    {"de": "col", "para": "prom"},
+    {"de": "col", "para": "loki"},
+    {"de": "col", "para": "tempo"},
+    {"de": "prom", "para": "graf"},
+    {"de": "loki", "para": "graf"},
+    {"de": "tempo", "para": "graf"}
+  ],
+  "rodape": "O trace_id liga o log ao trace e o exemplar liga a métrica ao trace.",
+  "arquivo_saida": "otel-pipeline.gif"
+}

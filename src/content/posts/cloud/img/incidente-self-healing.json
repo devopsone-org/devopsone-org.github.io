@@ -1,0 +1,15 @@
+{
+  "categoria": "SRE",
+  "titulo": ["Quando o self-healing", "esconde o incidente"],
+  "subtitulo": "Reiniciar resolve agora. Só o registro resolve de vez.",
+  "estilo": "tempo",
+  "itens": [
+    {"marcador": "14:02", "titulo": "Alerta: 8% de respostas 5xx",        "texto": "SLO de disponibilidade em risco", "alerta": true},
+    {"marcador": "14:03", "titulo": "Liveness falha 3 vezes",             "texto": "o kubelet reinicia o container"},
+    {"marcador": "14:04", "titulo": "Erros caem para 0,2%",               "texto": "parece resolvido"},
+    {"marcador": "14:06", "titulo": "Incidente registrado mesmo assim",   "texto": "SEV-2, quem detectou, desde quando"},
+    {"marcador": "16:40", "titulo": "Os erros voltam",                    "texto": "vazamento de memória a cada 2h", "alerta": true},
+    {"marcador": "D+2",   "titulo": "Postmortem blameless",               "texto": "correção do leak e alerta de memória"}
+  ],
+  "arquivo_saida": "incidente-self-healing.gif"
+}
