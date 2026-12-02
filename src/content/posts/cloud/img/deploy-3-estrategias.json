@@ -1,0 +1,65 @@
+{
+  "categoria": "Cloud",
+  "titulo": [
+    "Rolling, blue-green",
+    "ou canary?"
+  ],
+  "subtitulo": "O que muda é o raio de impacto e a velocidade do rollback.",
+  "colunas": [
+    "Rolling",
+    "Blue-green",
+    "Canary"
+  ],
+  "linhas": [
+    {
+      "criterio": "Infra extra",
+      "valores": [
+        "quase nenhuma",
+        "o dobro",
+        "pouca"
+      ],
+      "vencedor": 0
+    },
+    {
+      "criterio": "Raio de impacto",
+      "valores": [
+        "cresce aos poucos",
+        "todos de uma vez",
+        "só a fatia"
+      ],
+      "vencedor": 2
+    },
+    {
+      "criterio": "Rollback",
+      "valores": [
+        "minutos",
+        "segundos",
+        "segundos"
+      ],
+      "vencedor": [
+        1,
+        2
+      ]
+    },
+    {
+      "criterio": "Versões juntas",
+      "valores": [
+        "sim, misturadas",
+        "não: troca única",
+        "sim, por peso"
+      ],
+      "vencedor": 1
+    },
+    {
+      "criterio": "Complexidade",
+      "valores": [
+        "baixa, padrão do K8s",
+        "média",
+        "alta: métricas e rotas"
+      ],
+      "vencedor": 0
+    }
+  ],
+  "rodape": "Canary sem métricas por versão é rollout às cegas.",
+  "arquivo_saida": "deploy-3-estrategias.gif"
+}

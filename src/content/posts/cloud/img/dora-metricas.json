@@ -1,0 +1,15 @@
+{
+  "categoria": "DevOps",
+  "titulo": ["DORA: velocidade e", "estabilidade juntas"],
+  "subtitulo": "Times de elite são rápidos e quebram pouco.",
+  "numero": {"valor": 47, "decimais": 0, "sufixo": "min", "rotulo": "do commit à produção (lead time for changes)"},
+  "barra": {"rotulo": "Change failure rate: deploys que causam falha", "valor": 4, "maximo": 30, "alerta": 15, "rotulo_alerta": "acima de 15%: investigar"},
+  "itens": [
+    {"valor": "várias/dia", "rotulo": "frequência de deploy"},
+    {"valor": "47 min", "rotulo": "lead time"},
+    {"valor": "4%", "rotulo": "falha por mudança"},
+    {"valor": "< 1 h", "rotulo": "recuperação"}
+  ],
+  "rodape": "Meça o time e o sistema, nunca as pessoas.",
+  "arquivo_saida": "dora-metricas.gif"
+}

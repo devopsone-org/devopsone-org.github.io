@@ -1,0 +1,64 @@
+{
+  "categoria": "Cloud",
+  "titulo": [
+    "12-factor app",
+    "em um quadro"
+  ],
+  "subtitulo": "Doze regras para apps que rodam bem em containers.",
+  "colunas": 4,
+  "legenda_destaque": "mais violado",
+  "cartoes": [
+    {
+      "titulo": "Codebase",
+      "texto": "um repo, vários deploys"
+    },
+    {
+      "titulo": "Dependências",
+      "texto": "declaradas e isoladas"
+    },
+    {
+      "titulo": "Config",
+      "texto": "no ambiente, não no código",
+      "destaque": true
+    },
+    {
+      "titulo": "Serviços de apoio",
+      "texto": "banco e fila são recursos anexados"
+    },
+    {
+      "titulo": "Build, release, run",
+      "texto": "etapas separadas"
+    },
+    {
+      "titulo": "Processos",
+      "texto": "sem estado, nada compartilhado"
+    },
+    {
+      "titulo": "Port binding",
+      "texto": "o app expõe a própria porta"
+    },
+    {
+      "titulo": "Concorrência",
+      "texto": "escala com mais processos"
+    },
+    {
+      "titulo": "Descartabilidade",
+      "texto": "sobe rápido, para limpo"
+    },
+    {
+      "titulo": "Paridade dev/prod",
+      "texto": "ambientes parecidos"
+    },
+    {
+      "titulo": "Logs",
+      "texto": "fluxo de eventos no stdout",
+      "destaque": true
+    },
+    {
+      "titulo": "Processos admin",
+      "texto": "tarefas pontuais, mesmo código"
+    }
+  ],
+  "rodape": "Config e logs são os fatores mais violados.",
+  "arquivo_saida": "doze-fatores.gif"
+}

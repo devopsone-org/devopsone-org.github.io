@@ -1,0 +1,18 @@
+{
+  "categoria": "Deploy",
+  "titulo": ["Canary: 10% do", "tráfego testa a v2"],
+  "subtitulo": "Erro subiu? Volta. Tudo certo? Aumenta a fatia.",
+  "nos": [
+    {"id": "usr", "nome": "Usuários",     "col": 0, "lin": 1},
+    {"id": "lb",  "nome": "Ingress",      "col": 1, "lin": 1, "destaque": true, "detalhe": "divide por peso"},
+    {"id": "v1",  "nome": "v1 · estável", "col": 3, "lin": 0, "detalhe": "90% das req."},
+    {"id": "v2",  "nome": "v2 · canary",  "col": 3, "lin": 2, "detalhe": "10% das req."}
+  ],
+  "ligacoes": [
+    {"de": "usr", "para": "lb"},
+    {"de": "lb",  "para": "v1", "rotulo": "90%"},
+    {"de": "lb",  "para": "v2", "rotulo": "10%"}
+  ],
+  "rodape": "Sem métricas, canary é só um rollout às cegas.",
+  "arquivo_saida": "canary-deploy.gif"
+}

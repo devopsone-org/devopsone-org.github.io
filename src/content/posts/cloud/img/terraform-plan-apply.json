@@ -1,0 +1,16 @@
+{
+  "categoria": "Cloud",
+  "titulo": ["Terraform: leia o plan", "antes do apply"],
+  "subtitulo": "O plan diz o que vai mudar. O apply só executa.",
+  "janela": "dev@lab: ~/infra",
+  "prompt": "$",
+  "comandos": [
+    {"cmd": "terraform init", "saida": ["Terraform has been successfully initialized!"], "explicacao": "Baixa os providers e prepara o backend do state."},
+    {"cmd": "terraform plan", "saida": ["  # local_file.config will be created", "Plan: 1 to add, 0 to change, 0 to destroy."], "explicacao": "Compara o código com o state e mostra a diferença."},
+    {"cmd": "terraform apply", "saida": ["Apply complete! Resources: 1 added, 0 changed, 0 destroyed.", "arquivo = \"./app-dev.conf\""], "explicacao": "Executa o plano e grava o novo state."},
+    {"cmd": "terraform plan", "saida": ["  # local_file.config must be replaced", "Plan: 1 to add, 0 to change, 1 to destroy."], "explicacao": "Mudou um atributo imutável: destruir e recriar. Leia antes de aplicar."}
+  ],
+  "segundos_por_comando": 2.4,
+  "rodape": "No CI, o plan vai no PR; o apply roda depois do merge.",
+  "arquivo_saida": "terraform-plan-apply.gif"
+}
