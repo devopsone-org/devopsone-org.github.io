@@ -1,0 +1,16 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["Rolling update:", "um Pod de cada vez"],
+  "subtitulo": "maxSurge: 1 e maxUnavailable: 0, com 2 réplicas.",
+  "raias": ["ReplicaSet v1", "ReplicaSet v2"],
+  "estado": {"rotulo": "Pods prontos v1/v2", "inicial": "2/0"},
+  "eventos": [
+    {"raia": 1, "t": 1, "texto": "v2-a sobe e fica Ready", "estado": "2/1"},
+    {"raia": 0, "t": 2, "texto": "remove v1-a", "estado": "1/1"},
+    {"raia": 1, "t": 3, "texto": "v2-b sobe e fica Ready", "estado": "1/2"},
+    {"raia": 0, "t": 4, "texto": "remove v1-b", "estado": "0/2"}
+  ],
+  "conflito": {"t": 1, "texto": "v1 e v2 atendendo juntas"},
+  "rodape": "Nunca menos de 2 prontos. Sem readiness probe, o Ready mente.",
+  "arquivo_saida": "rolling-update.gif"
+}

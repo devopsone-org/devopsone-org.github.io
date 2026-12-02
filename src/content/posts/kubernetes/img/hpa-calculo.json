@@ -1,0 +1,14 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["HPA: quantas", "réplicas agora?"],
+  "subtitulo": "A conta é simples: proporção entre uso atual e alvo.",
+  "numero": {"valor": 6, "decimais": 0, "sufixo": "réplicas", "rotulo": "= arredonda para cima (3 × 140% ÷ 70%)"},
+  "barra": {"rotulo": "CPU média, em % do request", "valor": 140, "maximo": 200, "alerta": 70, "rotulo_alerta": "alvo do HPA: 70%"},
+  "itens": [
+    {"valor": "3 → 6",  "rotulo": "réplicas"},
+    {"valor": "70%",    "rotulo": "alvo de CPU"},
+    {"valor": "2 a 10", "rotulo": "min e max"}
+  ],
+  "rodape": "Sem requests de CPU, o HPA não tem com o que comparar.",
+  "arquivo_saida": "hpa-calculo.gif"
+}

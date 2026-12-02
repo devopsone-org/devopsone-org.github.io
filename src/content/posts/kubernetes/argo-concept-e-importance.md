@@ -2,49 +2,147 @@
 title: "Conceito de Argo CD"
 description: "O que é o Argo CD e seu valor no deploy de aplicações no Kubernetes."
 date: 2026-09-27
-updatedDate: 2026-09-28
-cover: https://i0.wp.com/blog.mocsolucoes.com.br/wp-content/uploads/2023/03/Argo-CD-Kubernete.jpg?resize=728%2C380&ssl=1
-coverAlt: "Fonte: Imagem tirada do site blog.mocsolucoes.com.br"
+updatedDate: 2026-12-02
 prerequisites: [kubernetes/deployments-e-replicasets, ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [kubernetes/helm-pacotes-e-templates, cloud/cicd-estrategias-blue-green-canary-rolling]
 ---
 
+![Animação passo a passo do GitOps: você faz merge de um PR que muda a imagem para v1.5; o Argo CD lê o Git, vê que o cluster ainda roda v1.4 e marca OutOfSync; com auto-sync aplica a diferença; quando alguém escala na mão, ele detecta o drift e desfaz a mudança](./img/gitops-argocd.gif)
 
-## Conceito: O que é?
+## Em 30 segundos
 
-O Argo CD é uma aplicação que é implementada como kubernetes controller, que orquestra os componentes do kubernetes por meio da sincronização de um repositório que centraliza esses manifestos com .yaml(s). 
+- O **Argo CD** é um controller que roda dentro do cluster e faz o estado do Kubernetes ficar igual ao que está num repositório Git.
+- Isso é **GitOps**: o Git é a fonte da verdade, e o deploy acontece por pull, de dentro do cluster, e não por um pipeline empurrando `kubectl apply`.
+- Qualquer diferença entre o Git e o cluster vira `OutOfSync`. Com **self-heal**, mudanças feitas na mão são desfeitas sozinhas.
 
+## O que é
 
+O Argo CD é uma aplicação que roda no Kubernetes como um conjunto de controllers. Ele observa repositórios Git com manifestos e compara continuamente o que está declarado lá com o que está rodando no cluster. A unidade de trabalho é a `Application`, que liga uma origem (repositório, caminho, revisão) a um destino (cluster e namespace):
 
-## Importancia: Qual o seu valor?
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/argoproj/argocd-example-apps.git
+    targetRevision: HEAD
+    path: guestbook
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: guestbook
+  syncPolicy:
+    automated:
+      prune: true      # apaga do cluster o que foi removido do Git
+      selfHeal: true   # desfaz mudanças feitas fora do Git
+    syncOptions:
+      - CreateNamespace=true
+```
 
-O Argo CD segue o padrão GitOps de usar repositórios Git como a fonte da verdade (*source of truth*) para definir o estado desejado da aplicação. Os manifestos do Kubernetes podem ser especificados de várias maneiras:
+Os manifestos podem vir em vários formatos: YAML puro, Kustomize, Helm charts, Jsonnet ou plugins próprios.
 
-* Aplicações Kustomize
-* Helm charts
-* Arquivos Jsonnet
-* Diretório simples com manifestos YAML/JSON
-* Qualquer ferramenta de gerenciamento de configuração personalizada, desde que configurada como um plugin de gerenciamento de configuração
+## Por que GitOps
 
-Qualquer alterção no repositorio, dessincroniza o yaml do componente que esta rodando o kubernetes com uma marcação `OutOfSync`.
+Num pipeline tradicional, o CI tem credenciais do cluster e executa `kubectl apply` ou `helm upgrade`. No GitOps com Argo CD, o fluxo se inverte:
 
+| | Pipeline empurrando (push) | GitOps (pull) |
+|---|---|---|
+| Quem aplica no cluster | o CI, de fora | o Argo CD, de dentro |
+| Credencial do cluster no CI | sim | não |
+| Mudança manual no cluster | fica lá, ninguém percebe | vira `OutOfSync` ou é desfeita |
+| Rollback | rodar o pipeline antigo | `git revert` |
+| Auditoria | logs do CI | histórico do Git |
 
-## Recursos: O que dar pra fazer?
+O CI continua existindo: ele testa, constrói a imagem e atualiza a tag no repositório de manifestos. O que muda é que ele não toca mais no cluster.
 
-* Implantação automatizada de aplicações em ambientes de destino especificados
-* Suporte a múltiplas ferramentas de gerenciamento de configurações/templates (Kustomize, Helm, Jsonnet, plain-YAML puro)
-* Capacidade de gerenciar e fazer a implantação (deploy) em múltiplos clusters
-* Integração com SSO (OIDC, OAuth2, LDAP, SAML 2.0, GitHub, GitLab, Microsoft, LinkedIn)
-* Multilocação (Multi-tenancy) e políticas baseadas em funções (RBAC) para autorização
-* Reversão (Rollback/Roll-anywhere) para qualquer configuração de aplicação com commit no repositório Git
-* Análise de integridade (health status) dos recursos da aplicação
-* Detecção e visualização automatizadas de desvios de configuração (configuration drift)
-* Sincronização manual ou automática de aplicações para o estado desejado
-* Interface Web (Web UI) que fornece uma visão em tempo real da atividade da aplicação
-* CLI para automação e integração de CI (Integração Contínua)
-* Integração via Webhook (GitHub, BitBucket, GitLab)
-* Tokens de acesso para automação
-* Hooks de PreSync, Sync e PostSync para suportar implantações (rollouts) complexas de aplicações (ex: atualizações *blue/green* e *canary*)
-* Trilhas de auditoria para eventos de aplicações e chamadas de API
-* Métricas do Prometheus
-* Substituição de parâmetros (overrides) para sobrescrever parâmetros do Helm no Git
+## Os dois estados de uma Application
+
+- **Sync status**: o cluster bate com o Git? `Synced` ou `OutOfSync`.
+- **Health status**: os recursos estão funcionando? `Healthy`, `Progressing`, `Degraded` ou `Missing`. Um Deployment só é `Healthy` quando o rollout termina.
+
+Uma Application pode estar `Synced` e `Degraded` ao mesmo tempo: o cluster tem exatamente o que o Git pede, mas o que o Git pede não funciona (uma imagem que não existe, por exemplo).
+
+## O que mais ele faz
+
+- Deploy em vários clusters a partir de uma única instância, e `ApplicationSet` para gerar Applications por cluster, ambiente ou diretório.
+- Hooks de `PreSync`, `Sync` e `PostSync` (migração de banco antes do deploy, testes depois).
+- Integração com SSO (OIDC, LDAP, SAML) e RBAC por projeto, para cada time ver e sincronizar só as suas aplicações.
+- Interface web com a árvore de recursos de cada aplicação, diffs e histórico de syncs.
+- Métricas para Prometheus e notificações (Slack, e-mail) em mudança de estado.
+- Para canary e blue/green com análise automática, o projeto irmão **Argo Rollouts**.
+
+## Na prática: Argo CD no kind
+
+Precisa de [kind](https://kind.sigs.k8s.io/) e `kubectl`:
+
+```bash
+kind create cluster --name lab
+kubectl create namespace argocd
+kubectl apply -n argocd --server-side \
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl -n argocd rollout status deploy/argocd-repo-server
+```
+
+Salve a `Application` do início do post como `app.yaml` e aplique:
+
+```console
+$ kubectl apply -f app.yaml
+$ kubectl -n argocd get application guestbook
+NAME        SYNC STATUS   HEALTH STATUS
+guestbook   Synced        Healthy
+
+$ kubectl -n guestbook get deploy
+NAME           READY   UP-TO-DATE   AVAILABLE
+guestbook-ui   1/1     1            1
+```
+
+Agora simule alguém "resolvendo" um problema direto no cluster:
+
+```console
+$ kubectl -n guestbook scale deploy guestbook-ui --replicas=5
+deployment.apps/guestbook-ui scaled
+
+$ kubectl -n guestbook get deploy guestbook-ui -o jsonpath='{.spec.replicas}'
+1
+```
+
+Em menos de dois segundos, o self-heal voltou para 1 réplica, porque é isso que está no Git. Para mudar de verdade, a mudança precisa ir para o repositório.
+
+Para abrir a interface web:
+
+```bash
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d
+kubectl -n argocd port-forward svc/argocd-server 8080:443
+```
+
+Acesse `https://localhost:8080` com o usuário `admin`. Para limpar: `kind delete cluster --name lab`.
+
+## Quando dá errado
+
+| Sintoma | Causa provável | Como confirmar |
+|---|---|---|
+| Application sempre `OutOfSync` sem ninguém mexer | campo preenchido pelo cluster (por exemplo, `replicas` gerenciado por HPA) | veja o diff na UI; use `ignoreDifferences` |
+| `Synced` mas `Degraded` | o manifesto aplicado não funciona | eventos dos Pods, health de cada recurso |
+| `ComparisonError` ou falha no repo | URL, branch ou credencial do repositório | `kubectl -n argocd describe application` |
+| recurso apagado do Git continua no cluster | `prune` desligado | ative `prune: true` com cuidado |
+| hotfix manual sumiu | self-heal ligado | faça a correção no Git |
+
+## Teste seu entendimento
+
+<details>
+<summary>Com Argo CD, o pipeline de CI ainda precisa de credenciais do cluster?</summary>
+<p>Não. O CI só atualiza o repositório de manifestos. Quem aplica no cluster é o Argo CD, de dentro dele, usando as próprias permissões.</p>
+</details>
+
+<details>
+<summary>Um Deployment está com HPA e o Argo CD vive marcando <code>OutOfSync</code>. Por quê?</summary>
+<p>O HPA muda <code>spec.replicas</code> e o Git declara outro valor. A solução é tirar <code>replicas</code> do manifesto ou configurar <code>ignoreDifferences</code> para esse campo.</p>
+</details>
+
+<details>
+<summary>Como se faz rollback numa aplicação gerenciada por GitOps?</summary>
+<p>Com <code>git revert</code> do commit que causou o problema. O Argo CD detecta a mudança e sincroniza o cluster de volta. Um rollback feito direto no cluster seria desfeito pelo self-heal.</p>
+</details>

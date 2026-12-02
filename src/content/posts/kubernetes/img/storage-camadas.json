@@ -1,0 +1,16 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["Do Pod ao disco:", "as camadas do storage"],
+  "subtitulo": "Quem pede não precisa saber quem entrega.",
+  "camadas": [
+    {"nome": "Pod",          "descricao": "monta o volume em /data",  "detalhe": "volumeMounts"},
+    {"nome": "PVC",          "descricao": "o pedido: 10Gi, RWO",      "detalhe": "namespace do app"},
+    {"nome": "PV",           "descricao": "o volume real, vinculado", "detalhe": "cluster"},
+    {"nome": "StorageClass", "descricao": "como criar o disco",       "detalhe": "gp3 · local-path"},
+    {"nome": "Driver CSI",   "descricao": "fala com o storage",       "detalhe": "ebs.csi.aws.com"},
+    {"nome": "Disco",        "descricao": "onde os bytes moram",      "detalhe": "EBS · NFS · Ceph"}
+  ],
+  "destaque": "cima_para_baixo",
+  "rodape": "O Pod morre. O PVC e o disco continuam.",
+  "arquivo_saida": "storage-camadas.gif"
+}

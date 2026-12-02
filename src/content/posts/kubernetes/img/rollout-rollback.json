@@ -1,0 +1,46 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": [
+    "Rolling update e",
+    "rollback em 4 comandos"
+  ],
+  "subtitulo": "Cada versão é um ReplicaSet. Voltar é só escalar o antigo.",
+  "janela": "dev@lab: ~",
+  "prompt": "$",
+  "comandos": [
+    {
+      "cmd": "kubectl set image deploy/web nginx=nginx:1.28",
+      "saida": [
+        "deployment.apps/web image updated"
+      ],
+      "explicacao": "Mudou o template: o Deployment cria um ReplicaSet novo."
+    },
+    {
+      "cmd": "kubectl rollout status deploy/web",
+      "saida": [
+        "Waiting... 2 out of 3 new replicas have been updated...",
+        "deployment \"web\" successfully rolled out"
+      ],
+      "explicacao": "Sobe um Pod novo, derruba um antigo, e repete."
+    },
+    {
+      "cmd": "kubectl get rs",
+      "saida": [
+        "NAME             DESIRED   CURRENT   READY",
+        "web-6cfd89b7c8   3         3         3",
+        "web-d8594cd77    0         0         0"
+      ],
+      "explicacao": "O ReplicaSet antigo fica com 0 réplicas, pronto para voltar."
+    },
+    {
+      "cmd": "kubectl rollout undo deploy/web",
+      "saida": [
+        "deployment.apps/web rolled back"
+      ],
+      "explicacao": "O rollback reescala o ReplicaSet anterior em segundos."
+    }
+  ],
+  "segundos_por_comando": 2.4,
+  "rodape": "Sem downtime: maxUnavailable: 0 e readiness probe.",
+  "arquivo_saida": "rollout-rollback.gif"
+}

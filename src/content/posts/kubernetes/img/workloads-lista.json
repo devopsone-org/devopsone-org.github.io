@@ -1,0 +1,15 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["Qual controller usar", "para cada carga"],
+  "subtitulo": "Deployment é o padrão. Os outros resolvem o que ele não resolve.",
+  "estilo": "numero",
+  "itens": [
+    {"titulo": "Deployment",  "texto": "Pods intercambiáveis: web, APIs"},
+    {"titulo": "StatefulSet", "texto": "nome e disco fixos: db-0, db-1, db-2"},
+    {"titulo": "DaemonSet",   "texto": "um Pod por nó: logs, métricas, CNI"},
+    {"titulo": "Job",         "texto": "roda até terminar: migração, lote"},
+    {"titulo": "CronJob",     "texto": "um Job no horário: backup às 3h"}
+  ],
+  "rodape": "Job e CronJob precisam ser idempotentes.",
+  "arquivo_saida": "workloads-lista.gif"
+}

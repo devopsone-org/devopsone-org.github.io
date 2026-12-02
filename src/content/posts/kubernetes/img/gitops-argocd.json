@@ -1,0 +1,23 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["GitOps com Argo CD:", "o Git manda"],
+  "subtitulo": "O cluster converge para o que está no repositório.",
+  "etapas": [
+    {"nome": "Você",    "descricao": "PR e merge",            "detalhe": "git push"},
+    {"nome": "Git",     "descricao": "fonte da verdade",      "detalhe": "image: v1.5"},
+    {"nome": "Argo CD", "descricao": "compara e sincroniza",  "detalhe": "controller"},
+    {"nome": "Cluster", "descricao": "estado real",           "detalhe": "image: v1.4"}
+  ],
+  "passos": [
+    {"tipo": "ida",   "de": 0, "para": 1, "texto": "Você muda a imagem para v1.5 num PR e faz o merge."},
+    {"tipo": "ida",   "de": 1, "para": 2, "texto": "O Argo CD lê o repositório: o Git diz v1.5."},
+    {"tipo": "volta", "de": 3, "para": 2, "texto": "O cluster roda v1.4. Status: OutOfSync."},
+    {"tipo": "ida",   "de": 2, "para": 3, "texto": "Com auto-sync, ele aplica a diferença no cluster."},
+    {"tipo": "volta", "de": 3, "para": 2, "texto": "Alguém roda kubectl scale na mão: drift detectado."},
+    {"tipo": "ida",   "de": 2, "para": 3, "texto": "Self-heal: o Argo desfaz a mudança em segundos."}
+  ],
+  "legenda": {"ida": "estado desejado", "volta": "estado real"},
+  "segundos_por_passo": 1.1,
+  "pausa_final_segundos": 1.0,
+  "arquivo_saida": "gitops-argocd.gif"
+}
