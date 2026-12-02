@@ -4,7 +4,16 @@ description: "Como escolher o modelo de branches (GitFlow ou Trunk-Based) e nume
 date: 2026-10-17
 prerequisites: [ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [ci-cd/pipeline-com-github-actions, cloud/cicd-estrategias-blue-green-canary-rolling]
+updatedDate: 2026-12-01
 ---
+
+![Grafo de Git animado: a main começa na tag v1.4.0; uma branch curta feat/checkout nasce e volta no mesmo dia; a main recebe a tag v1.5.0; depois uma branch fix/timeout volta para a main com a tag v1.5.1](./img/trunk-based-semver.gif)
+
+## Em 30 segundos
+
+- **GitFlow** organiza o trabalho em branches longas (`main`, `develop`) e serve bem a quem lança versões numeradas e mantém mais de uma em paralelo.
+- **Trunk-Based** integra tudo na `main` várias vezes ao dia, com branches de horas e feature flags. Combina com deploy contínuo.
+- **SemVer** dá significado ao número da versão: `MAJOR` quebra, `MINOR` adiciona, `PATCH` corrige.
 
 ## Por que o modelo de branches importa
 
@@ -13,6 +22,8 @@ A forma como a equipe organiza as branches impacta diretamente a produtividade, 
 ## GitFlow
 
 Pensado para projetos com ciclos de release bem definidos e equipes maiores.
+
+![Grafo de Git animado do GitFlow: a develop nasce da main na v1.1.0; a feature/upload sai da develop e volta para ela; a release/1.2.0 sai da develop, recebe uma correção e entra na main com a tag v1.2.0, voltando também para a develop; depois um hotfix/1.2.1 sai da main, entra nela com a tag v1.2.1 e é integrado à develop](./img/gitflow-fluxo.gif)
 
 **Branches de longa duração:**
 
@@ -92,3 +103,79 @@ Ao subir o MAJOR, MINOR e PATCH voltam a 0; ao subir o MINOR, o PATCH volta a 0.
 ## Juntando tudo no pipeline
 
 No GitFlow, a branch de `release/*` é onde a versão é fechada: o merge na `main` recebe uma tag SemVer (`v1.2.0`). Nos dois modelos, vale **automatizar a geração da versão e da tag** no pipeline (por exemplo, a partir de Conventional Commits), para que o número da versão seja consequência do que mudou, e não uma decisão manual sujeita a erro.
+
+Com Conventional Commits, o mapeamento é direto:
+
+![Diagrama animado: a partir da última tag v1.4.2, um commit fix: timeout leva à v1.4.3 (PATCH), um feat: cupom leva à v1.5.0 (MINOR) e um feat!: remove /v1 leva à v2.0.0 (MAJOR, quebra a API); commits docs:, chore: e refactor: não geram release](./img/semver-proxima-versao.gif)
+
+| Commit | Exemplo | Versão |
+|---|---|---|
+| `fix:` | `fix: timeout no pagamento` | PATCH (`1.5.0 → 1.5.1`) |
+| `feat:` | `feat: checkout em uma página` | MINOR (`1.4.0 → 1.5.0`) |
+| `feat!:` ou rodapé `BREAKING CHANGE:` | `feat!: remove a API v1` | MAJOR (`1.5.1 → 2.0.0`) |
+| `docs:`, `chore:`, `refactor:` | `docs: atualiza o README` | nenhuma release |
+
+Ferramentas como semantic-release e release-please leem o histórico desde a última tag, calculam a próxima versão, geram o changelog e criam a tag no pipeline.
+
+## Na prática: Trunk-Based com tags SemVer
+
+O GIF do topo, reproduzido num repositório vazio. Rode num diretório temporário:
+
+```bash
+git init -b main lab-trunk && cd lab-trunk
+git commit --allow-empty -m "feat: carrinho"
+git tag -a v1.4.0 -m "v1.4.0"
+
+git switch -c feat/checkout                 # branch curta, de horas
+git commit --allow-empty -m "feat: checkout atrás de feature flag"
+git switch main
+git commit --allow-empty -m "docs: readme"  # outra pessoa integrou nesse meio tempo
+
+git merge --no-ff feat/checkout -m "Merge feat/checkout"
+git branch -d feat/checkout                 # branch curta morre no merge
+git tag -a v1.5.0 -m "v1.5.0"               # feat → MINOR
+```
+
+O histórico mostra a branch que viveu pouco e voltou:
+
+```console
+$ git log --oneline --graph --decorate
+*   4c1e9a2 (HEAD -> main, tag: v1.5.0) Merge feat/checkout
+|\
+| * 8b7f3d0 feat: checkout atrás de feature flag
+* | e2a915c docs: readme
+|/
+* 1d0c6b4 (tag: v1.4.0) feat: carrinho
+
+$ git describe --tags
+v1.5.0
+```
+
+Os hashes vão ser outros na sua máquina. O `git describe` é útil no pipeline: num commit depois da tag, ele devolve algo como `v1.5.0-3-g8b7f3d0` (três commits depois da `v1.5.0`), um bom identificador para builds que ainda não são release.
+
+## Quando dá errado
+
+| Sintoma | Causa provável | O que fazer |
+|---|---|---|
+| merge da feature com dezenas de conflitos | branch viveu semanas longe da base | branches menores; integrar a base nela todo dia |
+| `develop` e `main` divergiram no GitFlow | hotfix entrou na `main` e não voltou para a `develop` | todo hotfix vai para as duas |
+| a `main` quebra várias vezes por semana no Trunk-Based | testes insuficientes para a frequência de integração | pipeline obrigatório antes do merge e feature flags |
+| versão `1.4.2` com mudança que quebra clientes | SemVer decidido à mão | gerar a versão a partir dos commits |
+| alguém refez a tag `v1.5.0` em outro commit | tag tratada como mutável | proteger tags no Git hosting; versão lançada não muda |
+
+## Teste seu entendimento
+
+<details>
+<summary>Desde a <code>v2.3.1</code> entraram um <code>fix:</code> e um <code>feat:</code>. Qual a próxima versão?</summary>
+<p><code>v2.4.0</code>. O maior tipo de mudança decide: houve funcionalidade nova compatível, então sobe o MINOR e o PATCH volta a zero.</p>
+</details>
+
+<details>
+<summary>No Trunk-Based, como entregar uma funcionalidade que leva três semanas sem manter uma branch longa?</summary>
+<p>Integrando em pedaços pequenos na <code>main</code>, desligados por uma feature flag. O código vai para produção, mas o usuário só vê a funcionalidade quando a flag for ligada.</p>
+</details>
+
+<details>
+<summary>Em <code>1.0.0-rc.1</code> e <code>1.0.0+build.42</code>, o que significam o <code>-</code> e o <code>+</code>?</summary>
+<p>O <code>-</code> marca uma pré-release, que vem antes da <code>1.0.0</code> na ordem. O <code>+</code> só anexa metadados de build e é ignorado na comparação de versões.</p>
+</details>

@@ -1,0 +1,20 @@
+{
+  "categoria": "Git",
+  "titulo": ["Trunk-Based", "com SemVer"],
+  "subtitulo": "Branches que vivem horas e tags que contam o que mudou.",
+  "branches": [
+    {"nome": "main"},
+    {"nome": "feat/checkout"},
+    {"nome": "fix/timeout"}
+  ],
+  "commits": [
+    {"branch": "main", "tag": "v1.4.0", "texto": "A main está sempre pronta para ir para produção."},
+    {"branch": "feat/checkout", "de": "main", "texto": "A feature nasce numa branch curta, de horas."},
+    {"branch": "main", "texto": "Enquanto isso, outros devs integram na main."},
+    {"branch": "main", "merge": "feat/checkout", "texto": "Volta no mesmo dia, escondida atrás de uma feature flag."},
+    {"branch": "main", "tag": "v1.5.0", "texto": "Funcionalidade nova e compatível: sobe o MINOR."},
+    {"branch": "fix/timeout", "de": "main", "texto": "Um bug aparece e ganha uma branch de correção."},
+    {"branch": "main", "merge": "fix/timeout", "tag": "v1.5.1", "texto": "Correção compatível: sobe só o PATCH."}
+  ],
+  "arquivo_saida": "trunk-based-semver.gif"
+}

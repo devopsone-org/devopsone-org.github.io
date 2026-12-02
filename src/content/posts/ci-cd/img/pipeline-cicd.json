@@ -1,0 +1,26 @@
+{
+  "categoria": "CI/CD",
+  "titulo": ["Do commit à produção,", "falhando cedo"],
+  "subtitulo": "As etapas baratas vêm primeiro. O artefato é um só.",
+  "etapas": [
+    {"nome": "Commit",       "descricao": "push na main",           "detalhe": "git"},
+    {"nome": "Lint e testes", "descricao": "fail fast, em minutos",  "detalhe": "CI"},
+    {"nome": "Build",        "descricao": "imagem imutável",        "detalhe": "app:1.4.2"},
+    {"nome": "Segurança",    "descricao": "SAST, SCA, secrets",     "detalhe": "gates"},
+    {"nome": "Staging",      "descricao": "o mesmo artefato",       "detalhe": "app:1.4.2"},
+    {"nome": "Produção",     "descricao": "manual ou automático",   "detalhe": "app:1.4.2"}
+  ],
+  "passos": [
+    {"tipo": "ida",   "de": 0, "para": 1, "texto": "O push dispara o pipeline."},
+    {"tipo": "volta", "de": 1, "para": 0, "texto": "Um teste falhou: o dev sabe em minutos."},
+    {"tipo": "ida",   "de": 0, "para": 1, "texto": "Corrigido, lint e testes passam."},
+    {"tipo": "ida",   "de": 1, "para": 2, "texto": "O build gera a imagem uma única vez."},
+    {"tipo": "ida",   "de": 2, "para": 3, "texto": "Os gates de segurança analisam código e dependências."},
+    {"tipo": "ida",   "de": 3, "para": 4, "texto": "A mesma imagem sobe em staging."},
+    {"tipo": "ida",   "de": 4, "para": 5, "texto": "Delivery: alguém aprova. Deployment: vai sozinho."}
+  ],
+  "legenda": {"ida": "avança", "volta": "feedback"},
+  "segundos_por_passo": 1.0,
+  "pausa_final_segundos": 1.0,
+  "arquivo_saida": "pipeline-cicd.gif"
+}

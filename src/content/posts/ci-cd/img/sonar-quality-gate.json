@@ -1,0 +1,14 @@
+{
+  "categoria": "CI/CD",
+  "titulo": ["Quality Gate:", "o pipeline para aqui"],
+  "subtitulo": "As condições valem para o código novo, não para o legado.",
+  "numero": {"valor": 2, "decimais": 0, "sufixo": "condições", "rotulo": "falharam no Quality Gate. Status: FAILED."},
+  "barra": {"rotulo": "Duplicação no código novo", "valor": 6, "maximo": 10, "alerta": 3, "rotulo_alerta": "máximo: 3%"},
+  "itens": [
+    {"valor": "74%", "rotulo": "cobertura (mín. 80%)"},
+    {"valor": "6%", "rotulo": "duplicação (máx. 3%)"},
+    {"valor": "0",   "rotulo": "vulnerabilidades novas"}
+  ],
+  "rodape": "Gate sem bloqueio é só um relatório que ninguém lê.",
+  "arquivo_saida": "sonar-quality-gate.gif"
+}

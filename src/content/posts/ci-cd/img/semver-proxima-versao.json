@@ -1,0 +1,24 @@
+{
+  "categoria": "Git",
+  "titulo": ["SemVer: o commit", "decide a versão"],
+  "subtitulo": "Com Conventional Commits, ninguém escolhe o número na mão.",
+  "nos": [
+    {"id": "atual", "nome": "v1.4.2", "col": 0, "lin": 1, "destaque": true, "detalhe": "última tag"},
+    {"id": "fix",   "nome": "fix: timeout",      "col": 1, "lin": 0},
+    {"id": "feat",  "nome": "feat: cupom",       "col": 1, "lin": 1},
+    {"id": "brk",   "nome": "feat!: remove /v1", "col": 1, "lin": 2},
+    {"id": "patch", "nome": "v1.4.3", "col": 2, "lin": 0, "detalhe": "PATCH: correção"},
+    {"id": "minor", "nome": "v1.5.0", "col": 2, "lin": 1, "detalhe": "MINOR: novidade compatível"},
+    {"id": "major", "nome": "v2.0.0", "col": 2, "lin": 2, "detalhe": "MAJOR: quebra a API"}
+  ],
+  "ligacoes": [
+    {"de": "atual", "para": "fix"},
+    {"de": "atual", "para": "feat"},
+    {"de": "atual", "para": "brk"},
+    {"de": "fix",  "para": "patch"},
+    {"de": "feat", "para": "minor"},
+    {"de": "brk",  "para": "major"}
+  ],
+  "rodape": "docs:, chore: e refactor: não geram release.",
+  "arquivo_saida": "semver-proxima-versao.gif"
+}

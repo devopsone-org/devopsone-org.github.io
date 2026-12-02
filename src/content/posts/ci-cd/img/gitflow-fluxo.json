@@ -1,0 +1,27 @@
+{
+  "categoria": "Git",
+  "titulo": ["GitFlow: da feature", "ao hotfix"],
+  "subtitulo": "Duas branches fixas e três tipos de branch temporária.",
+  "branches": [
+    {"nome": "main"},
+    {"nome": "hotfix/1.2.1"},
+    {"nome": "release/1.2.0"},
+    {"nome": "develop"},
+    {"nome": "feature/upload"}
+  ],
+  "commits": [
+    {"branch": "main", "tag": "v1.1.0", "texto": "A main guarda só o que está em produção."},
+    {"branch": "develop", "de": "main", "texto": "A develop é a base do dia a dia."},
+    {"branch": "feature/upload", "de": "develop", "texto": "Cada funcionalidade ganha uma branch própria."},
+    {"branch": "feature/upload", "texto": "Os commits ficam isolados até a feature ficar pronta."},
+    {"branch": "develop", "merge": "feature/upload", "texto": "Pronta, a feature volta para a develop."},
+    {"branch": "release/1.2.0", "de": "develop", "texto": "A release congela o escopo para os testes finais."},
+    {"branch": "release/1.2.0", "texto": "Na release só entram correções."},
+    {"branch": "main", "merge": "release/1.2.0", "tag": "v1.2.0", "texto": "Aprovada, entra na main com a tag v1.2.0."},
+    {"branch": "develop", "merge": "release/1.2.0", "texto": "E volta para a develop com as correções."},
+    {"branch": "hotfix/1.2.1", "de": "main", "texto": "Bug crítico em produção: o hotfix sai da main."},
+    {"branch": "main", "merge": "hotfix/1.2.1", "tag": "v1.2.1", "texto": "A correção vira a v1.2.1."},
+    {"branch": "develop", "merge": "hotfix/1.2.1", "texto": "E também vai para a develop, senão o bug volta."}
+  ],
+  "arquivo_saida": "gitflow-fluxo.gif"
+}
