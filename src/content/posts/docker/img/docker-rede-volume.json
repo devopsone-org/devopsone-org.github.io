@@ -1,0 +1,21 @@
+{
+  "categoria": "Docker",
+  "titulo": ["Containers se acham", "pelo nome"],
+  "subtitulo": "Numa rede customizada, o Docker resolve o DNS para você.",
+  "nos": [
+    {"id": "nav", "nome": "Navegador",     "col": 0, "lin": 1, "detalhe": "localhost:8080"},
+    {"id": "web", "nome": "web",           "col": 1, "lin": 1, "detalhe": "-p 8080:80", "icone": "nginx"},
+    {"id": "api", "nome": "api",           "col": 2, "lin": 1, "detalhe": "http://api:3000"},
+    {"id": "db",  "nome": "db",            "col": 3, "lin": 1, "destaque": true, "icone": "postgresql"},
+    {"id": "vol", "nome": "volume pgdata", "col": 3, "lin": 2}
+  ],
+  "ligacoes": [
+    {"de": "nav", "para": "web"},
+    {"de": "web", "para": "api"},
+    {"de": "api", "para": "db"},
+    {"de": "db",  "para": "vol"}
+  ],
+  "grupos": [{"nome": "rede app-net", "nos": ["web", "api", "db"]}],
+  "rodape": "Só a web publica porta. O banco fica fora do alcance do host.",
+  "arquivo_saida": "docker-rede-volume.gif"
+}

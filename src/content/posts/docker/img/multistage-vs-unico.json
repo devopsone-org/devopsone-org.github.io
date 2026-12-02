@@ -1,0 +1,17 @@
+{
+  "categoria": "Docker",
+  "titulo": ["Imagem de estágio único", "vs multi-stage"],
+  "subtitulo": "O mesmo servidor Go, duas formas de empacotar.",
+  "esquerda": {"nome": "Estágio único", "sub": "FROM golang:alpine", "icone": "docker"},
+  "direita":  {"nome": "Multi-stage", "sub": "FROM distroless", "icone": "docker"},
+  "linhas": [
+    {"criterio": "Tamanho",     "esquerda": "477 MB",            "direita": "13,5 MB",          "vencedor": "direita"},
+    {"criterio": "Compilador",  "esquerda": "vai junto",         "direita": "fica no build",    "vencedor": "direita"},
+    {"criterio": "Shell",       "esquerda": "sh disponível",     "direita": "não existe",       "vencedor": "direita"},
+    {"criterio": "Usuário",     "esquerda": "root (uid 0)",      "direita": "nonroot",          "vencedor": "direita"},
+    {"criterio": "Debug",       "esquerda": "exec e pronto",     "direita": "kubectl debug",    "vencedor": "esquerda"},
+    {"criterio": "Pull no deploy", "esquerda": "mais lento",     "direita": "segundos",         "vencedor": "direita"}
+  ],
+  "rodape": "O que não está na imagem não pode ser explorado.",
+  "arquivo_saida": "multistage-vs-unico.gif"
+}
