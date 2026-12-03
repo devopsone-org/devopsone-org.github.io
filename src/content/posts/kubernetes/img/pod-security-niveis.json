@@ -1,0 +1,16 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["Pod Security:", "três níveis"],
+  "subtitulo": "Um label no namespace decide o que o Pod pode pedir.",
+  "colunas": ["Privileged", "Baseline", "Restricted"],
+  "linhas": [
+    {"criterio": "Container privileged",  "valores": ["permitido", "bloqueado", "bloqueado"],          "vencedor": [1, 2]},
+    {"criterio": "hostPath, hostNetwork", "valores": ["permitido", "bloqueado", "bloqueado"],          "vencedor": [1, 2]},
+    {"criterio": "Rodar como root",       "valores": ["permitido", "permitido", "proibido"],          "vencedor": 2},
+    {"criterio": "Capabilities",          "valores": ["quaisquer", "só as padrão", "drop ALL"],       "vencedor": 2},
+    {"criterio": "Seccomp",               "valores": ["livre", "sem Unconfined", "RuntimeDefault"],   "vencedor": 2},
+    {"criterio": "Compatibilidade",       "valores": ["total", "ampla", "exige ajustes"],             "vencedor": 0}
+  ],
+  "rodape": "pod-security.kubernetes.io/enforce=restricted no namespace.",
+  "arquivo_saida": "pod-security-niveis.gif"
+}

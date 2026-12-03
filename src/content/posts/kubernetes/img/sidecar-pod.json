@@ -1,0 +1,23 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["Sidecar: o ajudante", "dentro do mesmo Pod"],
+  "subtitulo": "Mesmo IP, mesmo localhost, volumes em comum.",
+  "nos": [
+    {"id": "cli",   "nome": "Cliente",       "col": 0, "lin": 0},
+    {"id": "proxy", "nome": "proxy",         "col": 1, "lin": 0, "detalhe": "sidecar de rede"},
+    {"id": "app",   "nome": "app",           "col": 2, "lin": 0, "destaque": true},
+    {"id": "vol",   "nome": "emptyDir logs", "col": 2, "lin": 1},
+    {"id": "ship",  "nome": "log-shipper",   "col": 1, "lin": 1, "detalhe": "sidecar de log"},
+    {"id": "loki",  "nome": "Loki",          "col": 0, "lin": 1}
+  ],
+  "ligacoes": [
+    {"de": "cli",   "para": "proxy"},
+    {"de": "proxy", "para": "app",  "rotulo": "localhost"},
+    {"de": "app",   "para": "vol"},
+    {"de": "vol",   "para": "ship"},
+    {"de": "ship",  "para": "loki"}
+  ],
+  "grupos": [{"nome": "Pod", "nos": ["proxy", "app", "vol", "ship"]}],
+  "rodape": "A app só cuida do negócio. TLS, retry e logs ficam com os sidecars.",
+  "arquivo_saida": "sidecar-pod.gif"
+}

@@ -1,0 +1,63 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": [
+    "A vida de um Pod",
+    "(e o CrashLoopBackOff)"
+  ],
+  "subtitulo": "De Pending até terminar, passando pelos reinícios.",
+  "estados": [
+    {
+      "id": "pending",
+      "nome": "Pending",
+      "detalhe": "agendando o Pod"
+    },
+    {
+      "id": "running",
+      "nome": "Running",
+      "detalhe": "container no ar"
+    },
+    {
+      "id": "done",
+      "nome": "Succeeded",
+      "detalhe": "terminou com exit 0"
+    },
+    {
+      "id": "crash",
+      "nome": "CrashLoopBackOff",
+      "detalhe": "espera e reinicia",
+      "alerta": true
+    }
+  ],
+  "transicoes": [
+    {
+      "de": "pending",
+      "para": "running",
+      "evento": "imagem pronta"
+    },
+    {
+      "de": "running",
+      "para": "crash",
+      "evento": "container caiu",
+      "falha": true
+    },
+    {
+      "de": "crash",
+      "para": "running",
+      "evento": "reinício"
+    },
+    {
+      "de": "running",
+      "para": "done",
+      "evento": "exit 0"
+    }
+  ],
+  "roteiro": [
+    "pending",
+    "running",
+    "crash",
+    "running",
+    "done"
+  ],
+  "rodape": "CrashLoopBackOff não é fase: o Pod continua Running enquanto espera.",
+  "arquivo_saida": "pod-ciclo-de-vida.gif"
+}

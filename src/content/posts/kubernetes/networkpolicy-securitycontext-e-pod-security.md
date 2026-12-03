@@ -2,13 +2,22 @@
 title: "NetworkPolicy, SecurityContext e Pod Security"
 description: "Três camadas complementares para reduzir superfície de ataque dentro de um cluster Kubernetes."
 date: 2026-09-27
+updatedDate: 2026-12-02
 prerequisites: [kubernetes/namespaces-e-rbac]
-related: [linux/selinux-apparmor-e-hardening, kubernetes/rbac-serviceaccounts-e-permissoes]
+related: [linux/selinux-apparmor-e-hardening, kubernetes/rbac-serviceaccounts-e-permissoes, linux/permissoes-usuarios-e-grupos]
 ---
+
+![Comparação animada dos três níveis do Pod Security: Privileged permite tudo e tem compatibilidade total; Baseline bloqueia container privileged, hostPath e hostNetwork, mas permite root; Restricted também proíbe root, exige drop ALL nas capabilities e seccomp RuntimeDefault, ao custo de exigir ajustes](./img/pod-security-niveis.gif)
+
+## Em 30 segundos
+
+- **NetworkPolicy** decide quem fala com quem pela rede. **SecurityContext** decide com que privilégios o processo roda. **Pod Security Admission** recusa, na entrada, Pods que pedem privilégio demais.
+- Por padrão, nenhuma das três está ligada: todo Pod alcança todo Pod, e um container roda como root se a imagem mandar.
+- O nível `restricted` do Pod Security é o alvo para workloads comuns. A maior parte das imagens só precisa de ajustes no securityContext para cumpri-lo.
 
 ## NetworkPolicy: microssegmentação de rede
 
-Por padrão, na maioria dos clusters, todo Pod pode falar com qualquer outro Pod: não há isolamento de rede automático. **NetworkPolicy** controla quais comunicações são permitidas entre Pods e outros endpoints.
+Por padrão, todo Pod pode falar com qualquer outro Pod. **NetworkPolicy** define quais comunicações são permitidas: a partir do momento em que um Pod é selecionado por uma política, só passa o que alguma política libera.
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -26,42 +35,131 @@ spec:
         - podSelector:
             matchLabels:
               app: frontend
+      ports:
+        - port: 8080
 ```
 
-Assim, só Pods com label `app: frontend` conseguem acessar o Pod `app: api`.
-
-> NetworkPolicy depende de o plugin de rede (CNI) suportar o recurso. Sem um CNI compatível, a política é criada mas não filtra nada.
-
-A prática recomendada é começar com **default deny** e liberar explicitamente só os fluxos necessários, em vez de confiar no "permite tudo" padrão.
-
-## SecurityContext: privilégios do Pod/container
-
-Define atributos de segurança como usuário de execução, capabilities do Linux e permissões de escrita no filesystem.
+A prática recomendada é começar com **default deny** no namespace e liberar explicitamente os fluxos necessários:
 
 ```yaml
-securityContext:
-  runAsNonRoot: true
-  runAsUser: 1000
-  allowPrivilegeEscalation: false
-  readOnlyRootFilesystem: true
-  capabilities:
-    drop: ["ALL"]
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: producao
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
 ```
 
-- `runAsNonRoot`: exige que o container não rode como root.
-- `allowPrivilegeEscalation: false`: impede que o processo obtenha mais privilégios do que tinha ao iniciar.
-- `capabilities.drop: ["ALL"]`: remove capabilities Linux desnecessárias, seguindo o princípio do menor privilégio.
+Com `Egress` negado, o Pod também perde o DNS. A primeira política liberada costuma ser a saída para o CoreDNS na porta 53, UDP e TCP.
 
-Um **privileged container** recebe acesso elevado ao host. É o nível mais alto de risco e deve ser evitado, salvo necessidade técnica muito específica (ex: agentes de infraestrutura).
+> NetworkPolicy depende do plugin de rede (CNI). Calico e Cilium a implementam; alguns CNIs simples, não. Sem um CNI compatível, a política é aceita pela API e não filtra nada, sem erro nenhum.
 
-## Pod Security Standards
+## SecurityContext: privilégios do processo
 
-Três níveis padronizados que definem o que é permitido em um Pod:
+Define o usuário de execução, as capabilities do Linux e o que o processo pode fazer no filesystem.
 
-- **Privileged**: sem restrições.
-- **Baseline**: bloqueia escalonamentos de privilégio conhecidos, mantendo compatibilidade ampla.
-- **Restricted**: conjunto mais restritivo de boas práticas, recomendado para a maioria dos workloads comuns.
+```yaml
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: app
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+```
 
-Um **admission controller** valida ou rejeita Pods antes de serem persistidos. Pode bloquear imagem não autorizada, Pod privilegiado ou configuração insegura antes que ela chegue a existir no cluster.
+| Campo | O que faz |
+|---|---|
+| `runAsNonRoot` | recusa iniciar o container se ele for rodar como UID 0 |
+| `runAsUser` | força o UID do processo, independente da imagem |
+| `allowPrivilegeEscalation: false` | impede ganhar privilégio via setuid (liga o `no_new_privs` do kernel) |
+| `readOnlyRootFilesystem` | o filesystem da imagem fica só leitura; escrita só em volumes montados |
+| `capabilities.drop: ["ALL"]` | remove todas as capabilities do Linux |
+| `seccompProfile: RuntimeDefault` | filtra syscalls perigosas com o perfil padrão do runtime |
 
-Rodar como não-root não resolve tudo: o SecurityContext é só uma das camadas. A segurança do cluster vem da combinação de NetworkPolicy (rede), RBAC (autorização), SecurityContext (privilégios) e Admission Control (validação).
+Um container `privileged: true` desliga quase todo o isolamento e enxerga os dispositivos do host. É reservado a agentes de infraestrutura (CNI, drivers de storage), nunca a aplicações.
+
+## Pod Security Standards e o admission
+
+Os três níveis padronizados estão no GIF. O **Pod Security Admission**, embutido no API Server, aplica um nível por namespace com labels, em três modos: `enforce` (recusa), `audit` (registra no log de auditoria) e `warn` (avisa quem aplicou).
+
+```bash
+kubectl label namespace producao \
+  pod-security.kubernetes.io/enforce=restricted \
+  pod-security.kubernetes.io/warn=restricted
+```
+
+Para migrar um namespace existente sem quebrar nada, comece com `warn` e `audit`, corrija o que aparecer e só então ligue o `enforce`.
+
+## Na prática: o que cada camada recusa
+
+Num cluster [kind](https://kind.sigs.k8s.io/), um namespace `seguro`. Primeiro, `runAsNonRoot` com uma imagem que roda como root:
+
+```console
+$ kubectl -n seguro run nginx-root --image=nginx:1.27 \
+    --overrides='{"spec":{"securityContext":{"runAsNonRoot":true}}}'
+$ kubectl -n seguro get pod nginx-root
+NAME         READY   STATUS                       RESTARTS   AGE
+nginx-root   0/1     CreateContainerConfigError   0          25s
+$ kubectl -n seguro describe pod nginx-root | grep Error:
+  Error: container has runAsNonRoot and image will run as root
+```
+
+Agora um Pod com o securityContext completo do exemplo acima, com um `emptyDir` em `/tmp`:
+
+```console
+$ kubectl -n seguro exec travado -- sh -c 'id; touch /arquivo; touch /tmp/ok && echo "/tmp gravável"; grep CapEff /proc/self/status'
+uid=1000 gid=0(root) groups=0(root)
+touch: /arquivo: Read-only file system
+/tmp gravável
+CapEff:	0000000000000000
+```
+
+UID 1000, raiz só leitura, escrita só no volume e nenhuma capability efetiva. Por fim, o admission com o nível `restricted`:
+
+```console
+$ kubectl label namespace seguro pod-security.kubernetes.io/enforce=restricted
+$ kubectl -n seguro run nginx-2 --image=nginx:1.27
+Error from server (Forbidden): pods "nginx-2" is forbidden: violates PodSecurity "restricted:latest":
+allowPrivilegeEscalation != false (container "nginx-2" must set securityContext.allowPrivilegeEscalation=false),
+unrestricted capabilities (container "nginx-2" must set securityContext.capabilities.drop=["ALL"]),
+runAsNonRoot != true (pod or container "nginx-2" must set securityContext.runAsNonRoot=true),
+seccompProfile (pod or container "nginx-2" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+```
+
+O Pod nem foi criado, e a mensagem lista cada campo que falta. É praticamente o checklist do securityContext. O kind usado não aplica NetworkPolicy com o CNI padrão, por isso a rede ficou de fora deste laboratório.
+
+## Quando dá errado
+
+| Sintoma | Causa provável | Como confirmar |
+|---|---|---|
+| `CreateContainerConfigError` com `runAsNonRoot` | a imagem roda como root | defina `runAsUser` ou use uma imagem não-root |
+| aplicação falha com `Read-only file system` | `readOnlyRootFilesystem` sem volume para escrita | monte um `emptyDir` em `/tmp` ou no diretório de cache |
+| NetworkPolicy criada e nada bloqueado | CNI sem suporte a NetworkPolicy | teste com um Pod que deveria ser bloqueado |
+| tudo parou depois do default deny | DNS bloqueado pelo Egress | libere a saída para o `kube-dns` na porta 53 |
+| deploy recusado com `violates PodSecurity` | namespace em `enforce=restricted` | leia a lista de violações e ajuste o securityContext |
+
+## Teste seu entendimento
+
+<details>
+<summary>Uma NetworkPolicy foi aplicada sem erro, mas o tráfego continua passando. O que verificar primeiro?</summary>
+<p>Se o CNI do cluster implementa NetworkPolicy. A API aceita o objeto de qualquer forma; quem filtra os pacotes é o plugin de rede.</p>
+</details>
+
+<details>
+<summary>Qual a diferença entre <code>runAsNonRoot</code> e <code>runAsUser</code>?</summary>
+<p><code>runAsNonRoot</code> só verifica e recusa se o processo fosse rodar como root. <code>runAsUser</code> define o UID de fato. É comum usar os dois: um força o usuário, o outro garante que ninguém mude isso para 0.</p>
+</details>
+
+<details>
+<summary>Como ligar o nível restricted num namespace que já tem workloads, sem derrubar nada?</summary>
+<p>Comece com os modos <code>warn</code> e <code>audit</code>, que só avisam e registram. Corrija os Pods apontados e, quando não houver mais violações, ative o <code>enforce</code>.</p>
+</details>

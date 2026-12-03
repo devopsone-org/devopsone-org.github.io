@@ -1,0 +1,20 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["RBAC: quem pode", "fazer o quê"],
+  "subtitulo": "Sem binding, nada é permitido. Com binding, só o que a Role lista.",
+  "nos": [
+    {"id": "joao",  "nome": "joao@empresa.com", "col": 0, "lin": 1, "detalhe": "User"},
+    {"id": "bind",  "nome": "RoleBinding",      "col": 1, "lin": 1, "destaque": true, "detalhe": "Role leitor-pods"},
+    {"id": "ok",    "nome": "get · list pods",  "col": 2, "lin": 1, "detalhe": "ns time-pagamentos"},
+    {"id": "del",   "nome": "delete pods",      "col": 2, "lin": 0},
+    {"id": "outro", "nome": "pods em outro ns", "col": 2, "lin": 2}
+  ],
+  "ligacoes": [
+    {"de": "joao", "para": "bind"},
+    {"de": "bind", "para": "ok"},
+    {"de": "bind", "para": "del",   "tipo": "bloqueado"},
+    {"de": "bind", "para": "outro", "tipo": "bloqueado"}
+  ],
+  "rodape": "Teste antes de liberar: kubectl auth can-i ... --as=joao@empresa.com",
+  "arquivo_saida": "rbac-cadeia.gif"
+}

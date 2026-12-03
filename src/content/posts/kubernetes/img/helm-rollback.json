@@ -1,0 +1,46 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": [
+    "Helm: cada upgrade",
+    "é uma revisão"
+  ],
+  "subtitulo": "Deu errado? Volte para a revisão que funcionava.",
+  "janela": "dev@lab: ~",
+  "prompt": "$",
+  "comandos": [
+    {
+      "cmd": "helm install app-dev ./meu-app",
+      "saida": [
+        "STATUS: deployed",
+        "REVISION: 1"
+      ],
+      "explicacao": "Chart + values viram uma release com histórico."
+    },
+    {
+      "cmd": "helm upgrade app-dev ./meu-app --set replicaCount=3",
+      "saida": [
+        "STATUS: deployed",
+        "REVISION: 2"
+      ],
+      "explicacao": "Mudou um valor: nova revisão."
+    },
+    {
+      "cmd": "helm upgrade app-dev ./meu-app --set image.tag=9.99",
+      "saida": [
+        "Error: UPGRADE FAILED: resource Deployment/default/app-dev-meu-app",
+        "not ready ... context deadline exceeded"
+      ],
+      "explicacao": "Imagem inexistente: a revisão 3 fica failed."
+    },
+    {
+      "cmd": "helm rollback app-dev 2",
+      "saida": [
+        "Rollback was a success! Happy Helming!"
+      ],
+      "explicacao": "O rollback cria a revisão 4 com o conteúdo da 2."
+    }
+  ],
+  "segundos_por_comando": 2.0,
+  "rodape": "No CI, --rollback-on-failure faz o rollback sozinho.",
+  "arquivo_saida": "helm-rollback.gif"
+}
