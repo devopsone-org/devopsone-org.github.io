@@ -12,7 +12,7 @@ fontes:
 
 ![Animação passo a passo de um pipeline: o commit dispara lint e testes, um teste falha e o feedback volta ao dev em minutos; corrigido, o build gera a imagem app:1.4.2 uma única vez, passa pelos gates de segurança, sobe em staging e chega à produção, com aprovação manual no Delivery e automática no Deployment](./img/pipeline-cicd.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **CI**: integrar na branch principal com frequência, com build e testes automáticos a cada mudança.
 - **Continuous Delivery**: todo commit que passa no pipeline está pronto para produção, mas alguém decide quando publicar. **Continuous Deployment**: publica sozinho.

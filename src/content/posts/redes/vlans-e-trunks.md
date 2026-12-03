@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado de um ping entre VLANs: o pc manda o ICMP sem tag para o switch, o switch entrega ao r1 pelo trunk com tag vlan 10, o r1 devolve ao switch com tag vlan 20 e o switch entrega ao pc2 sem tag](./img/vlan-router-on-a-stick.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Uma **VLAN** divide um switch físico em vários domínios de broadcast. Hosts em VLANs diferentes não se enxergam em camada 2, mesmo ligados ao mesmo equipamento.
 - Porta **access** pertence a uma VLAN e entrega quadros sem tag. Porta **trunk** carrega várias VLANs, cada quadro com uma tag 802.1Q de 4 bytes.

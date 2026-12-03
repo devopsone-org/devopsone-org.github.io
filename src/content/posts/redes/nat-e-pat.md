@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado de PAT: pc em 192.168.1.10 e pc2 em 192.168.1.11, os dois com porta de origem 40000, passam pelo roteador r1 com IP público 198.51.100.2 e chegam ao srv em 203.0.113.10; o srv vê o mesmo IP com as portas 40000 e 8176](./img/nat-pat-portas.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **NAT** troca o endereço IP de pacotes que atravessam o roteador. É o que leva uma rede privada (192.168.x, 10.x) para a internet, onde esses endereços não são roteados.
 - **PAT** (NAT overload, masquerade) também troca a **porta**, e com isso uma casa ou empresa inteira usa um único IP público.

@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado com um nginx balanceando dois backends: quatro requisições alternam entre app2 e app1; com o app2 parado, a primeira requisição leva 60 segundos e as seguintes vão direto para o app1; com proxy_connect_timeout de 2 segundos, a mesma queda custa 2 segundos](./img/proxy-lb-failover.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Forward proxy** age em nome do **cliente**: quem está dentro sai para a internet através dele. **Reverse proxy** age em nome do **servidor**: quem está fora entra através dele.
 - **Load balancer** é um reverse proxy (ou um equipamento de camada 4) que distribui requisições entre vários backends e tira de rotação os que falham.

@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado do TLS 1.3 entre navegador, servidor TLS e aplicação: o ClientHello com key share abre a primeira ida e volta, o ServerHello com o certificado já volta cifrado; na segunda, o Finished segue junto com o GET /login cifrado; o servidor TLS repassa o GET em HTTP puro para a aplicação, e o 200 OK volta cifrado até o navegador](./img/tls13-sequencia.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **HTTP** é um protocolo de requisição e resposta em texto. **HTTPS** é o mesmo HTTP dentro de um túnel **TLS**, que dá confidencialidade, integridade e autenticação do servidor.
 - No TLS 1.3, o handshake leva **um ida e volta** antes do primeiro byte de HTTP. A partir daí, quem está no caminho vê só o IP de destino e o nome do site, nunca a URL completa, os headers ou o corpo.

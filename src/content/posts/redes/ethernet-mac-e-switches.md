@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado num switch feito com bridge Linux: a tabela MAC começa vazia, um ping entre pc e pc2 faz o switch aprender os dois MACs nas portas p1 e p2, e uma captura no r1 mostra que só o primeiro quadro, ainda com destino desconhecido, foi inundado](./img/ethernet-fdb-aprendizado.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Um quadro Ethernet carrega **MAC de destino e de origem**. O MAC só vale dentro do enlace local; entre redes, quem leva o pacote é o IP.
 - O switch aprende olhando o MAC de **origem** de cada quadro e anotando a porta por onde ele entrou.

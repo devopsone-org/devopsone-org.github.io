@@ -11,7 +11,7 @@ fontes:
 
 ![Grade animada com os doze fatores: codebase, dependências, config, serviços de apoio, build-release-run, processos, port binding, concorrência, descartabilidade, paridade dev/prod, logs e processos admin; config e logs ganham destaque como os mais violados](./img/doze-fatores.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **12-Factor App** reúne doze regras para que uma aplicação rode igual em qualquer ambiente, escale adicionando processos e possa ser destruída e recriada a qualquer momento.
 - Os fatores mais violados na prática são **config** (credencial e URL dentro do código ou da imagem) e **logs** (arquivo de log dentro do container).

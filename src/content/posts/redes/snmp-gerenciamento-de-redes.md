@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado entre o NMS e o agente SNMP: um GET na porta UDP 161 com a community lab-ro em texto claro, a resposta srv, um GET SNMPv3 cifrado com a resposta cifrada, e por fim uma trap linkDown enviada pelo agente para a porta 162](./img/snmp-get-trap.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - No SNMP, o **gerente** (NMS) consulta o **agente** que roda no equipamento, na porta **UDP 161**. Cada métrica é um **OID**, organizado na MIB.
 - O agente também avisa por conta própria, com **traps** para a porta **UDP 162** do gerente.

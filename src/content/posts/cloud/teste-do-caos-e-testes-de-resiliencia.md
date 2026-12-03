@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado de um experimento de caos no Kubernetes: apagar um Pod de três réplicas não gera nenhuma falha; congelar o nginx de um Pod gera cinco timeouts e o Pod fica 0/1 sem ser reiniciado; com uma réplica só, apagar o Pod gera quatro falhas](./img/caos-pod.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Teste de carga** responde quanto a aplicação aguenta. **Teste do caos** responde o que acontece quando algo quebra.
 - Um experimento de caos começa com uma **hipótese** sobre o comportamento normal, injeta uma falha pequena e controlada e compara o resultado.

@@ -13,7 +13,7 @@ fontes:
 
 ![Animação passo a passo de um kubectl apply: o kubectl envia ao API Server, que grava no etcd; o Controller Manager cria o ReplicaSet e os Pods, o Scheduler escolhe o nó, o kubelet roda o Pod e reporta o status Running](./img/k8s-apply-fluxo.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Você declara o **estado desejado** e o cluster trabalha sem parar para que o estado real fique igual a ele.
 - Todo componente conversa com o **API Server**, e só ele lê e escreve no **etcd**. Ninguém chama ninguém diretamente.

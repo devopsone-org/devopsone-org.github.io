@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada das bandas de Wi-Fi: 2,4 GHz tem só 3 canais sem sobreposição, melhor alcance, interferência alta e atende todos os clientes; 5 GHz tem cerca de 25 canais; 6 GHz tem até 59 canais de 20 MHz, menor alcance, pouca interferência e só clientes novos](./img/wifi-bandas.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Wi-Fi é a família **IEEE 802.11**. Clientes se associam a um **access point** (AP), que liga a rede sem fio à cabeada, e cada rede é identificada pelo **SSID**.
 - Frequência mais alta dá **mais canais** e menos interferência, com **menos alcance**. Em 2,4 GHz só existem três canais que não se sobrepõem: **1, 6 e 11**.

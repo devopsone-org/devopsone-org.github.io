@@ -12,7 +12,7 @@ fontes:
 
 ![Animação de métricas DORA de um time: lead time de 47 minutos do commit à produção; a barra de change failure rate está em 4%, abaixo do limite de atenção de 15%; embaixo, deploys várias vezes ao dia, 47 minutos de lead time, 4% de falha por mudança e recuperação em menos de uma hora](./img/dora-metricas.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - DevOps parte de uma aposta: dá para mudar rápido **e** com estabilidade, desde que as mudanças sejam pequenas, automatizadas e observadas.
 - As métricas **DORA** medem as duas coisas juntas. Duas de velocidade (frequência de deploy, lead time) e duas de estabilidade (taxa de falha, tempo de recuperação).

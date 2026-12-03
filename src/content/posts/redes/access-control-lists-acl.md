@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada de duas ACLs no roteador r1 para bloquear o pc2: na ordem errada, a regra que libera 192.168.0.0/16 vem antes do DROP do pc2, o pc2 acessa o servidor e o DROP tem 0 pacotes; na ordem certa, o DROP vem primeiro, o pc2 é bloqueado e a regra conta 2 pacotes](./img/acl-ordem-regras.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Uma **ACL** é uma lista ordenada de regras. O pacote é comparado de cima para baixo, e a **primeira regra que casa decide**.
 - Regras específicas vão **antes** das gerais. No fim existe quase sempre um **deny implícito**: o que não foi liberado é bloqueado.

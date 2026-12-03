@@ -13,7 +13,7 @@ fontes:
 
 ![Fluxo animado de um pacote atravessando uma rede MPLS: o CE A entrega IP puro ao PE1, que empilha o rótulo 20; o P1 troca 20 por 35 sem olhar o IP; o P2, penúltimo salto, remove o rótulo; o PE2 faz o lookup IP e entrega ao CE B](./img/mpls-push-swap-pop.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - No MPLS, o roteador de borda classifica o pacote uma vez e põe na frente dele um **rótulo** de 20 bits. Daí em diante, o núcleo encaminha só olhando o rótulo.
 - Cada roteador troca o rótulo (**swap**) conforme a própria tabela. O rótulo tem significado só entre dois vizinhos, como uma senha de atendimento.

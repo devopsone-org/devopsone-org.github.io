@@ -13,7 +13,7 @@ fontes:
 
 ![Lista animada numerada de controllers: Deployment para Pods intercambiáveis, StatefulSet para nome e disco fixos, DaemonSet para um Pod por nó, Job para tarefas que terminam e CronJob para Jobs agendados](./img/workloads-lista.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Deployment**: réplicas intercambiáveis. É o padrão para aplicações sem estado.
 - **StatefulSet**: cada réplica tem nome, DNS e disco próprios, que sobrevivem à recriação.

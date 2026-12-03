@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado de um pipeline GitLab: os jobs lint e test ficam no stage test e rodam em paralelo; os dois levam ao job build, no stage build, que passa o artifact dist/ para o job deploy, que só roda na main](./img/gitlab-stages.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O pipeline mora em `.gitlab-ci.yml`, na raiz do repositório. **Stages** rodam em sequência; **jobs** do mesmo stage rodam em paralelo.
 - **Artifacts** passam arquivos de um job para os seguintes no mesmo pipeline. **Cache** só acelera execuções futuras e pode não existir.

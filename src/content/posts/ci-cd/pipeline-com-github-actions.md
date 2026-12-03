@@ -13,7 +13,7 @@ fontes:
 
 ![Animação com três raias de tempo: os jobs lint e test começam juntos, cada um num runner; quando os dois terminam com sucesso, o contador de needs do job build vai de 0 de 2 para 2 de 2 e o build começa](./img/gha-jobs-paralelos.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Um **workflow** é um arquivo YAML em `.github/workflows/`. Ele reage a **eventos** (`push`, `pull_request`), e cada evento dispara **jobs**.
 - Jobs rodam **em paralelo** e em máquinas separadas, a menos que um declare `needs`. Steps dentro de um job rodam em sequência, na mesma máquina.

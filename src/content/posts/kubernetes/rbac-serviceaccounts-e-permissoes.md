@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado: um RoleBinding liga a ServiceAccount leitor-config a uma Role que só lê ConfigMaps; kubectl auth can-i list configmaps responde yes e kubectl auth can-i list secrets responde no](./img/serviceaccount-can-i.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **ServiceAccount** é a identidade de um Pod perante a API do Kubernetes. Usuários são pessoas; ServiceAccounts são workloads.
 - Todo namespace tem uma conta `default`, usada por qualquer Pod que não declare outra. Permissão dada a ela vale para todos os Pods do namespace.

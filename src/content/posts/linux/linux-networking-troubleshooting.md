@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado: ip -br addr mostra a interface UP com IP, ip route mostra a rota default, ping no gateway responde, dig resolve o nome e nc na porta 443 falha com connection refused](./img/troubleshooting-rede.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Teste de baixo para cima: interface, IP, rota, gateway, DNS, porta e aplicação. Cada passo só faz sentido se o anterior passou.
 - `ping` testa ICMP, não o seu serviço. Para saber se a aplicação responde, teste a porta e o protocolo dela.

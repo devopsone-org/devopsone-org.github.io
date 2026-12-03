@@ -12,7 +12,7 @@ fontes:
 
 ![Comparação animada entre dois enlaces simulados com tc netem: o enlace A tem 100 Mbit/s e RTT de 80 ms, o enlace B tem 5 Mbit/s e RTT de 2 ms; o ping é 80 ms contra 2,4 ms, um arquivo de 10 KB baixa em 0,16 s contra 0,02 s, e um arquivo de 5 MB baixa em 1,0 s contra 8,8 s](./img/banda-x-latencia.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Uma rede liga **hosts** que seguem os mesmos **protocolos**. Pelo alcance, ela é PAN, LAN, MAN ou WAN; pela forma de ligar os equipamentos, estrela, barramento, anel ou malha.
 - Uma mensagem pode ir para um destino (**unicast**), para todos (**broadcast**), para um grupo (**multicast**) ou para o mais próximo de um grupo (**anycast**).

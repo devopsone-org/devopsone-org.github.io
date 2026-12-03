@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado: o cliente chega ao Service, que envia tráfego para os Pods A e B, ambos Ready; o Pod C responde 503 na readiness e a ligação até ele aparece bloqueada em vermelho](./img/readiness-probe.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Readiness** falhou: o Pod para de receber tráfego, mas não é reiniciado. **Liveness** falhou: o container é reiniciado.
 - **Startup** segura as outras duas enquanto a aplicação ainda está subindo.

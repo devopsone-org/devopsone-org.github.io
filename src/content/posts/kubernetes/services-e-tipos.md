@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado: o cliente chega ao LoadBalancer, que encaminha ao NodePort e depois ao ClusterIP, que distribui o tráfego entre três Pods](./img/services-tipos.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Pods ganham um IP novo a cada recriação. O **Service** oferece um nome e um IP fixos e distribui o tráfego entre os Pods escolhidos pelo `selector`.
 - Os tipos se empilham: um LoadBalancer cria um NodePort, que por sua vez cria um ClusterIP.

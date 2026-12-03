@@ -12,7 +12,7 @@ fontes:
 
 ![Métrica animada: com load balancer de 99,99%, app de 99,5% por instância e banco de 99,95%, o sistema fica 315 minutos por ano fora do ar mesmo com 3 instâncias da app; a disponibilidade vai de 99,440% com 1 instância para 99,938% com 2 e 99,940% com 3, e só chega a 99,990% com o banco em Multi-AZ](./img/ha-disponibilidade-composta.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Escalar** é aguentar mais carga; **alta disponibilidade** é continuar no ar quando algo quebra. Escalar horizontalmente ajuda nas duas, mas só se não sobrar nenhum componente único no caminho.
 - Componentes em **série** multiplicam suas disponibilidades: o sistema é sempre menos disponível que a sua peça mais fraca.

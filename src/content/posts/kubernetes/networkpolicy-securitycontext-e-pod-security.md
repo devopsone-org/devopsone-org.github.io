@@ -14,7 +14,7 @@ fontes:
 
 ![Comparação animada dos três níveis do Pod Security: Privileged permite tudo e tem compatibilidade total; Baseline bloqueia container privileged, hostPath e hostNetwork, mas permite root; Restricted também proíbe root, exige drop ALL nas capabilities e seccomp RuntimeDefault, ao custo de exigir ajustes](./img/pod-security-niveis.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **NetworkPolicy** decide quem fala com quem pela rede. **SecurityContext** decide com que privilégios o processo roda. **Pod Security Admission** recusa, na entrada, Pods que pedem privilégio demais.
 - Por padrão, nenhuma das três está ligada: todo Pod alcança todo Pod, e um container roda como root se a imagem mandar.

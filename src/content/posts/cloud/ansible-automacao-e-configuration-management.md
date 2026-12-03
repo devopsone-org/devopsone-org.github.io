@@ -12,7 +12,7 @@ fontes:
 
 ![Terminal animado com três execuções do mesmo playbook: a primeira altera o template e dispara o handler, com changed=3; a segunda termina com changed=0; a terceira, em modo check com diff depois de uma edição manual, mostra workers=16 voltando para workers=4](./img/ansible-idempotencia.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O Ansible descreve **o estado desejado** dos servidores (pacote instalado, arquivo com tal conteúdo, serviço ativo) e conecta via SSH para chegar lá. Não precisa de agente nos hosts.
 - Módulos bem usados são **idempotentes**: rodar o playbook de novo não muda nada se o servidor já está certo. `changed=0` na segunda execução é o sinal de um playbook saudável.

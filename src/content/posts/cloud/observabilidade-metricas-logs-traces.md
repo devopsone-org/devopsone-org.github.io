@@ -12,7 +12,7 @@ fontes:
 
 ![Diagrama animado de um pipeline de observabilidade: a aplicação, instrumentada com o SDK do OpenTelemetry, envia tudo ao OTel Collector, que distribui métricas para o Prometheus, logs para o Loki e traces para o Tempo; o Grafana consulta os três](./img/otel-pipeline.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Métricas** dizem que algo está errado, **traces** mostram onde, **logs** explicam por quê.
 - O que torna os três sinais úteis juntos é a **correlação**: o mesmo `trace_id` no trace e no log, e os mesmos labels de serviço em todos.

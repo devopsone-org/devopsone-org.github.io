@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado de SDN: uma caixa de controle instala regras com ovs-ofctl add-flow num Open vSwitch br0, que encaminha tráfego para os hosts hA, hB e hC; a ligação para hC na porta 80 aparece bloqueada pela regra priority 200 que descarta TCP de hA para hC:80](./img/sdn-openflow.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **SDN** separa quem decide (**plano de controle**, num controlador) de quem encaminha (**plano de dados**, nos switches). O switch vira uma tabela de regras programada de fora.
 - Cada regra é **match + ação**, com prioridade: "TCP de A para C na porta 80: descarta". Muito parecido com uma ACL, só que valendo para todo o encaminhamento.

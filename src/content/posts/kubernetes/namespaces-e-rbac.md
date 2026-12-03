@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado de RBAC: o usuário joao@empresa.com chega a um RoleBinding ligado à Role leitor-pods; a partir dele, get e list de pods no namespace time-pagamentos são permitidos, enquanto delete de pods e acesso a pods de outro namespace aparecem bloqueados em vermelho](./img/rbac-cadeia.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Namespace** é um escopo de nomes dentro do cluster, usado para separar times e ambientes. Não isola rede nem segurança por si só.
 - **RBAC** liga uma identidade (usuário, grupo ou ServiceAccount) a um conjunto de permissões. Tudo começa negado; só existe o que algum binding concede.

@@ -13,7 +13,7 @@ fontes:
 
 ![Animação em binário do endereço 192.168.10.70/26: os 32 bits do IP e da máscara aparecem lado a lado, os 26 primeiros marcados como rede e os 6 últimos como host; o AND bit a bit entre os dois resulta no endereço de rede 192.168.10.64](./img/subnet-26-bits.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O prefixo `/n` diz quantos dos 32 bits do endereço são **rede**. O que sobra é **host**.
 - O endereço de rede sai de um **AND bit a bit** entre o IP e a máscara. Todo o resto do cálculo (broadcast, primeiro e último host) deriva dele.

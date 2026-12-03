@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado entre Gitea, act_runner e Docker: o runner se registra com um token, o Gitea confirma, o runner pergunta por tarefas em polling, recebe o job lint, cria um container node:22 no Docker e devolve logs e status ao Gitea](./img/gitea-runner-sequencia.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **Gitea Actions** lê workflows no formato do GitHub Actions, em `.gitea/workflows/`. Quem executa os jobs é o **act_runner**, que você instala e mantém.
 - O runner é quem procura trabalho: ele se registra uma vez e depois pergunta ao Gitea, em polling, se há tarefa para as labels que atende. O Gitea não precisa alcançar o runner.

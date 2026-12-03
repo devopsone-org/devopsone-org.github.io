@@ -12,7 +12,7 @@ fontes:
 
 ![Pilha animada das 7 camadas do modelo OSI montando-se de baixo para cima, com um destaque que desce da Aplicação até a Física; cada camada mostra o que acrescenta, como portas e segmento na Transporte, IP e pacote na Rede, MAC e quadro no Enlace](./img/osi-encapsulamento.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O OSI divide a comunicação em 7 responsabilidades. Nenhum protocolo real segue o modelo à risca, mas ele é a linguagem comum para dizer onde está um problema.
 - Ao enviar, o dado **desce** as camadas e ganha um cabeçalho em cada uma. Ao receber, **sobe** e perde esses cabeçalhos.

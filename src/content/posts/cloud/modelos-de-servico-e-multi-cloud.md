@@ -12,7 +12,7 @@ fontes:
 
 ![Comparação animada entre on-premise, IaaS, PaaS e SaaS: hardware passa para o provedor a partir do IaaS; sistema operacional, runtime e escala passam no PaaS; o código passa só no SaaS; dados e IAM continuam com você em todos os modelos](./img/modelos-servico.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **IaaS** entrega máquinas; **PaaS** entrega um lugar para rodar seu código; **SaaS** entrega o software pronto. Quanto mais alto, menos você opera e menos você controla.
 - Em todos os modelos, **dados e acessos continuam sendo seus**. Nenhum contrato de nuvem cobre um usuário com senha fraca ou um bucket aberto.

@@ -13,7 +13,7 @@ fontes:
 
 ![Animação com duas raias de tempo paralelas: a Thread 1 deposita 50 e a Thread 2 saca 20 de um saldo de 100; as duas leem 100 antes de qualquer uma gravar, a Thread 1 grava 150 e a Thread 2 grava 80 por cima; o saldo termina em 80 quando o esperado era 130](./img/race-condition.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Threads do mesmo processo **compartilham a memória**. É isso que as torna rápidas para se comunicar e perigosas quando duas mexem no mesmo dado.
 - `contador++` parece uma operação, mas são três: ler, somar e gravar. Se duas threads se intercalam no meio, uma atualização se perde, sem erro nenhum.

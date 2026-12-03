@@ -12,7 +12,7 @@ fontes:
 
 ![Comparação animada entre WEP, WPA, WPA2 e WPA3: cifra RC4, RC4 com TKIP, AES-CCMP e AES-CCMP; autenticação personal por chave fixa, PSK, PSK e SAE; ataque offline à senha possível em todos menos no WPA3; status quebrado, legado, aceitável e o atual](./img/wifi-seguranca-geracoes.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **WEP** está quebrado há duas décadas e **WPA/TKIP** é legado. O mínimo aceitável é **WPA2 com AES (CCMP)**; o recomendado é **WPA3**.
 - No WPA2-Personal, quem captura o handshake de um cliente pode testar senhas **offline**, no próprio computador, sem limite de tentativas. A força da senha decide tudo.

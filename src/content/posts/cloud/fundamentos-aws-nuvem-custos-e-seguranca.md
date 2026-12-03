@@ -12,7 +12,7 @@ fontes:
 
 ![Camadas animadas da responsabilidade compartilhada na AWS: dados, IAM e acessos, sistema operacional e aplicação no EC2 e a rede da VPC ficam com você; virtualização, hardware e rede global e os data centers ficam com a AWS](./img/aws-responsabilidade.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - A AWS se organiza em **regiões** independentes, cada uma com várias **zonas de disponibilidade** (AZs). Alta disponibilidade começa por espalhar recursos entre AZs.
 - O custo depende do modelo de compra (sob demanda, reservado, spot), do serviço, da região e da **transferência de dados**, que é a linha que mais surpreende na fatura.

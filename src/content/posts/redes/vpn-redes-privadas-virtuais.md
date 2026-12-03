@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado de uma VPN WireGuard: o pc em casa, com wg0 10.99.0.2, passa pelo roteador NAT 198.51.100.2 e chega ao gateway VPN em 203.0.113.10 na porta 51820, que entrega o tráfego à intranet em 10.20.0.5; no caminho só existe UDP cifrado](./img/vpn-wireguard.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Uma **VPN** encapsula pacotes de uma rede privada dentro de pacotes cifrados que atravessam a internet. Para as pontas, é como se existisse um cabo entre elas.
 - **Site-to-site** liga redes inteiras (matriz e filial, on-premise e nuvem). **Remote access** liga um dispositivo à rede da empresa.

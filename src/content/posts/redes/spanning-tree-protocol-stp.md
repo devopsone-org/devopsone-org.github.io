@@ -13,7 +13,7 @@ fontes:
 
 ![Máquina de estados animada de uma porta STP: a porta bloqueada do sw3 passa para listening quando a root port cai, para learning depois de 15 segundos, para forwarding aos 31 segundos, e volta a blocking quando o link principal retorna](./img/stp-estados-porta.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Quadros Ethernet não têm TTL. Com dois caminhos entre switches, um único broadcast circula para sempre e se multiplica: é a **tempestade de broadcast**.
 - O **STP** elege uma **root bridge** (menor Bridge ID) e deixa ativo só um caminho até ela, bloqueando as portas redundantes.

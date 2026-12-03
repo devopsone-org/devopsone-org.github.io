@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado no roteador r1: ip route mostra as redes conectadas e a rota padrão; depois de adicionar 203.0.113.0/25 via 192.168.1.11, ip route get 203.0.113.10 escolhe a rota /25 e ip route get 203.0.113.200 cai na rota padrão](./img/roteamento-ip-route.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Cada roteador decide **só o próximo salto**, consultando a própria tabela. Ninguém conhece o caminho inteiro.
 - Entre várias rotas que servem, vence a **mais específica** (longest prefix match). A rota padrão, `0.0.0.0/0`, é a menos específica de todas.

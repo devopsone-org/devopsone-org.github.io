@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado: com depends_on em service_started, o app sobe antes do Postgres e falha com Connection refused; com service_healthy, o Compose espera o banco ficar Healthy e o app conecta](./img/compose-healthcheck.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **Compose** descreve vários containers, suas redes e volumes num arquivo só, e sobe tudo com `docker compose up`.
 - Cada serviço vira um nome de DNS na rede do projeto: o app acha o banco em `db:5432`, sem IP fixo.

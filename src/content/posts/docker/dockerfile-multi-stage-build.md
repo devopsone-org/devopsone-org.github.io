@@ -12,7 +12,7 @@ fontes:
 
 ![Comparação animada entre uma imagem Docker de estágio único e uma multi-stage do mesmo servidor Go: 477 MB contra 13,5 MB, compilador incluído contra deixado no build, shell disponível contra inexistente, root contra nonroot; o estágio único só vence no debug](./img/multistage-vs-unico.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Num **multi-stage build**, um estágio compila e outro só recebe o resultado. Compilador, código-fonte e dependências de build ficam para trás.
 - No laboratório deste post, o mesmo servidor Go caiu de **477 MB para 13,5 MB**, sem shell e rodando como usuário comum.

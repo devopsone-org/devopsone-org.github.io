@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado depurando um serviço: systemctl status mostra a minha-api como failed; journalctl revela o erro real, um módulo não encontrado; depois de corrigir o caminho, restart e is-active respondem active](./img/systemd-falha.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **systemd** é o processo 1 da maioria das distros: sobe os serviços no boot, na ordem certa, e reinicia os que caem.
 - Um serviço é um arquivo `.service` com três seções: quando subir (`[Unit]`), como rodar (`[Service]`) e em que alvo de boot entrar (`[Install]`).

@@ -13,7 +13,7 @@ fontes:
 
 ![Animação de métrica: o número 6 réplicas aparece como resultado de arredondar para cima 3 vezes 140% dividido por 70%; a barra de CPU média chega a 140% do request, passando da linha do alvo de 70%; embaixo, réplicas indo de 3 para 6, alvo de 70% e limites de 2 a 10](./img/hpa-calculo.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **HPA** ajusta o número de réplicas de um Deployment comparando o uso atual com um alvo.
 - A conta é uma proporção: `réplicas desejadas = ⌈réplicas atuais × uso atual ÷ alvo⌉`.

@@ -13,7 +13,7 @@ fontes:
 
 ![Animação em binário: o IP 172.20.1.5 passa por um AND com a máscara /12, 255.240.0.0; os 12 primeiros bits ficam fixos e o resultado é a rede 172.16.0.0, a faixa privada 172.16.0.0/12; 172.32.0.1 daria 172.32.0.0, fora dela](./img/ipv4-privado-bits.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Um IPv4 tem **32 bits**. A **máscara** (ou o prefixo CIDR, como `/24`) diz quantos desses bits identificam a rede; o resto identifica o host.
 - Saber se um endereço pertence a uma faixa é uma conta de **AND** bit a bit entre o IP e a máscara, como no GIF.

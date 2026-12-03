@@ -13,7 +13,7 @@ fontes:
 
 ![Linha do tempo animada de um incidente: às 14:02 o alerta de 8% de respostas 5xx, às 14:03 a liveness falha e o kubelet reinicia o container, às 14:04 os erros caem, às 14:06 o incidente é registrado mesmo assim, às 16:40 os erros voltam por vazamento de memória e no D+2 acontece o postmortem blameless](./img/incidente-self-healing.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Um incidente passa por detectar, registrar, priorizar, responder e aprender. Pular o registro é o que faz o mesmo problema voltar.
 - **Self-healing** reduz o tempo fora do ar, mas pode esconder a causa. Reinício automático não é correção.

@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada entre IPv4 e IPv6: notação 192.168.1.10 contra fd00:1::10; resolução de MAC por ARP em broadcast contra NDP em multicast; broadcast existe no IPv4 e não existe no IPv6; endereços por DHCP contra SLAAC ou DHCPv6; NAT como regra contra NAT em geral desnecessário; rede local /24 comum contra /64 sempre](./img/ipv6-vs-ipv4.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Um IPv6 tem **128 bits**, escritos em 8 grupos hexadecimais. A rede local padrão é uma **/64**: 64 bits de prefixo, 64 de identificador de interface.
 - Toda interface com IPv6 tem pelo menos um endereço **link-local** (`fe80::/10`), criado sozinha, mesmo sem roteador nem DHCP.

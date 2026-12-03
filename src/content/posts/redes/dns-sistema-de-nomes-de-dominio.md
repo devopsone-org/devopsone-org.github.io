@@ -13,7 +13,7 @@ fontes:
 
 ![Animação passo a passo: o cliente pergunta ao resolver, que consulta o root, depois o TLD .com e por fim o servidor autoritativo, guarda a resposta em cache e devolve ao cliente](./img/dns-resolucao.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O DNS traduz nomes em informações, quase sempre em endereços IP.
 - Quem faz o trabalho pesado é o **resolver recursivo**: ele pergunta ao root, ao TLD e ao servidor autoritativo, um de cada vez.

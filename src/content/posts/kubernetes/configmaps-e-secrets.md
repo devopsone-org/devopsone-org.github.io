@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada entre ConfigMap e Secret: no etcd, texto puro contra base64 sem cifra; criptografia e acesso pedem mais cuidado no Secret; os dois atualizam sozinhos quando montados como volume, só mudam com restart quando usados como variável de ambiente, e têm limite de 1 MiB](./img/configmap-vs-secret.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **ConfigMap** guarda configuração comum; **Secret** guarda senhas, tokens e chaves. Os dois tiram a configuração de dentro da imagem.
 - O Secret fica em **base64**, que é só codificação. Sem encryption at rest no etcd e RBAC restrito, ele não está protegido.

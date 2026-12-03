@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada entre par trançado Cat 6A, fibra multimodo OM4 e fibra monomodo OS2: 10 Gbit/s até 100 m, cerca de 400 m e 10 km ou mais; o cobre sofre interferência eletromagnética e as fibras são imunes; só o cobre leva energia por PoE; o cobre tem o menor custo de porta](./img/meios-transmissao.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Par trançado** (cobre) é barato, leva energia (PoE) e cobre até **100 m** por lance. É o padrão do rack até a mesa.
 - **Fibra** usa luz: imune a interferência elétrica e com alcance de centenas de metros (**multimodo**) a dezenas de quilômetros (**monomodo**).

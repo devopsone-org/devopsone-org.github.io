@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado: os nomes relatorio.txt e copia-hard.txt apontam para o mesmo inode 20452246, com links=2, que aponta para os blocos de dados; o symlink atalho.txt aponta apenas para o texto relatorio.txt, um caminho](./img/inode-links.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **inode** guarda tudo sobre o arquivo (dono, permissões, tamanho, onde estão os blocos), **menos o nome**. O nome fica no diretório, que é uma tabela nome → número do inode.
 - Um **hard link** é mais um nome para o mesmo inode. Um **symlink** é um arquivo que guarda um caminho, e quebra se o caminho mudar.

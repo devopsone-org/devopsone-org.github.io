@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada entre SSH, FTP, SFTP e FTPS: a senha trafega cifrada em SSH, SFTP e FTPS e em texto claro no FTP; SSH e SFTP usam a porta 22 e uma porta só no firewall, FTP e FTPS usam a 21 ou 990 e várias portas de dados; SFTP é baseado em SSH e FTPS em FTP](./img/ssh-ftp-sftp-ftps.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **SSH** dá shell remoto cifrado e autenticado, na porta TCP 22. **SFTP** é transferência de arquivos **dentro** de uma sessão SSH, na mesma porta.
 - **FTP** manda usuário, senha e arquivos em texto claro, e usa conexões separadas para controle e dados. **FTPS** é o FTP envolto em TLS.

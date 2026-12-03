@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado com Bob, Postfix, Dovecot e Ana: Bob entrega uma mensagem para ana por SMTP na porta 25, o Postfix grava no Maildir, Ana lê por POP3 na porta 110 e cria uma pasta por IMAP na porta 143, e uma tentativa de Bob de enviar para um domínio de fora é recusada com o código 454](./img/smtp-pop3-imap.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **SMTP** leva a mensagem: do cliente ao servidor do remetente (porta 587, autenticado) e entre servidores (porta 25), guiado pelo registro **MX** do domínio de destino.
 - **POP3** baixa as mensagens para o cliente. **IMAP** deixa tudo no servidor e sincroniza pastas e flags entre vários dispositivos.

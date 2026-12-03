@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada de três filas num link de 10 Mbit/s saturado por upload: com FIFO o ping vai de 0,1 ms para 1.303 ms; com uma classe de prioridade para pacotes marcados com DSCP EF, o ping marcado fica em 0,1 ms; com fq_codel, todos os fluxos ficam em torno de 3 ms; a vazão do upload é de 9,5 Mbit/s nos três casos](./img/qos-fila-prioridade.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - QoS só faz diferença quando há **fila**, ou seja, quando o link está congestionado. Com folga, todo pacote sai na hora.
 - O caminho é **classificar** o tráfego, **marcar** (DSCP no cabeçalho IP) e dar a cada classe uma **fila** com regras próprias de prioridade e banda.

@@ -13,7 +13,7 @@ fontes:
 
 ![Animação de métrica: o número 43,2 minutos sobe na tela como a falha permitida em 30 dias com SLO de 99,9%; uma barra mostra 62% do error budget consumido, abaixo da linha de alerta de 80% que congela releases; embaixo, 7h12 para 99%, 43 min para 99,9% e 4min19s para 99,99%](./img/slo-error-budget.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **SLI** é o que você mede, **SLO** é a meta interna, **SLA** é o contrato com o cliente.
 - O **error budget** é a falha que o SLO permite. Com 99,9% em 30 dias, são 43,2 minutos.

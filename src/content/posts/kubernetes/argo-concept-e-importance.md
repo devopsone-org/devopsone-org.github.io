@@ -13,7 +13,7 @@ fontes:
 
 ![Animação passo a passo do GitOps: você faz merge de um PR que muda a imagem para v1.5; o Argo CD lê o Git, vê que o cluster ainda roda v1.4 e marca OutOfSync; com auto-sync aplica a diferença; quando alguém escala na mão, ele detecta o drift e desfaz a mudança](./img/gitops-argocd.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **Argo CD** é um controller que roda dentro do cluster e faz o estado do Kubernetes ficar igual ao que está num repositório Git.
 - Isso é **GitOps**: o Git é a fonte da verdade, e o deploy acontece por pull, de dentro do cluster, e não por um pipeline empurrando `kubectl apply`.

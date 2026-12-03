@@ -12,7 +12,7 @@ fontes:
 
 ![Máquina de estados animada de um circuit breaker: de CLOSED vai para OPEN depois de 5 timeouts; após 30 segundos passa a HALF-OPEN e deixa uma chamada de teste passar; o teste falha e o circuito volta a OPEN; na segunda tentativa o teste dá certo e ele volta a CLOSED](./img/circuit-breaker-estados.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Timeout** limita quanto tempo você espera; **retry** tenta de novo o que falhou por acaso; **circuit breaker** para de chamar quem está claramente doente; **bulkhead** impede que uma dependência consuma todos os recursos.
 - Uma dependência **lenta** é mais perigosa que uma fora do ar: cada chamada presa segura uma thread, e o serviço que chama cai junto.

@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado: o navegador acessa localhost:8080, publicado pelo container web; dentro da rede app-net, a web chama a api pelo nome e a api chama o db, que grava num volume pgdata](./img/docker-rede-volume.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Numa rede **bridge customizada**, containers se encontram pelo **nome**, via DNS do Docker. Na bridge padrão, não.
 - Só publique (`-p`) a porta de quem precisa ser acessado de fora. O banco não precisa.

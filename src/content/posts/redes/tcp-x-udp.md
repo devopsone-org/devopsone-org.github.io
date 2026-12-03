@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada entre TCP e UDP: início com handshake contra envio direto, entrega com ACK contra sem garantia, ordem garantida contra não garantida, cabeçalho de 20 a 60 bytes contra 8 bytes, controle de congestionamento e usos típicos](./img/tcp-vs-udp.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **TCP** entrega tudo, em ordem, e se adapta à rede. O preço é o handshake antes de começar e mais controle durante a conexão.
 - **UDP** só empacota e envia. Perda, ordem e ritmo ficam por conta da aplicação.

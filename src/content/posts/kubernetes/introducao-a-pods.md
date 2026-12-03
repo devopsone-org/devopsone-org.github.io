@@ -13,7 +13,7 @@ fontes:
 
 ![Máquina de estados animada da vida de um Pod: de Pending vai para Running quando a imagem fica pronta; o container cai e entra em CrashLoopBackOff, espera e reinicia, voltando a Running; por fim termina com exit 0 e o Pod fica Succeeded](./img/pod-ciclo-de-vida.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Um **Pod** é a menor unidade que o Kubernetes agenda: um ou mais containers que dividem o mesmo IP, o mesmo `localhost` e os volumes declarados.
 - Pods são **descartáveis**. Quando um morre, ninguém o ressuscita; quem cria um substituto é um controlador, como o Deployment.

@@ -12,7 +12,7 @@ fontes:
 
 ![Animação bit a bit da umask: a permissão padrão de arquivo 666 (rw-rw-rw-) e a umask 022 aparecem em três grupos, dono, grupo e outros; a operação AND NOT tira a escrita do grupo e dos outros, e o resultado é 644 (rw-r--r--)](./img/umask-022.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Cada arquivo tem três trincas de bits, para **dono**, **grupo** e **outros**, com leitura (r = 4), escrita (w = 2) e execução (x = 1). O `640` é só a soma de cada trinca.
 - A **umask** decide a permissão com que tudo nasce: ela tira bits do padrão (666 para arquivos, 777 para diretórios). Com umask `022`, arquivos nascem `644`.

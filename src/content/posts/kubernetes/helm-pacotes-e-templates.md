@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado com o ciclo de uma release Helm: helm install cria a revisão 1, um upgrade com três réplicas cria a 2, um upgrade com uma tag de imagem inexistente falha por timeout, e helm rollback app-dev 2 volta à última versão boa](./img/helm-rollback.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Um **chart** é um pacote de templates de manifests; os **values** preenchem esses templates; uma **release** é o chart instalado com um conjunto de values.
 - Cada `install`, `upgrade` ou `rollback` gera uma **revisão** numerada, e o histórico fica guardado no próprio cluster.

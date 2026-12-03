@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado do DHCP capturado no laboratório: o cliente sem IP manda Discover em broadcast, o servidor oferece 192.168.1.130, o cliente pede esse endereço e o servidor confirma com ACK por 86400 segundos, junto com gateway, máscara e DNS](./img/dhcp-dora-lab.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **DHCP** entrega a um host novo tudo o que ele precisa para entrar na rede: IP, máscara, gateway, DNS e o prazo da concessão (**lease**).
 - São quatro mensagens, **DORA**: Discover, Offer, Request, ACK. As duas primeiras do cliente vão em broadcast, porque ele ainda não tem endereço.

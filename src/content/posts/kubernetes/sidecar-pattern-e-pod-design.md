@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado de um Pod com sidecars: o cliente chega ao container proxy, que repassa para a app por localhost; a app grava logs num volume emptyDir, de onde o container log-shipper lê e envia para o Loki, fora do Pod](./img/sidecar-pod.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Containers do mesmo Pod dividem **IP, `localhost` e os volumes** declarados. Isso permite separar responsabilidades em processos diferentes que funcionam como uma unidade.
 - **Sidecar** é o container auxiliar que estende a aplicação: proxy, coletor de logs, sincronizador de configuração.

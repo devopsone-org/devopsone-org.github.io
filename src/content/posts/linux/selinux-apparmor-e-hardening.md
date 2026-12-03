@@ -13,7 +13,7 @@ fontes:
 
 ![Checklist animado de hardening básico de um servidor Linux sendo marcado item a item: SSH só com chave, sem login direto como root, só os serviços necessários, SELinux ou AppArmor ativos, atualizações de segurança automáticas e capabilities no lugar de root](./img/hardening-checklist.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - As permissões `rwx` (DAC) são decididas pelo dono do arquivo. **SELinux** e **AppArmor** (MAC) impõem uma política por cima, que nem o root contorna.
 - **Capabilities** quebram o poder do root em pedaços, para cada processo receber só o que precisa.

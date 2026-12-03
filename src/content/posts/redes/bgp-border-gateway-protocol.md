@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado no roteador r1, AS 65001, rodando FRR: a tabela BGP mostra 203.0.113.0/24 por dois vizinhos e escolhe o caminho direto pelo AS 65003; depois de uma route-map que aplica local-preference 200 ao que vem do r2, o melhor caminho passa a ser o mais longo, 65002 65003](./img/bgp-local-pref.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **BGP** troca rotas entre **sistemas autônomos** (AS) por sessões **TCP na porta 179**. Cada rota carrega o **AS-PATH**, a lista de ASes por onde o anúncio passou.
 - A escolha do melhor caminho segue uma ordem de atributos: **LOCAL_PREF** vem antes do tamanho do AS-PATH. Política vence distância.

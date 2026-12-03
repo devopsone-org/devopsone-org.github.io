@@ -12,7 +12,7 @@ fontes:
 
 ![Terminal animado com o fluxo do Terraform: init prepara o diretório, plan mostra 1 recurso a criar, apply cria e grava o state; depois de mudar um atributo no código, o plan avisa que o recurso será destruído e recriado](./img/terraform-plan-apply.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O Terraform descreve a infraestrutura desejada em código e calcula a diferença entre esse código e o que existe de fato, registrado no **state**.
 - O `plan` é o momento de revisar. Uma linha `must be replaced` significa que o recurso vai ser **destruído e recriado**, e isso pode ser um banco de dados.

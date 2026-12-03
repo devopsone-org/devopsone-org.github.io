@@ -13,7 +13,7 @@ fontes:
 
 ![Comparação animada entre rolling, blue-green e canary: o rolling vence em infraestrutura extra e complexidade, o canary limita o raio de impacto a uma fatia, blue-green e canary fazem rollback em segundos, e só o blue-green evita duas versões atendendo juntas](./img/deploy-3-estrategias.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **Rolling** troca as instâncias aos poucos. **Blue-Green** troca todo o tráfego de uma vez entre dois ambientes. **Canary** expõe a versão nova a uma fatia pequena do tráfego e aumenta conforme as métricas confirmam.
 - O que diferencia as três é o **raio de impacto** de um bug e a **velocidade do rollback**.

@@ -13,7 +13,7 @@ fontes:
 
 ![Terminal animado: kubectl set image atualiza o Deployment, rollout status acompanha a troca dos Pods, get rs mostra o ReplicaSet novo com 3 réplicas e o antigo com 0, e rollout undo volta à versão anterior](./img/rollout-rollback.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **ReplicaSet** mantém N cópias de um Pod. O **Deployment** gerencia ReplicaSets, e é isso que permite rollout e rollback.
 - Cada mudança no template do Pod cria um ReplicaSet novo. O antigo fica com 0 réplicas, guardado para o rollback.

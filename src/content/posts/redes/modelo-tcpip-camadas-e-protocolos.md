@@ -13,7 +13,7 @@ fontes:
 
 ![Camadas animadas de uma requisição capturada com tcpdump: na aplicação, GET / HTTP/1.1 com Host 203.0.113.10; no transporte, TCP da porta 60738 para a 80 com flag SYN; na internet, IP de 192.168.1.10 para 203.0.113.10 com TTL 64; no acesso à rede, um quadro Ethernet do MAC do pc para o MAC do gateway](./img/tcpip-captura-camadas.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O modelo TCP/IP tem quatro camadas: **aplicação** (o que o programa diz), **transporte** (portas, TCP ou UDP), **internet** (endereços IP e roteamento) e **acesso à rede** (Ethernet, Wi-Fi).
 - Ao enviar, cada camada embrulha os dados da de cima com o próprio cabeçalho. Ao receber, desembrulha na ordem inversa.

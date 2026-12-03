@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado: o Pod web, que exige disk=ssd, passa pelo Scheduler; a ligação para o node-b, com disco hdd, e para o node-gpu, que tem taint, aparecem bloqueadas em vermelho; o tráfego segue só para o node-a, que tem o label disk=ssd](./img/scheduling-taint.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O Scheduler faz duas etapas: **filtra** os nós onde o Pod não pode rodar e **pontua** os que sobraram.
 - **Affinity** e `nodeSelector` atraem o Pod para certos nós. **Taints** repelem Pods de um nó, a menos que o Pod tenha a **toleration**.

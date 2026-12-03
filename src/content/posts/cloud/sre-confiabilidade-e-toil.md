@@ -13,7 +13,7 @@ fontes:
 
 ![Métrica animada: 54% da semana de on-call foi toil, 10,1 de 18,6 horas, acima do teto de 50%; as maiores fontes foram restart manual de worker, criação de acessos, deploy à mão e alertas que se resolvem sozinhos](./img/sre-toil.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **SRE** trata operação como problema de engenharia: confiabilidade definida em números (SLOs), medida e melhorada com código.
 - **Toil** é o trabalho manual, repetitivo e automatizável que cresce junto com o sistema. A regra do Google é manter o toil abaixo de **50%** do tempo de cada SRE.

@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado entre pc, r1 e srv: o pc pergunta em broadcast quem tem 192.168.1.1, o gateway r1 responde com o próprio MAC, o pc manda o pacote para 203.0.113.10 usando o MAC do r1, e o r1 repassa ao srv com um quadro novo](./img/arp-gateway.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Para mandar um quadro Ethernet, o host precisa do **MAC** do próximo salto. O **ARP** descobre esse MAC a partir do IP, com uma pergunta em broadcast.
 - Se o destino está em **outra rede**, o host não pergunta pelo destino: pergunta pelo MAC do **gateway**.

@@ -12,7 +12,7 @@ fontes:
 
 ![Animação em binário de um endereço virtual de 32 bits, 0x08049A3C: os 20 bits da esquerda são o número da página, que vai para a page table; um AND com 0xFFF isola os 12 bits da direita, o offset 0xA3C, que não muda na tradução](./img/memoria-pagina-offset.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Cada processo enxerga um espaço de endereços **virtual** e só dele. O kernel e a MMU traduzem cada endereço para a memória física, página por página (4 KiB no x86).
 - Memória é entregue **sob demanda**: `malloc` de 512 MiB não ocupa 512 MiB de RAM até o programa escrever nas páginas.

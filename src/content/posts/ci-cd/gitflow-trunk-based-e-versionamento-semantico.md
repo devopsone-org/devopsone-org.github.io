@@ -14,7 +14,7 @@ fontes:
 
 ![Grafo de Git animado: a main começa na tag v1.4.0; uma branch curta feat/checkout nasce e volta no mesmo dia; a main recebe a tag v1.5.0; depois uma branch fix/timeout volta para a main com a tag v1.5.1](./img/trunk-based-semver.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **GitFlow** organiza o trabalho em branches longas (`main`, `develop`) e serve bem a quem lança versões numeradas e mantém mais de uma em paralelo.
 - **Trunk-Based** integra tudo na `main` várias vezes ao dia, com branches de horas e feature flags. Combina com deploy contínuo.

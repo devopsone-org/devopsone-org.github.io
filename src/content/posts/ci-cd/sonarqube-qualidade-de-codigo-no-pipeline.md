@@ -13,7 +13,7 @@ fontes:
 
 ![Animação de métrica: duas condições falharam no Quality Gate e o status é FAILED; a barra de duplicação no código novo chega a 6%, acima do máximo de 3%; embaixo, cobertura de 74% contra o mínimo de 80%, duplicação de 6% e zero vulnerabilidades novas](./img/sonar-quality-gate.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **SonarQube** analisa o código em busca de bugs, vulnerabilidades, code smells, duplicação e falta de cobertura de testes.
 - O que muda o jogo é o **Quality Gate**: condições que, se não forem atendidas, **falham o pipeline**.

@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado: o API Server fala com o kubelet, que dentro do nó se liga a três caixas: CRI com containerd, ou CRI-O; CNI com Cilium, ou Calico e Flannel; e CSI com um driver de storage como EBS, Ceph ou NFS](./img/kubelet-interfaces.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O Kubernetes não implementa runtime, rede nem storage. Ele define três **interfaces**, e qualquer fornecedor pode implementá-las.
 - **CRI** roda os containers, **CNI** dá rede aos Pods e **CSI** conecta os volumes.

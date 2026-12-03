@@ -13,7 +13,7 @@ fontes:
 
 ![Pilha animada das camadas de armazenamento no Kubernetes, de cima para baixo: Pod que monta o volume, PVC com o pedido de 10Gi, PV com o volume real, StorageClass que diz como criar o disco, driver CSI que fala com o storage e o disco onde os bytes moram](./img/storage-camadas.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O filesystem do container some com ele. Para persistir dados, o Kubernetes separa o **pedido** (PVC) do **volume real** (PV).
 - Com uma **StorageClass**, o PV e o disco são criados sozinhos quando o PVC aparece. Isso é provisionamento dinâmico.

@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado do traceroute entre pc, r1, r2 e srv: com TTL 1 o pacote morre em r1, que responde Time exceeded; com TTL 2 morre em r2; com TTL 3 chega ao srv, que responde](./img/icmp-ttl-traceroute.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - **ICMP** é o protocolo de controle do IP: carrega diagnósticos e avisos de erro, como "destino inalcançável" e "TTL expirou".
 - O **ping** manda Echo Request e espera Echo Reply. O **traceroute** manda pacotes com TTL 1, 2, 3... e coleta os avisos de cada roteador que descarta o pacote.

@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama de sequência animado do NTP: o pedido do cliente sai em T1 e chega ao servidor em T2; a resposta sai do servidor em T3 e chega ao cliente em T4; com os quatro tempos, offset é a média de T2 menos T1 e T3 menos T4, e o atraso é T4 menos T1 menos o tempo que o servidor levou](./img/ntp-quatro-tempos.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - O **NTP** sincroniza relógios pela rede, em UDP 123. Cada troca carrega **quatro carimbos de tempo**, e com eles o cliente separa o atraso da rede do erro do próprio relógio.
 - **Stratum** é a distância até uma referência de tempo (GPS, relógio atômico), não a qualidade do hardware.

@@ -13,7 +13,7 @@ fontes:
 
 ![Diagrama animado: o cliente chega por HTTPS a um único LoadBalancer, que entrega ao Ingress; o Ingress manda o path / para o Service web e /api para o Service api, cada um com seus Pods](./img/ingress-roteamento.gif)
 
-## Em 30 segundos
+## Resumo rápido
 
 - Um Service `LoadBalancer` por aplicação sai caro. O **Ingress** coloca várias aplicações HTTP atrás de um único IP, roteando por host e path.
 - O recurso Ingress é só a regra. Quem roteia de verdade é o **Ingress Controller**, e sem ele nada acontece.
