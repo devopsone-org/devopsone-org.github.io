@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [kubernetes/deployments-e-replicasets, kubernetes/argo-concept-e-importance, cloud/sli-slo-sla-error-budget]
+fontes:
+  - { titulo: "Martin Fowler: BlueGreenDeployment", url: "https://martinfowler.com/bliki/BlueGreenDeployment.html" }
+  - { titulo: "Danilo Sato: CanaryRelease", url: "https://martinfowler.com/bliki/CanaryRelease.html" }
+  - { titulo: "Pete Hodgson: Feature Toggles", url: "https://martinfowler.com/articles/feature-toggles.html" }
 ---
 
 ![Comparação animada entre rolling, blue-green e canary: o rolling vence em infraestrutura extra e complexidade, o canary limita o raio de impacto a uma fatia, blue-green e canary fazem rollback em segundos, e só o blue-green evita duas versões atendendo juntas](./img/deploy-3-estrategias.gif)

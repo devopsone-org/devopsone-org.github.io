@@ -1,0 +1,19 @@
+---
+interface Props {
+  fontes: { titulo: string; url: string }[];
+}
+
+const { fontes } = Astro.props;
+---
+
+{fontes.length > 0 && (
+  <aside class="post-sources">
+    <h2>Fontes</h2>
+    <p>Este post foi escrito com base nestas leituras:</p>
+    <ul>
+      {fontes.map((f) => (
+        <li><a href={f.url} target="_blank" rel="noopener noreferrer">{f.titulo}</a></li>
+      ))}
+    </ul>
+  </aside>
+)}

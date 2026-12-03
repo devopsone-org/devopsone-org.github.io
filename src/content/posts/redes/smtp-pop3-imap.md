@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/tcp-x-udp]
 related: [redes/dns-sistema-de-nomes-de-dominio]
+fontes:
+  - { titulo: "Cloudflare: O que é SMTP?", url: "https://www.cloudflare.com/pt-br/learning/email-security/what-is-smtp/" }
+  - { titulo: "Postfix: Basic Configuration", url: "https://www.postfix.org/BASIC_CONFIGURATION_README.html" }
+  - { titulo: "RFC 7505: A \"Null MX\" No Service Resource Record", url: "https://datatracker.ietf.org/doc/html/rfc7505" }
 ---
 
 ![Diagrama de sequência animado com Bob, Postfix, Dovecot e Ana: Bob entrega uma mensagem para ana por SMTP na porta 25, o Postfix grava no Maildir, Ana lê por POP3 na porta 110 e cria uma pasta por IMAP na porta 143, e uma tentativa de Bob de enviar para um domínio de fora é recusada com o código 454](./img/smtp-pop3-imap.gif)

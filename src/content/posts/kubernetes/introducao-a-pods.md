@@ -5,6 +5,10 @@ date: 2026-09-26
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/arquitetura-do-cluster]
 related: [kubernetes/deployments-e-replicasets, kubernetes/sidecar-pattern-e-pod-design, kubernetes/probes-e-resource-limits]
+fontes:
+  - { titulo: "Kubernetes: Pods", url: "https://kubernetes.io/pt-br/docs/concepts/workloads/pods/" }
+  - { titulo: "Kubernetes: Pod Lifecycle", url: "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/" }
+  - { titulo: "Ian Lewis: What are Kubernetes Pods anyway?", url: "https://www.ianlewis.org/en/what-are-kubernetes-pods-anyway" }
 ---
 
 ![Máquina de estados animada da vida de um Pod: de Pending vai para Running quando a imagem fica pronta; o container cai e entra em CrashLoopBackOff, espera e reinicia, voltando a Running; por fim termina com exit 0 e o Pod fica Succeeded](./img/pod-ciclo-de-vida.gif)

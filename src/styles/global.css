@@ -316,3 +316,39 @@ body {
 .post-links a:hover {
   text-decoration: underline;
 }
+
+/* Fontes do post: discreto, no fim da página */
+.post-sources {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  border-top: 1px dashed var(--color-rule);
+  padding-top: 1em;
+}
+.post-sources h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.post-sources p {
+  margin-top: 0.4em;
+}
+.post-sources ul {
+  margin-top: 0.4em;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.post-sources li + li {
+  margin-top: 0.25em;
+}
+.post-sources a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 2px;
+}
+.post-sources a:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}

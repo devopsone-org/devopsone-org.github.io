@@ -4,6 +4,10 @@ description: "Como manter centenas de servidores em estado consistente sem execu
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [cloud/iac-com-terraform]
+fontes:
+  - { titulo: "Red Hat: Ansible, o que você precisa saber", url: "https://www.redhat.com/pt-br/topics/automation/learning-ansible-tutorial" }
+  - { titulo: "Ansible Docs: Getting started", url: "https://docs.ansible.com/ansible/latest/getting_started/index.html" }
+  - { titulo: "DigitalOcean: How to Use Ansible, a reference guide", url: "https://www.digitalocean.com/community/cheatsheets/how-to-use-ansible-cheat-sheet-guide" }
 ---
 
 ![Terminal animado com três execuções do mesmo playbook: a primeira altera o template e dispara o handler, com changed=3; a segunda termina com changed=0; a terceira, em modo check com diff depois de uma edição manual, mostra workers=16 voltando para workers=4](./img/ansible-idempotencia.gif)

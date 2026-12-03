@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/deployments-e-replicasets, kubernetes/volumes-persistentes]
 related: [kubernetes/services-e-tipos, kubernetes/scheduling-affinity-taints-tolerations]
+fontes:
+  - { titulo: "Kubernetes: StatefulSets", url: "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/" }
+  - { titulo: "Kubernetes: DaemonSet", url: "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/" }
+  - { titulo: "Kubernetes: CronJob", url: "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/" }
 ---
 
 ![Lista animada numerada de controllers: Deployment para Pods intercambiáveis, StatefulSet para nome e disco fixos, DaemonSet para um Pod por nó, Job para tarefas que terminam e CronJob para Jobs agendados](./img/workloads-lista.gif)

@@ -5,6 +5,10 @@ date: 2026-09-26
 updatedDate: 2026-12-02
 prerequisites: [ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [ci-cd/pipeline-com-gitlab-ci, ci-cd/pipeline-com-gitea-actions, ci-cd/sonarqube-qualidade-de-codigo-no-pipeline]
+fontes:
+  - { titulo: "GitHub Docs: Entendendo o GitHub Actions", url: "https://docs.github.com/pt/actions/about-github-actions/understanding-github-actions" }
+  - { titulo: "freeCodeCamp: Learn to use GitHub Actions, a step-by-step guide", url: "https://www.freecodecamp.org/news/learn-to-use-github-actions-step-by-step-guide/" }
+  - { titulo: "rhysd/actionlint", url: "https://github.com/rhysd/actionlint" }
 ---
 
 ![Animação com três raias de tempo: os jobs lint e test começam juntos, cada um num runner; quando os dois terminam com sucesso, o contador de needs do job build vai de 0 de 2 para 2 de 2 e o build começa](./img/gha-jobs-paralelos.gif)

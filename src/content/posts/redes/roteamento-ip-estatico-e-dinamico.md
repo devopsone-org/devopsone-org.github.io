@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/subnetting-ipv4]
 related: [redes/bgp-border-gateway-protocol, redes/mpls-multiprotocol-label-switching, redes/icmp-ping-e-traceroute]
+fontes:
+  - { titulo: "Cloudflare: O que é roteamento?", url: "https://www.cloudflare.com/pt-br/learning/network-layer/what-is-routing/" }
+  - { titulo: "RFC 2453: RIP Version 2", url: "https://datatracker.ietf.org/doc/html/rfc2453" }
+  - { titulo: "Daniil Baturin: iproute2 cheat sheet", url: "https://baturin.org/docs/iproute2/" }
 ---
 
 ![Terminal animado no roteador r1: ip route mostra as redes conectadas e a rota padrão; depois de adicionar 203.0.113.0/25 via 192.168.1.11, ip route get 203.0.113.10 escolhe a rota /25 e ip route get 203.0.113.200 cai na rota padrão](./img/roteamento-ip-route.gif)

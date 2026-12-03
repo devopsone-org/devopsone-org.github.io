@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/http-x-https]
 related: [cloud/alta-disponibilidade-e-escalabilidade, kubernetes/ingress-roteamento-http]
+fontes:
+  - { titulo: "Cloudflare: O que é um proxy reverso?", url: "https://www.cloudflare.com/pt-br/learning/cdn/glossary/reverse-proxy/" }
+  - { titulo: "Cloudflare: O que é balanceamento de carga?", url: "https://www.cloudflare.com/pt-br/learning/performance/what-is-load-balancing/" }
+  - { titulo: "nginx: ngx_http_upstream_module", url: "https://nginx.org/en/docs/http/ngx_http_upstream_module.html" }
 ---
 
 ![Terminal animado com um nginx balanceando dois backends: quatro requisições alternam entre app2 e app1; com o app2 parado, a primeira requisição leva 60 segundos e as seguintes vão direto para o app1; com proxy_connect_timeout de 2 segundos, a mesma queda custa 2 segundos](./img/proxy-lb-failover.gif)

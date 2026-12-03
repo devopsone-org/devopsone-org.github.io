@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos]
 related: [redes/mpls-multiprotocol-label-switching]
+fontes:
+  - { titulo: "Bufferbloat.net: Bufferbloat", url: "https://www.bufferbloat.net/projects/bloat/wiki/Introduction/" }
+  - { titulo: "Linux Advanced Routing & Traffic Control HOWTO", url: "https://lartc.org/howto/" }
+  - { titulo: "RFC 8290: The Flow Queue CoDel Packet Scheduler", url: "https://datatracker.ietf.org/doc/html/rfc8290" }
 ---
 
 ![Comparação animada de três filas num link de 10 Mbit/s saturado por upload: com FIFO o ping vai de 0,1 ms para 1.303 ms; com uma classe de prioridade para pacotes marcados com DSCP EF, o ping marcado fica em 0,1 ms; com fq_codel, todos os fluxos ficam em torno de 3 ms; a vazão do upload é de 9,5 Mbit/s nos três casos](./img/qos-fila-prioridade.gif)

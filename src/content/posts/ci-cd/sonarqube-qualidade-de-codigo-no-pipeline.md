@@ -5,6 +5,10 @@ date: 2026-10-17
 updatedDate: 2026-12-02
 prerequisites: [ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [ci-cd/pipeline-com-github-actions, ci-cd/pipeline-com-gitlab-ci]
+fontes:
+  - { titulo: "SonarQube Server Documentation", url: "https://docs.sonarsource.com/sonarqube-server/latest/" }
+  - { titulo: "Sonar Docs: Understanding quality gates", url: "https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates" }
+  - { titulo: "Martin Fowler: Technical Debt", url: "https://martinfowler.com/bliki/TechnicalDebt.html" }
 ---
 
 ![Animação de métrica: duas condições falharam no Quality Gate e o status é FAILED; a barra de duplicação no código novo chega a 6%, acima do máximo de 3%; embaixo, cobertura de 74% contra o mínimo de 80%, duplicação de 6% e zero vulnerabilidades novas](./img/sonar-quality-gate.gif)

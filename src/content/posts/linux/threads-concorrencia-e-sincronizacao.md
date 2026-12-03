@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [linux/memoria-virtual-paginacao-e-page-fault]
 related: [cloud/resiliencia-timeout-retry-circuit-breaker, kubernetes/probes-e-resource-limits]
+fontes:
+  - { titulo: "OSTEP: Concurrency, An Introduction", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf" }
+  - { titulo: "OSTEP: Common Concurrency Problems", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf" }
+  - { titulo: "LLNL: POSIX Threads Programming", url: "https://hpc-tutorials.llnl.gov/posix/" }
 ---
 
 ![Animação com duas raias de tempo paralelas: a Thread 1 deposita 50 e a Thread 2 saca 20 de um saldo de 100; as duas leem 100 antes de qualquer uma gravar, a Thread 1 grava 150 e a Thread 2 grava 80 por cima; o saldo termina em 80 quando o esperado era 130](./img/race-condition.gif)

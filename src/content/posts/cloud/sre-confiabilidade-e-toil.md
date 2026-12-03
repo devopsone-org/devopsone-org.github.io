@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [cloud/devops-cultura-calms-e-metricas-dora]
 related: [cloud/sli-slo-sla-error-budget, cloud/observabilidade-metricas-logs-traces, cloud/incidentes-self-healing-e-postmortem-blameless]
+fontes:
+  - { titulo: "Google SRE Book: Eliminating Toil", url: "https://sre.google/sre-book/eliminating-toil/" }
+  - { titulo: "Google SRE Book: Introduction", url: "https://sre.google/sre-book/introduction/" }
+  - { titulo: "Red Hat: O que é SRE?", url: "https://www.redhat.com/pt-br/topics/devops/what-is-sre" }
 ---
 
 ![Métrica animada: 54% da semana de on-call foi toil, 10,1 de 18,6 horas, acima do teto de 50%; as maiores fontes foram restart manual de worker, criação de acessos, deploy à mão e alertas que se resolvem sozinhos](./img/sre-toil.gif)

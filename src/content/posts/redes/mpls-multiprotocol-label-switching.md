@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/roteamento-ip-estatico-e-dinamico]
 related: [redes/qos-priorizacao-de-trafego, redes/sdn-e-nfv-redes-programaveis]
+fontes:
+  - { titulo: "Cloudflare: O que é MPLS?", url: "https://www.cloudflare.com/pt-br/learning/network-layer/what-is-mpls/" }
+  - { titulo: "RFC 3031: Multiprotocol Label Switching Architecture", url: "https://datatracker.ietf.org/doc/html/rfc3031" }
+  - { titulo: "Wikipedia: Multiprotocol Label Switching", url: "https://en.wikipedia.org/wiki/Multiprotocol_Label_Switching" }
 ---
 
 ![Fluxo animado de um pacote atravessando uma rede MPLS: o CE A entrega IP puro ao PE1, que empilha o rótulo 20; o P1 troca 20 por 35 sem olhar o IP; o P2, penúltimo salto, remove o rótulo; o PE2 faz o lookup IP e entrega ao CE B](./img/mpls-push-swap-pop.gif)

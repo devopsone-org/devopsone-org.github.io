@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/roteamento-ip-estatico-e-dinamico]
 related: [redes/mpls-multiprotocol-label-switching]
+fontes:
+  - { titulo: "Red Hat: O que é rede definida por software (SDN)?", url: "https://www.redhat.com/pt-br/topics/hyperconverged-infrastructure/what-is-software-defined-networking" }
+  - { titulo: "Red Hat: O que é NFV?", url: "https://www.redhat.com/pt-br/topics/virtualization/what-is-nfv" }
+  - { titulo: "Open vSwitch: OVS Advanced Features tutorial", url: "https://docs.openvswitch.org/en/latest/tutorials/ovs-advanced/" }
 ---
 
 ![Diagrama animado de SDN: uma caixa de controle instala regras com ovs-ofctl add-flow num Open vSwitch br0, que encaminha tráfego para os hosts hA, hB e hC; a ligação para hC na porta 80 aparece bloqueada pela regra priority 200 que descarta TCP de hA para hC:80](./img/sdn-openflow.gif)

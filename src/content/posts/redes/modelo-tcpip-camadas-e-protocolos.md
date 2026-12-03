@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/modelo-osi-7-camadas]
 related: [redes/tcp-x-udp, redes/ipv4-enderecamento-essencial]
+fontes:
+  - { titulo: "Cloudflare: O que é o TCP/IP?", url: "https://www.cloudflare.com/pt-br/learning/ddos/glossary/tcp-ip/" }
+  - { titulo: "RFC 1122: Requirements for Internet Hosts, Communication Layers", url: "https://datatracker.ietf.org/doc/html/rfc1122" }
+  - { titulo: "tcpdump: manual", url: "https://www.tcpdump.org/manpages/tcpdump.1.html" }
 ---
 
 ![Camadas animadas de uma requisição capturada com tcpdump: na aplicação, GET / HTTP/1.1 com Host 203.0.113.10; no transporte, TCP da porta 60738 para a 80 com flag SYN; na internet, IP de 192.168.1.10 para 203.0.113.10 com TTL 64; no acesso à rede, um quadro Ethernet do MAC do pc para o MAC do gateway](./img/tcpip-captura-camadas.gif)

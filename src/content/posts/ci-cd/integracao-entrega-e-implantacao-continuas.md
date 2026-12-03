@@ -4,6 +4,10 @@ description: "A diferença entre CI, Continuous Delivery e Continuous Deployment
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [cloud/devops-cultura-calms-e-metricas-dora, cloud/cicd-estrategias-blue-green-canary-rolling, ci-cd/gitflow-trunk-based-e-versionamento-semantico, ci-cd/sonarqube-qualidade-de-codigo-no-pipeline]
+fontes:
+  - { titulo: "Martin Fowler: Continuous Integration", url: "https://martinfowler.com/articles/continuousIntegration.html" }
+  - { titulo: "Red Hat: O que é CI/CD?", url: "https://www.redhat.com/pt-br/topics/devops/what-is-ci-cd" }
+  - { titulo: "Atlassian: Continuous integration vs. delivery vs. deployment", url: "https://www.atlassian.com/continuous-delivery/principles/continuous-integration-vs-delivery-vs-deployment" }
 ---
 
 ![Animação passo a passo de um pipeline: o commit dispara lint e testes, um teste falha e o feedback volta ao dev em minutos; corrigido, o build gera a imagem app:1.4.2 uma única vez, passa pelos gates de segurança, sobe em staging e chega à produção, com aprovação manual no Delivery e automática no Deployment](./img/pipeline-cicd.gif)

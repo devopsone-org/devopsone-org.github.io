@@ -4,6 +4,10 @@ description: "Como cada processo enxerga seu próprio espaço de endereçamento 
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [linux/threads-concorrencia-e-sincronizacao, kubernetes/probes-e-resource-limits]
+fontes:
+  - { titulo: "OSTEP: Paging, Introduction", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf" }
+  - { titulo: "OSTEP: Paging, Faster Translations (TLBs)", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf" }
+  - { titulo: "LWN: What every programmer should know about memory", url: "https://lwn.net/Articles/250967/" }
 ---
 
 ![Animação em binário de um endereço virtual de 32 bits, 0x08049A3C: os 20 bits da esquerda são o número da página, que vai para a page table; um AND com 0xFFF isola os 12 bits da direita, o offset 0xA3C, que não muda na tradução](./img/memoria-pagina-offset.gif)

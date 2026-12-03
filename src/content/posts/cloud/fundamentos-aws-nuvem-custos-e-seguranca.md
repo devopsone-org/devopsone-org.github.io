@@ -4,6 +4,10 @@ description: "Conceitos de computação em nuvem, infraestrutura global, modelos
 date: 2026-10-17
 updatedDate: 2026-12-02
 related: [cloud/alta-disponibilidade-e-escalabilidade, cloud/iac-com-terraform, cloud/modelos-de-servico-e-multi-cloud]
+fontes:
+  - { titulo: "AWS: Modelo de responsabilidade compartilhada", url: "https://aws.amazon.com/pt/compliance/shared-responsibility-model/" }
+  - { titulo: "AWS IAM: Policy evaluation logic", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html" }
+  - { titulo: "AWS: Preços do Amazon EC2", url: "https://aws.amazon.com/pt/ec2/pricing/" }
 ---
 
 ![Camadas animadas da responsabilidade compartilhada na AWS: dados, IAM e acessos, sistema operacional e aplicação no EC2 e a rede da VPC ficam com você; virtualização, hardware e rede global e os data centers ficam com a AWS](./img/aws-responsabilidade.gif)

@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/roteamento-ip-estatico-e-dinamico]
 related: [redes/mpls-multiprotocol-label-switching]
+fontes:
+  - { titulo: "Cloudflare: O que é BGP?", url: "https://www.cloudflare.com/pt-br/learning/security/glossary/what-is-bgp/" }
+  - { titulo: "FRRouting Docs: BGP", url: "https://docs.frrouting.org/en/latest/bgp.html" }
+  - { titulo: "Cloudflare Blog: Understanding how Facebook disappeared from the Internet", url: "https://blog.cloudflare.com/october-2021-facebook-outage/" }
 ---
 
 ![Terminal animado no roteador r1, AS 65001, rodando FRR: a tabela BGP mostra 203.0.113.0/24 por dois vizinhos e escolhe o caminho direto pelo AS 65003; depois de uma route-map que aplica local-preference 200 ao que vem do r2, o melhor caminho passa a ser o mais longo, 65002 65003](./img/bgp-local-pref.gif)

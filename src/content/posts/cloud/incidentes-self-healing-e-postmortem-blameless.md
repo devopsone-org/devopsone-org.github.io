@@ -5,6 +5,10 @@ date: 2026-10-17
 prerequisites: [cloud/sre-confiabilidade-e-toil, cloud/observabilidade-metricas-logs-traces]
 related: [cloud/sli-slo-sla-error-budget, cloud/teste-do-caos-e-testes-de-resiliencia, kubernetes/probes-e-resource-limits]
 updatedDate: 2026-12-01
+fontes:
+  - { titulo: "Google SRE Book: Postmortem Culture", url: "https://sre.google/sre-book/postmortem-culture/" }
+  - { titulo: "Atlassian: Blameless postmortems", url: "https://www.atlassian.com/incident-management/postmortem/blameless" }
+  - { titulo: "Etsy Code as Craft: Blameless PostMortems and a Just Culture", url: "https://www.etsy.com/codeascraft/blameless-postmortems" }
 ---
 
 ![Linha do tempo animada de um incidente: às 14:02 o alerta de 8% de respostas 5xx, às 14:03 a liveness falha e o kubelet reinicia o container, às 14:04 os erros caem, às 14:06 o incidente é registrado mesmo assim, às 16:40 os erros voltam por vazamento de memória e no D+2 acontece o postmortem blameless](./img/incidente-self-healing.gif)

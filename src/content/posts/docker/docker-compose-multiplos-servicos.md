@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [docker/dockerfile-multi-stage-build, docker/redes-e-volumes-no-docker]
 related: [kubernetes/introducao-a-pods, kubernetes/probes-e-resource-limits]
+fontes:
+  - { titulo: "Docker Docs: How Compose works", url: "https://docs.docker.com/compose/intro/compose-application-model/" }
+  - { titulo: "Docker Docs: Control startup order", url: "https://docs.docker.com/compose/how-tos/startup-order/" }
+  - { titulo: "Docker Docs: Merge Compose files", url: "https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/" }
 ---
 
 ![Terminal animado: com depends_on em service_started, o app sobe antes do Postgres e falha com Connection refused; com service_healthy, o Compose espera o banco ficar Healthy e o app conecta](./img/compose-healthcheck.gif)

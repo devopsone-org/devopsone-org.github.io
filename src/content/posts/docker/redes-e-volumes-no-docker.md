@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [docker/dockerfile-multi-stage-build]
 related: [kubernetes/volumes-persistentes, kubernetes/services-e-tipos, docker/docker-compose-multiplos-servicos]
+fontes:
+  - { titulo: "Docker Docs: Networking overview", url: "https://docs.docker.com/engine/network/" }
+  - { titulo: "Docker Docs: Volumes", url: "https://docs.docker.com/engine/storage/volumes/" }
+  - { titulo: "Docker Docs: Bridge network driver", url: "https://docs.docker.com/engine/network/drivers/bridge/" }
 ---
 
 ![Diagrama animado: o navegador acessa localhost:8080, publicado pelo container web; dentro da rede app-net, a web chama a api pelo nome e a api chama o db, que grava num volume pgdata](./img/docker-rede-volume.gif)

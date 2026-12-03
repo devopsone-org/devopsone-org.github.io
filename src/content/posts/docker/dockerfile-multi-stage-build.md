@@ -4,6 +4,10 @@ description: "Como reduzir o tamanho e a superfície de ataque de imagens Docker
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [docker/redes-e-volumes-no-docker, cloud/doze-fatores-12-factor-app, kubernetes/arquitetura-do-cluster]
+fontes:
+  - { titulo: "Docker Docs: Multi-stage builds", url: "https://docs.docker.com/build/building/multi-stage/" }
+  - { titulo: "Docker Docs: Building best practices", url: "https://docs.docker.com/build/building/best-practices/" }
+  - { titulo: "iximiuz Labs: Docker multi-stage builds", url: "https://labs.iximiuz.com/tutorials/docker-multi-stage-builds" }
 ---
 
 ![Comparação animada entre uma imagem Docker de estágio único e uma multi-stage do mesmo servidor Go: 477 MB contra 13,5 MB, compilador incluído contra deixado no build, shell disponível contra inexistente, root contra nonroot; o estágio único só vence no debug](./img/multistage-vs-unico.gif)

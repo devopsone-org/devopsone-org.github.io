@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ipv4-enderecamento-essencial]
 related: [redes/ssh-ftp-sftp-ftps, redes/nat-e-pat]
+fontes:
+  - { titulo: "WireGuard: Quick Start", url: "https://www.wireguard.com/quickstart/" }
+  - { titulo: "Cloudflare: O que é uma VPN?", url: "https://www.cloudflare.com/pt-br/learning/access-management/what-is-a-vpn/" }
+  - { titulo: "Cloudflare: O que é IPsec?", url: "https://www.cloudflare.com/pt-br/learning/network-layer/what-is-ipsec/" }
 ---
 
 ![Diagrama animado de uma VPN WireGuard: o pc em casa, com wg0 10.99.0.2, passa pelo roteador NAT 198.51.100.2 e chega ao gateway VPN em 203.0.113.10 na porta 51820, que entrega o tráfego à intranet em 10.20.0.5; no caminho só existe UDP cifrado](./img/vpn-wireguard.gif)

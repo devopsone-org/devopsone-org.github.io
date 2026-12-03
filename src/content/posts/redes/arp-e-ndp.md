@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ethernet-mac-e-switches, redes/ipv4-enderecamento-essencial]
 related: [redes/ipv6-enderecamento, redes/roteamento-ip-estatico-e-dinamico]
+fontes:
+  - { titulo: "RFC 826: An Ethernet Address Resolution Protocol", url: "https://datatracker.ietf.org/doc/html/rfc826" }
+  - { titulo: "RFC 4861: Neighbor Discovery for IPv6", url: "https://datatracker.ietf.org/doc/html/rfc4861" }
+  - { titulo: "Wikipedia: Address Resolution Protocol", url: "https://pt.wikipedia.org/wiki/Address_Resolution_Protocol" }
 ---
 
 ![Diagrama de sequência animado entre pc, r1 e srv: o pc pergunta em broadcast quem tem 192.168.1.1, o gateway r1 responde com o próprio MAC, o pc manda o pacote para 203.0.113.10 usando o MAC do r1, e o r1 repassa ao srv com um quadro novo](./img/arp-gateway.gif)

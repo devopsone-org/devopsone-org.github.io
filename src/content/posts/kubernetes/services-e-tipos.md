@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-01
 prerequisites: [kubernetes/introducao-a-pods]
 related: [kubernetes/ingress-roteamento-http, kubernetes/probes-e-resource-limits, redes/proxy-reverse-proxy-e-load-balancer]
+fontes:
+  - { titulo: "Kubernetes: Service", url: "https://kubernetes.io/pt-br/docs/concepts/services-networking/service/" }
+  - { titulo: "Sandeep Dinesh (Medium): Kubernetes NodePort vs LoadBalancer vs Ingress? When should I use what?", url: "https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0" }
+  - { titulo: "Kubernetes: DNS for Services and Pods", url: "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/" }
 ---
 
 ![Diagrama animado: o cliente chega ao LoadBalancer, que encaminha ao NodePort e depois ao ClusterIP, que distribui o tráfego entre três Pods](./img/services-tipos.gif)

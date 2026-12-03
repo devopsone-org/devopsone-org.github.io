@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/tcp-x-udp]
 related: [redes/vpn-redes-privadas-virtuais, linux/selinux-apparmor-e-hardening]
+fontes:
+  - { titulo: "SSH Academy: What is SSH?", url: "https://www.ssh.com/academy/ssh" }
+  - { titulo: "Mozilla: OpenSSH security guidelines", url: "https://infosec.mozilla.org/guidelines/openssh" }
+  - { titulo: "OpenSSH 9.0 release notes (scp sobre SFTP)", url: "https://www.openssh.com/txt/release-9.0" }
 ---
 
 ![Comparação animada entre SSH, FTP, SFTP e FTPS: a senha trafega cifrada em SSH, SFTP e FTPS e em texto claro no FTP; SSH e SFTP usam a porta 22 e uma porta só no firewall, FTP e FTPS usam a 21 ou 990 e várias portas de dados; SFTP é baseado em SSH e FTPS em FTP](./img/ssh-ftp-sftp-ftps.gif)

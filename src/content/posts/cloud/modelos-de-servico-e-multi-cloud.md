@@ -4,6 +4,10 @@ description: "O que muda de responsabilidade em cada modelo de serviço em nuvem
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [cloud/fundamentos-aws-nuvem-custos-e-seguranca, cloud/iac-com-terraform]
+fontes:
+  - { titulo: "Red Hat: IaaS, PaaS e SaaS", url: "https://www.redhat.com/pt-br/topics/cloud-computing/iaas-vs-paas-vs-saas" }
+  - { titulo: "NIST SP 800-145: The NIST Definition of Cloud Computing", url: "https://csrc.nist.gov/pubs/sp/800/145/final" }
+  - { titulo: "Cloudflare: O que é multicloud?", url: "https://www.cloudflare.com/pt-br/learning/cloud/what-is-multicloud/" }
 ---
 
 ![Comparação animada entre on-premise, IaaS, PaaS e SaaS: hardware passa para o provedor a partir do IaaS; sistema operacional, runtime e escala passam no PaaS; o código passa só no SaaS; dados e IAM continuam com você em todos os modelos](./img/modelos-servico.gif)

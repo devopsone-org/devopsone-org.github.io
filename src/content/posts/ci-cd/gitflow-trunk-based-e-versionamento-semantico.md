@@ -5,6 +5,11 @@ date: 2026-10-17
 prerequisites: [ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [ci-cd/pipeline-com-github-actions, cloud/cicd-estrategias-blue-green-canary-rolling]
 updatedDate: 2026-12-01
+fontes:
+  - { titulo: "nvie.com: A successful Git branching model", url: "https://nvie.com/posts/a-successful-git-branching-model/" }
+  - { titulo: "Trunk Based Development", url: "https://trunkbaseddevelopment.com/" }
+  - { titulo: "Versionamento Semântico 2.0.0", url: "https://semver.org/lang/pt-BR/" }
+  - { titulo: "Conventional Commits", url: "https://www.conventionalcommits.org/pt-br/v1.0.0/" }
 ---
 
 ![Grafo de Git animado: a main começa na tag v1.4.0; uma branch curta feat/checkout nasce e volta no mesmo dia; a main recebe a tag v1.5.0; depois uma branch fix/timeout volta para a main com a tag v1.5.1](./img/trunk-based-semver.gif)

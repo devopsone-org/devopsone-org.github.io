@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/arquitetura-do-cluster, kubernetes/introducao-a-pods]
 related: [kubernetes/probes-e-resource-limits, cloud/alta-disponibilidade-e-escalabilidade]
+fontes:
+  - { titulo: "Kubernetes: Taints and Tolerations", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/" }
+  - { titulo: "Kubernetes: Assigning Pods to Nodes", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/" }
+  - { titulo: "Kubernetes: Pod Topology Spread Constraints", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/" }
 ---
 
 ![Diagrama animado: o Pod web, que exige disk=ssd, passa pelo Scheduler; a ligação para o node-b, com disco hdd, e para o node-gpu, que tem taint, aparecem bloqueadas em vermelho; o tráfego segue só para o node-a, que tem o label disk=ssd](./img/scheduling-taint.gif)

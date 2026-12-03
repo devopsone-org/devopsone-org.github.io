@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ipv4-enderecamento-essencial]
 related: [redes/dns-sistema-de-nomes-de-dominio, redes/arp-e-ndp]
+fontes:
+  - { titulo: "RFC 2131: Dynamic Host Configuration Protocol", url: "https://datatracker.ietf.org/doc/html/rfc2131" }
+  - { titulo: "Microsoft Learn: DHCP (Dynamic Host Configuration Protocol)", url: "https://learn.microsoft.com/pt-br/windows-server/networking/technologies/dhcp/dhcp-top" }
+  - { titulo: "AWS: DHCP option sets na VPC", url: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_DHCP_Options.html" }
 ---
 
 ![Diagrama de sequência animado do DHCP capturado no laboratório: o cliente sem IP manda Discover em broadcast, o servidor oferece 192.168.1.130, o cliente pede esse endereço e o servidor confirma com ACK por 86400 segundos, junto com gateway, máscara e DNS](./img/dhcp-dora-lab.gif)

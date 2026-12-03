@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [ci-cd/pipeline-com-github-actions, ci-cd/pipeline-com-gitlab-ci]
+fontes:
+  - { titulo: "Gitea Docs: Gitea Actions", url: "https://docs.gitea.com/usage/actions/overview" }
+  - { titulo: "Gitea Docs: Act Runner", url: "https://docs.gitea.com/usage/actions/act-runner" }
+  - { titulo: "nektos/act: rodando GitHub Actions localmente", url: "https://github.com/nektos/act" }
 ---
 
 ![Diagrama de sequência animado entre Gitea, act_runner e Docker: o runner se registra com um token, o Gitea confirma, o runner pergunta por tarefas em polling, recebe o job lint, cria um container node:22 no Docker e devolve logs e status ao Gitea](./img/gitea-runner-sequencia.gif)

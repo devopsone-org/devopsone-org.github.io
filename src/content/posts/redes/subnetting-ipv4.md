@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ipv4-enderecamento-essencial]
 related: [redes/roteamento-ip-estatico-e-dinamico, redes/access-control-lists-acl, redes/vlans-e-trunks]
+fontes:
+  - { titulo: "DigitalOcean: Understanding IP Addresses, Subnets, and CIDR Notation", url: "https://www.digitalocean.com/community/tutorials/understanding-ip-addresses-subnets-and-cidr-notation-for-networking" }
+  - { titulo: "Cloudflare: O que é uma sub-rede?", url: "https://www.cloudflare.com/pt-br/learning/network-layer/what-is-a-subnet/" }
+  - { titulo: "RFC 3021: Using 31-Bit Prefixes on IPv4 Point-to-Point Links", url: "https://datatracker.ietf.org/doc/html/rfc3021" }
 ---
 
 ![Animação em binário do endereço 192.168.10.70/26: os 32 bits do IP e da máscara aparecem lado a lado, os 26 primeiros marcados como rede e os 6 últimos como host; o AND bit a bit entre os dois resulta no endereço de rede 192.168.10.64](./img/subnet-26-bits.gif)

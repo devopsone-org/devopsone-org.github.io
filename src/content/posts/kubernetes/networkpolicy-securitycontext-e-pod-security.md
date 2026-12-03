@@ -5,6 +5,11 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/namespaces-e-rbac]
 related: [linux/selinux-apparmor-e-hardening, kubernetes/rbac-serviceaccounts-e-permissoes, linux/permissoes-usuarios-e-grupos]
+fontes:
+  - { titulo: "Kubernetes: Network Policies", url: "https://kubernetes.io/docs/concepts/services-networking/network-policies/" }
+  - { titulo: "Kubernetes: Pod Security Standards", url: "https://kubernetes.io/docs/concepts/security/pod-security-standards/" }
+  - { titulo: "Kubernetes: Configure a Security Context for a Pod or Container", url: "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/" }
+  - { titulo: "ahmetb: Kubernetes Network Policy Recipes", url: "https://github.com/ahmetb/kubernetes-network-policy-recipes" }
 ---
 
 ![Comparação animada dos três níveis do Pod Security: Privileged permite tudo e tem compatibilidade total; Baseline bloqueia container privileged, hostPath e hostNetwork, mas permite root; Restricted também proíbe root, exige drop ALL nas capabilities e seccomp RuntimeDefault, ao custo de exigir ajustes](./img/pod-security-niveis.gif)

@@ -13,6 +13,8 @@ const posts = defineCollection({
       // ids "categoria/slug" de outros posts
       prerequisites: z.array(z.string()).default([]),
       related: z.array(z.string()).default([]),
+      // leituras usadas como base para o post
+      fontes: z.array(z.object({ titulo: z.string(), url: z.string().url() })).default([]),
       cover: z.union([image(), z.string().url()]).optional(),
       coverAlt: z.string().optional(),
     }),

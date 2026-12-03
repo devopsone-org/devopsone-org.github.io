@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ipv4-enderecamento-essencial]
 related: [redes/nat-e-pat]
+fontes:
+  - { titulo: "ArchWiki: iptables", url: "https://wiki.archlinux.org/title/Iptables" }
+  - { titulo: "Cisco: Configure and Filter IP Access Lists", url: "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html" }
+  - { titulo: "AWS: Network ACLs (stateless) e security groups", url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html" }
 ---
 
 ![Comparação animada de duas ACLs no roteador r1 para bloquear o pc2: na ordem errada, a regra que libera 192.168.0.0/16 vem antes do DROP do pc2, o pc2 acessa o servidor e o DROP tem 0 pacotes; na ordem certa, o DROP vem primeiro, o pc2 é bloqueado e a regra conta 2 pacotes](./img/acl-ordem-regras.gif)

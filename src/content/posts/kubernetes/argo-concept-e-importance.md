@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/deployments-e-replicasets, ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [kubernetes/helm-pacotes-e-templates, cloud/cicd-estrategias-blue-green-canary-rolling]
+fontes:
+  - { titulo: "Argo CD Documentation", url: "https://argo-cd.readthedocs.io/en/stable/" }
+  - { titulo: "OpenGitOps: os princípios do GitOps", url: "https://opengitops.dev/" }
+  - { titulo: "Red Hat: O que é GitOps?", url: "https://www.redhat.com/pt-br/topics/devops/what-is-gitops" }
 ---
 
 ![Animação passo a passo do GitOps: você faz merge de um PR que muda a imagem para v1.5; o Argo CD lê o Git, vê que o cluster ainda roda v1.4 e marca OutOfSync; com auto-sync aplica a diferença; quando alguém escala na mão, ele detecta o drift e desfaz a mudança](./img/gitops-argocd.gif)

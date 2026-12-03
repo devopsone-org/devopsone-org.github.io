@@ -4,6 +4,10 @@ description: "Diferença entre escalar vertical e horizontalmente, e como elimin
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [kubernetes/horizontal-pod-autoscaler, redes/proxy-reverse-proxy-e-load-balancer, cloud/fundamentos-aws-nuvem-custos-e-seguranca, cloud/sli-slo-sla-error-budget]
+fontes:
+  - { titulo: "AWS Well-Architected: Pilar de confiabilidade", url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html" }
+  - { titulo: "Red Hat: O que é alta disponibilidade?", url: "https://www.redhat.com/pt-br/topics/linux/what-is-high-availability" }
+  - { titulo: "AWS: Infraestrutura global", url: "https://aws.amazon.com/pt/about-aws/global-infrastructure/" }
 ---
 
 ![Métrica animada: com load balancer de 99,99%, app de 99,5% por instância e banco de 99,95%, o sistema fica 315 minutos por ano fora do ar mesmo com 3 instâncias da app; a disponibilidade vai de 99,440% com 1 instância para 99,938% com 2 e 99,940% com 3, e só chega a 99,990% com o banco em Multi-AZ](./img/ha-disponibilidade-composta.gif)

@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-01
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos]
 related: [redes/http-x-https, redes/dns-sistema-de-nomes-de-dominio]
+fontes:
+  - { titulo: "Cloudflare: O que é UDP?", url: "https://www.cloudflare.com/pt-br/learning/ddos/glossary/user-datagram-protocol-udp/" }
+  - { titulo: "Ilya Grigorik: Building Blocks of TCP (High Performance Browser Networking)", url: "https://hpbn.co/building-blocks-of-tcp/" }
+  - { titulo: "Cloudflare Blog: The Road to QUIC", url: "https://blog.cloudflare.com/the-road-to-quic/" }
 ---
 
 ![Comparação animada entre TCP e UDP: início com handshake contra envio direto, entrega com ACK contra sem garantia, ordem garantida contra não garantida, cabeçalho de 20 a 60 bytes contra 8 bytes, controle de congestionamento e usos típicos](./img/tcp-vs-udp.gif)

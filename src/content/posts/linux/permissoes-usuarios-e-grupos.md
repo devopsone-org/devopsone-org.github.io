@@ -4,6 +4,10 @@ description: "Como o modelo de permissões do Linux funciona na prática, inclui
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [linux/selinux-apparmor-e-hardening, linux/sistemas-de-arquivos-inodes-e-journaling, linux/systemd-gerenciamento-de-servicos]
+fontes:
+  - { titulo: "ArchWiki: File permissions and attributes", url: "https://wiki.archlinux.org/title/File_permissions_and_attributes" }
+  - { titulo: "Red Hat Blog: Linux permissions, SUID, SGID, and sticky bit", url: "https://www.redhat.com/en/blog/suid-sgid-sticky-bit" }
+  - { titulo: "DigitalOcean: An Introduction to Linux Permissions", url: "https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-permissions" }
 ---
 
 ![Animação bit a bit da umask: a permissão padrão de arquivo 666 (rw-rw-rw-) e a umask 022 aparecem em três grupos, dono, grupo e outros; a operação AND NOT tira a escrita do grupo e dos outros, e o resultado é 644 (rw-r--r--)](./img/umask-022.gif)

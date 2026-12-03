@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ipv4-enderecamento-essencial]
 related: [redes/arp-e-ndp, redes/dhcp-configuracao-automatica-de-rede]
+fontes:
+  - { titulo: "IPv6.br (NIC.br)", url: "https://ipv6.br/" }
+  - { titulo: "RFC 4291: IP Version 6 Addressing Architecture", url: "https://datatracker.ietf.org/doc/html/rfc4291" }
+  - { titulo: "Google: Estatísticas de IPv6", url: "https://www.google.com/intl/pt-BR/ipv6/statistics.html" }
 ---
 
 ![Comparação animada entre IPv4 e IPv6: notação 192.168.1.10 contra fd00:1::10; resolução de MAC por ARP em broadcast contra NDP em multicast; broadcast existe no IPv4 e não existe no IPv6; endereços por DHCP contra SLAAC ou DHCPv6; NAT como regra contra NAT em geral desnecessário; rede local /24 comum contra /64 sempre](./img/ipv6-vs-ipv4.gif)

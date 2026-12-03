@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/deployments-e-replicasets, kubernetes/configmaps-e-secrets]
 related: [kubernetes/argo-concept-e-importance]
+fontes:
+  - { titulo: "Helm: Guia de início rápido", url: "https://helm.sh/pt/docs/intro/quickstart/" }
+  - { titulo: "Helm: The Chart Template Developer's Guide", url: "https://helm.sh/docs/chart_template_guide/" }
+  - { titulo: "Helm: helm rollback", url: "https://helm.sh/docs/helm/helm_rollback/" }
 ---
 
 ![Terminal animado com o ciclo de uma release Helm: helm install cria a revisão 1, um upgrade com três réplicas cria a 2, um upgrade com uma tag de imagem inexistente falha por timeout, e helm rollback app-dev 2 volta à última versão boa](./img/helm-rollback.gif)

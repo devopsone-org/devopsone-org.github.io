@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-01
 prerequisites: [kubernetes/introducao-a-pods]
 related: [kubernetes/services-e-tipos, kubernetes/horizontal-pod-autoscaler, cloud/incidentes-self-healing-e-postmortem-blameless]
+fontes:
+  - { titulo: "Kubernetes: Configure Liveness, Readiness and Startup Probes", url: "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/" }
+  - { titulo: "Kubernetes: Resource Management for Pods and Containers", url: "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" }
+  - { titulo: "Kubernetes: Pod Quality of Service Classes", url: "https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/" }
 ---
 
 ![Diagrama animado: o cliente chega ao Service, que envia tráfego para os Pods A e B, ambos Ready; o Pod C responde 503 na readiness e a ligação até ele aparece bloqueada em vermelho](./img/readiness-probe.gif)

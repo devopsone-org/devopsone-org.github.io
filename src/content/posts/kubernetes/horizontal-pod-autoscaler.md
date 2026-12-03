@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/deployments-e-replicasets, kubernetes/probes-e-resource-limits]
 related: [cloud/alta-disponibilidade-e-escalabilidade, kubernetes/scheduling-affinity-taints-tolerations]
+fontes:
+  - { titulo: "Kubernetes: Horizontal Pod Autoscaling", url: "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/" }
+  - { titulo: "Kubernetes: HorizontalPodAutoscaler Walkthrough", url: "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/" }
+  - { titulo: "KEDA: Kubernetes Event-driven Autoscaling", url: "https://keda.sh/" }
 ---
 
 ![Animação de métrica: o número 6 réplicas aparece como resultado de arredondar para cima 3 vezes 140% dividido por 70%; a barra de CPU média chega a 140% do request, passando da linha do alvo de 70%; embaixo, réplicas indo de 3 para 6, alvo de 70% e limites de 2 a 10](./img/hpa-calculo.gif)

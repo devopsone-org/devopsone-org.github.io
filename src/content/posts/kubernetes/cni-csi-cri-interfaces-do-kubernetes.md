@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/arquitetura-do-cluster]
 related: [kubernetes/volumes-persistentes, kubernetes/networkpolicy-securitycontext-e-pod-security]
+fontes:
+  - { titulo: "CNI: Container Network Interface Specification", url: "https://www.cni.dev/docs/spec/" }
+  - { titulo: "Kubernetes Blog: Container Storage Interface (CSI) for Kubernetes GA", url: "https://kubernetes.io/blog/2019/01/15/container-storage-interface-ga/" }
+  - { titulo: "Kubernetes Blog: Introducing Container Runtime Interface (CRI)", url: "https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes/" }
 ---
 
 ![Diagrama animado: o API Server fala com o kubelet, que dentro do nó se liga a três caixas: CRI com containerd, ou CRI-O; CNI com Cilium, ou Calico e Flannel; e CSI com um driver de storage como EBS, Ceph ou NFS](./img/kubelet-interfaces.gif)

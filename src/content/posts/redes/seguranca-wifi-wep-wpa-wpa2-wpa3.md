@@ -4,6 +4,10 @@ description: "A evolução de WEP, WPA, WPA2 e WPA3, e por que o WEP não deve m
 date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/wifi-ieee-802-11]
+fontes:
+  - { titulo: "Wi-Fi Alliance: Security", url: "https://www.wi-fi.org/discover-wi-fi/security" }
+  - { titulo: "Wikipedia: Wi-Fi Protected Access", url: "https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access" }
+  - { titulo: "hashcat wiki: Cracking WPA/WPA2", url: "https://hashcat.net/wiki/doku.php?id=cracking_wpawpa2" }
 ---
 
 ![Comparação animada entre WEP, WPA, WPA2 e WPA3: cifra RC4, RC4 com TKIP, AES-CCMP e AES-CCMP; autenticação personal por chave fixa, PSK, PSK e SAE; ataque offline à senha possível em todos menos no WPA3; status quebrado, legado, aceitável e o atual](./img/wifi-seguranca-geracoes.gif)

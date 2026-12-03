@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/redes-fundamentos-topologias-e-tipos]
 related: [redes/arp-e-ndp, redes/vlans-e-trunks, redes/spanning-tree-protocol-stp]
+fontes:
+  - { titulo: "Wikipedia: Ethernet frame", url: "https://en.wikipedia.org/wiki/Ethernet_frame" }
+  - { titulo: "Linux Kernel Docs: Ethernet Bridging", url: "https://docs.kernel.org/networking/bridge.html" }
+  - { titulo: "Cloudflare: O que é um switch de rede?", url: "https://www.cloudflare.com/pt-br/learning/network-layer/what-is-a-network-switch/" }
 ---
 
 ![Terminal animado num switch feito com bridge Linux: a tabela MAC começa vazia, um ping entre pc e pc2 faz o switch aprender os dois MACs nas portas p1 e p2, e uma captura no r1 mostra que só o primeiro quadro, ainda com destino desconhecido, foi inundado](./img/ethernet-fdb-aprendizado.gif)

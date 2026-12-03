@@ -4,6 +4,9 @@ description: "Metodologia para construir aplicações portáveis, automatizávei
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [kubernetes/configmaps-e-secrets, docker/dockerfile-multi-stage-build, kubernetes/deployments-e-replicasets]
+fontes:
+  - { titulo: "The Twelve-Factor App (em português)", url: "https://12factor.net/pt_br/" }
+  - { titulo: "Red Hat: O que são aplicações nativas em nuvem?", url: "https://www.redhat.com/pt-br/topics/cloud-native-apps" }
 ---
 
 ![Grade animada com os doze fatores: codebase, dependências, config, serviços de apoio, build-release-run, processos, port binding, concorrência, descartabilidade, paridade dev/prod, logs e processos admin; config e logs ganham destaque como os mais violados](./img/doze-fatores.gif)

@@ -4,6 +4,10 @@ description: "O que é DevOps, o modelo CALMS e as quatro métricas DORA para me
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [cloud/sre-confiabilidade-e-toil, ci-cd/integracao-entrega-e-implantacao-continuas, cloud/incidentes-self-healing-e-postmortem-blameless]
+fontes:
+  - { titulo: "DORA: as métricas de entrega de software", url: "https://dora.dev/guides/dora-metrics-four-keys/" }
+  - { titulo: "Atlassian: O que é DevOps?", url: "https://www.atlassian.com/br/devops" }
+  - { titulo: "Google Cloud Blog: Using the Four Keys to measure your DevOps performance", url: "https://cloud.google.com/blog/products/devops-sre/using-the-four-keys-to-measure-your-devops-performance" }
 ---
 
 ![Animação de métricas DORA de um time: lead time de 47 minutos do commit à produção; a barra de change failure rate está em 4%, abaixo do limite de atenção de 15%; embaixo, deploys várias vezes ao dia, 47 minutos de lead time, 4% de falha por mudança e recuperação em menos de uma hora](./img/dora-metricas.gif)

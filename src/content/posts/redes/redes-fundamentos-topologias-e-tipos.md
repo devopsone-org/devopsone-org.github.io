@@ -4,6 +4,10 @@ description: "Os conceitos base antes de qualquer protocolo: o que é uma rede, 
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [redes/modelo-osi-7-camadas]
+fontes:
+  - { titulo: "Ilya Grigorik: Primer on Latency and Bandwidth (High Performance Browser Networking)", url: "https://hpbn.co/primer-on-latency-and-bandwidth/" }
+  - { titulo: "Cloudflare: O que é latência?", url: "https://www.cloudflare.com/pt-br/learning/performance/glossary/what-is-latency/" }
+  - { titulo: "Wikipedia: Topologia de rede", url: "https://pt.wikipedia.org/wiki/Topologia_de_rede" }
 ---
 
 ![Comparação animada entre dois enlaces simulados com tc netem: o enlace A tem 100 Mbit/s e RTT de 80 ms, o enlace B tem 5 Mbit/s e RTT de 2 ms; o ping é 80 ms contra 2,4 ms, um arquivo de 10 KB baixa em 0,16 s contra 0,02 s, e um arquivo de 5 MB baixa em 1,0 s contra 8,8 s](./img/banda-x-latencia.gif)

@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CategoryBadge from '../../../components/CategoryBadge.astro';
 import PostLinks from '../../../components/PostLinks.astro';
+import PostSources from '../../../components/PostSources.astro';
 import { getPublishedPosts, getCategorySlug, getPostSlug, formatCategoryName, resolvePostRefs, url } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -74,6 +75,9 @@ const updatedLabel =
     </div>
     <div class="mt-12">
       <PostLinks title="Veja também" posts={related} />
+    </div>
+    <div class="mt-10">
+      <PostSources fontes={post.data.fontes} />
     </div>
     <footer class="rule-double mt-16 pt-6">
       <a href={url(`/categorias/${categorySlug}/`)} class="text-sm font-semibold text-accent hover:underline">

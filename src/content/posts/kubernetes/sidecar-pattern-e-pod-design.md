@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/introducao-a-pods]
 related: [cloud/observabilidade-metricas-logs-traces, kubernetes/probes-e-resource-limits]
+fontes:
+  - { titulo: "Kubernetes Blog: Patterns for Composite Containers", url: "https://kubernetes.io/blog/2015/06/the-distributed-system-toolkit-patterns/" }
+  - { titulo: "Kubernetes: Sidecar Containers", url: "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/" }
+  - { titulo: "Microsoft Learn: Padrão Sidecar", url: "https://learn.microsoft.com/pt-br/azure/architecture/patterns/sidecar" }
 ---
 
 ![Diagrama animado de um Pod com sidecars: o cliente chega ao container proxy, que repassa para a app por localhost; a app grava logs num volume emptyDir, de onde o container log-shipper lê e envia para o Loki, fora do Pod](./img/sidecar-pod.gif)

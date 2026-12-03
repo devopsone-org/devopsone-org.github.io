@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [linux/permissoes-usuarios-e-grupos]
 related: [kubernetes/probes-e-resource-limits, linux/selinux-apparmor-e-hardening]
+fontes:
+  - { titulo: "ArchWiki: systemd", url: "https://wiki.archlinux.org/title/Systemd" }
+  - { titulo: "ArchWiki: systemd/Timers", url: "https://wiki.archlinux.org/title/Systemd/Timers" }
+  - { titulo: "DigitalOcean: Understanding Systemd Units and Unit Files", url: "https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files" }
 ---
 
 ![Terminal animado depurando um serviço: systemctl status mostra a minha-api como failed; journalctl revela o erro real, um módulo não encontrado; depois de corrigir o caminho, restart e is-active respondem active](./img/systemd-falha.gif)

@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos]
 related: [redes/subnetting-ipv4, redes/nat-e-pat]
+fontes:
+  - { titulo: "DigitalOcean: Understanding IP Addresses, Subnets, and CIDR Notation", url: "https://www.digitalocean.com/community/tutorials/understanding-ip-addresses-subnets-and-cidr-notation-for-networking" }
+  - { titulo: "RFC 1918: Address Allocation for Private Internets", url: "https://datatracker.ietf.org/doc/html/rfc1918" }
+  - { titulo: "RFC 5737: IPv4 Address Blocks Reserved for Documentation", url: "https://datatracker.ietf.org/doc/html/rfc5737" }
 ---
 
 ![Animação em binário: o IP 172.20.1.5 passa por um AND com a máscara /12, 255.240.0.0; os 12 primeiros bits ficam fixos e o resultado é a rede 172.16.0.0, a faixa privada 172.16.0.0/12; 172.32.0.1 daria 172.32.0.0, fora dela](./img/ipv4-privado-bits.gif)

@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-01
 prerequisites: [linux/permissoes-usuarios-e-grupos]
 related: [kubernetes/networkpolicy-securitycontext-e-pod-security, linux/systemd-gerenciamento-de-servicos]
+fontes:
+  - { titulo: "Red Hat: O que é SELinux?", url: "https://www.redhat.com/pt-br/topics/linux/what-is-selinux" }
+  - { titulo: "Ubuntu Server: AppArmor", url: "https://ubuntu.com/server/docs/how-to/security/apparmor/" }
+  - { titulo: "CIS Benchmarks", url: "https://www.cisecurity.org/cis-benchmarks" }
 ---
 
 ![Checklist animado de hardening básico de um servidor Linux sendo marcado item a item: SSH só com chave, sem login direto como root, só os serviços necessários, SELinux ou AppArmor ativos, atualizações de segurança automáticas e capabilities no lugar de root](./img/hardening-checklist.gif)

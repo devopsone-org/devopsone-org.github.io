@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [linux/permissoes-usuarios-e-grupos]
 related: [linux/memoria-virtual-paginacao-e-page-fault, linux/linux-networking-troubleshooting]
+fontes:
+  - { titulo: "OSTEP: File System Implementation", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf" }
+  - { titulo: "OSTEP: Crash Consistency, FSCK and Journaling", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf" }
+  - { titulo: "ArchWiki: Ext4", url: "https://wiki.archlinux.org/title/Ext4" }
 ---
 
 ![Diagrama animado: os nomes relatorio.txt e copia-hard.txt apontam para o mesmo inode 20452246, com links=2, que aponta para os blocos de dados; o symlink atalho.txt aponta apenas para o texto relatorio.txt, um caminho](./img/inode-links.gif)

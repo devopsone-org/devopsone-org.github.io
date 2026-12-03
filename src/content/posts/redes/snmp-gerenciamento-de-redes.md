@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos]
 related: [redes/ntp-sincronizacao-de-horario, cloud/observabilidade-metricas-logs-traces]
+fontes:
+  - { titulo: "Net-SNMP: Tutorials", url: "http://www.net-snmp.org/wiki/index.php/Tutorials" }
+  - { titulo: "Wikipedia: Simple Network Management Protocol", url: "https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol" }
+  - { titulo: "Prometheus: snmp_exporter", url: "https://github.com/prometheus/snmp_exporter" }
 ---
 
 ![Diagrama de sequência animado entre o NMS e o agente SNMP: um GET na porta UDP 161 com a community lab-ro em texto claro, a resposta srv, um GET SNMPv3 cifrado com a resposta cifrada, e por fim uma trap linkDown enviada pelo agente para a porta 162](./img/snmp-get-trap.gif)

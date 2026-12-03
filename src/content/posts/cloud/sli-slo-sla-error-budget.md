@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [cloud/sre-confiabilidade-e-toil]
 related: [cloud/observabilidade-metricas-logs-traces, cloud/incidentes-self-healing-e-postmortem-blameless]
+fontes:
+  - { titulo: "Google SRE Book: Service Level Objectives", url: "https://sre.google/sre-book/service-level-objectives/" }
+  - { titulo: "Google SRE Workbook: Alerting on SLOs", url: "https://sre.google/workbook/alerting-on-slos/" }
+  - { titulo: "Google Cloud Blog: SRE fundamentals, SLIs, SLAs and SLOs", url: "https://cloud.google.com/blog/products/devops-sre/sre-fundamentals-slis-slas-and-slos" }
 ---
 
 ![Animação de métrica: o número 43,2 minutos sobe na tela como a falha permitida em 30 dias com SLO de 99,9%; uma barra mostra 62% do error budget consumido, abaixo da linha de alerta de 80% que congela releases; embaixo, 7h12 para 99%, 43 min para 99,9% e 4min19s para 99,99%](./img/slo-error-budget.gif)

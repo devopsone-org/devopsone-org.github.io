@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos, redes/tcp-x-udp]
 related: [redes/dns-sistema-de-nomes-de-dominio, redes/proxy-reverse-proxy-e-load-balancer, kubernetes/ingress-roteamento-http]
+fontes:
+  - { titulo: "MDN: Uma visão geral do HTTP", url: "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Overview" }
+  - { titulo: "Cloudflare: O que é HTTPS?", url: "https://www.cloudflare.com/pt-br/learning/ssl/what-is-https/" }
+  - { titulo: "Cloudflare: O que acontece em um handshake TLS?", url: "https://www.cloudflare.com/pt-br/learning/ssl/what-happens-in-a-tls-handshake/" }
 ---
 
 ![Diagrama de sequência animado do TLS 1.3 entre navegador, servidor TLS e aplicação: o ClientHello com key share abre a primeira ida e volta, o ServerHello com o certificado já volta cifrado; na segunda, o Finished segue junto com o GET /login cifrado; o servidor TLS repassa o GET em HTTP puro para a aplicação, e o 200 OK volta cifrado até o navegador](./img/tls13-sequencia.gif)

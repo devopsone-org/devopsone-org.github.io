@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos, redes/icmp-ping-e-traceroute]
 related: [redes/dns-sistema-de-nomes-de-dominio, redes/tcp-x-udp]
+fontes:
+  - { titulo: "Red Hat Blog: A beginner's guide to network troubleshooting in Linux", url: "https://www.redhat.com/en/blog/beginners-guide-network-troubleshooting-linux" }
+  - { titulo: "Daniil Baturin: iproute2 cheat sheet", url: "https://baturin.org/docs/iproute2/" }
+  - { titulo: "Julia Evans: tcpdump is amazing", url: "https://jvns.ca/blog/2016/03/16/tcpdump-is-amazing/" }
 ---
 
 ![Terminal animado: ip -br addr mostra a interface UP com IP, ip route mostra a rota default, ping no gateway responde, dig resolve o nome e nc na porta 443 falha com connection refused](./img/troubleshooting-rede.gif)

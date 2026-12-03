@@ -4,6 +4,10 @@ description: "Como provisionar e versionar infraestrutura de nuvem de forma decl
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [cloud/ansible-automacao-e-configuration-management, cloud/modelos-de-servico-e-multi-cloud, ci-cd/integracao-entrega-e-implantacao-continuas]
+fontes:
+  - { titulo: "HashiCorp: What is Terraform?", url: "https://developer.hashicorp.com/terraform/intro" }
+  - { titulo: "HashiCorp: Terraform state", url: "https://developer.hashicorp.com/terraform/language/state" }
+  - { titulo: "Gruntwork (Medium): Why we use Terraform and not Chef, Puppet, Ansible, SaltStack, or CloudFormation", url: "https://blog.gruntwork.io/why-we-use-terraform-and-not-chef-puppet-ansible-saltstack-or-cloudformation-7989dad2865c" }
 ---
 
 ![Terminal animado com o fluxo do Terraform: init prepara o diretório, plan mostra 1 recurso a criar, apply cria e grava o state; depois de mudar um atributo no código, o plan avisa que o recurso será destruído e recriado](./img/terraform-plan-apply.gif)

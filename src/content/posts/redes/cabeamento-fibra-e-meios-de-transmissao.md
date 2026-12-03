@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/redes-fundamentos-topologias-e-tipos]
 related: [redes/wifi-ieee-802-11]
+fontes:
+  - { titulo: "Wikipedia: Cabo de par trançado", url: "https://pt.wikipedia.org/wiki/Cabo_de_par_tran%C3%A7ado" }
+  - { titulo: "Wikipedia: Fibra óptica", url: "https://pt.wikipedia.org/wiki/Fibra_%C3%B3ptica" }
+  - { titulo: "Wikipedia: 10 Gigabit Ethernet", url: "https://en.wikipedia.org/wiki/10_Gigabit_Ethernet" }
 ---
 
 ![Comparação animada entre par trançado Cat 6A, fibra multimodo OM4 e fibra monomodo OS2: 10 Gbit/s até 100 m, cerca de 400 m e 10 km ou mais; o cobre sofre interferência eletromagnética e as fibras são imunes; só o cobre leva energia por PoE; o cobre tem o menor custo de porta](./img/meios-transmissao.gif)

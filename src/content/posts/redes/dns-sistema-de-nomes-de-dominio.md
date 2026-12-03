@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-01
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos]
 related: [redes/dhcp-configuracao-automatica-de-rede, redes/http-x-https, linux/linux-networking-troubleshooting]
+fontes:
+  - { titulo: "Cloudflare: O que é DNS?", url: "https://www.cloudflare.com/pt-br/learning/dns/what-is-dns/" }
+  - { titulo: "Cloudflare: Registros DNS", url: "https://www.cloudflare.com/pt-br/learning/dns/dns-records/" }
+  - { titulo: "Julia Evans: How DNS Works", url: "https://howdns.works/" }
 ---
 
 ![Animação passo a passo: o cliente pergunta ao resolver, que consulta o root, depois o TLD .com e por fim o servidor autoritativo, guarda a resposta em cache e devolve ao cliente](./img/dns-resolucao.gif)

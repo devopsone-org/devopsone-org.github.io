@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ethernet-mac-e-switches]
 related: [redes/seguranca-wifi-wep-wpa-wpa2-wpa3, redes/cabeamento-fibra-e-meios-de-transmissao]
+fontes:
+  - { titulo: "Wikipedia: List of WLAN channels", url: "https://en.wikipedia.org/wiki/List_of_WLAN_channels" }
+  - { titulo: "Wikipedia: IEEE 802.11", url: "https://pt.wikipedia.org/wiki/IEEE_802.11" }
+  - { titulo: "Wikipedia: Wi-Fi 6", url: "https://en.wikipedia.org/wiki/Wi-Fi_6" }
 ---
 
 ![Comparação animada das bandas de Wi-Fi: 2,4 GHz tem só 3 canais sem sobreposição, melhor alcance, interferência alta e atende todos os clientes; 5 GHz tem cerca de 25 canais; 6 GHz tem até 59 canais de 20 MHz, menor alcance, pouca interferência e só clientes novos](./img/wifi-bandas.gif)

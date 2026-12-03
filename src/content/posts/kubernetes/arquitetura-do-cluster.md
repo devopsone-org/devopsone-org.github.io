@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [docker/dockerfile-multi-stage-build]
 related: [kubernetes/cni-csi-cri-interfaces-do-kubernetes, kubernetes/introducao-a-pods, kubernetes/scheduling-affinity-taints-tolerations]
+fontes:
+  - { titulo: "Kubernetes: Componentes do Kubernetes", url: "https://kubernetes.io/pt-br/docs/concepts/overview/components/" }
+  - { titulo: "Kubernetes: Cluster Architecture", url: "https://kubernetes.io/docs/concepts/architecture/" }
+  - { titulo: "Kubernetes Blog: Don't Panic, Kubernetes and Docker", url: "https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/" }
 ---
 
 ![Animação passo a passo de um kubectl apply: o kubectl envia ao API Server, que grava no etcd; o Controller Manager cria o ReplicaSet e os Pods, o Scheduler escolhe o nó, o kubelet roda o Pod e reporta o status Running](./img/k8s-apply-fluxo.gif)

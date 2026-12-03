@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/arquitetura-do-cluster]
 related: [kubernetes/rbac-serviceaccounts-e-permissoes, kubernetes/networkpolicy-securitycontext-e-pod-security]
+fontes:
+  - { titulo: "Kubernetes: Namespaces", url: "https://kubernetes.io/pt-br/docs/concepts/overview/working-with-objects/namespaces/" }
+  - { titulo: "Kubernetes: Using RBAC Authorization", url: "https://kubernetes.io/docs/reference/access-authn-authz/rbac/" }
+  - { titulo: "Kubernetes: Resource Quotas", url: "https://kubernetes.io/docs/concepts/policy/resource-quotas/" }
 ---
 
 ![Diagrama animado de RBAC: o usuário joao@empresa.com chega a um RoleBinding ligado à Role leitor-pods; a partir dele, get e list de pods no namespace time-pagamentos são permitidos, enquanto delete de pods e acesso a pods de outro namespace aparecem bloqueados em vermelho](./img/rbac-cadeia.gif)

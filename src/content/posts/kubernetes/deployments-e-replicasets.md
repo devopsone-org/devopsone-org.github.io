@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/introducao-a-pods]
 related: [cloud/cicd-estrategias-blue-green-canary-rolling, kubernetes/horizontal-pod-autoscaler, kubernetes/probes-e-resource-limits]
+fontes:
+  - { titulo: "Kubernetes: Deployments", url: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" }
+  - { titulo: "Kubernetes: ReplicaSet", url: "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/" }
+  - { titulo: "Kubernetes: Performing a Rolling Update", url: "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/" }
 ---
 
 ![Terminal animado: kubectl set image atualiza o Deployment, rollout status acompanha a troca dos Pods, get rs mostra o ReplicaSet novo com 3 réplicas e o antigo com 0, e rollout undo volta à versão anterior](./img/rollout-rollback.gif)

@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [ci-cd/integracao-entrega-e-implantacao-continuas]
 related: [ci-cd/pipeline-com-github-actions, ci-cd/pipeline-com-gitea-actions]
+fontes:
+  - { titulo: "GitLab Docs: Get started with GitLab CI/CD", url: "https://docs.gitlab.com/ci/" }
+  - { titulo: "GitLab Docs: Caching in GitLab CI/CD", url: "https://docs.gitlab.com/ci/caching/" }
+  - { titulo: "GitLab Docs: CI/CD YAML syntax reference", url: "https://docs.gitlab.com/ci/yaml/" }
 ---
 
 ![Diagrama animado de um pipeline GitLab: os jobs lint e test ficam no stage test e rodam em paralelo; os dois levam ao job build, no stage build, que passa o artifact dist/ para o job deploy, que só roda na main](./img/gitlab-stages.gif)

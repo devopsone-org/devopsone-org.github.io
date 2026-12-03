@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ethernet-mac-e-switches]
 related: [redes/spanning-tree-protocol-stp, redes/roteamento-ip-estatico-e-dinamico]
+fontes:
+  - { titulo: "Wikipedia: IEEE 802.1Q", url: "https://en.wikipedia.org/wiki/IEEE_802.1Q" }
+  - { titulo: "Red Hat Developer: VLAN filter support on bridge", url: "https://developers.redhat.com/blog/2017/09/14/vlan-filter-support-on-bridge" }
+  - { titulo: "Wikipedia: Router on a stick", url: "https://en.wikipedia.org/wiki/Router_on_a_stick" }
 ---
 
 ![Diagrama de sequência animado de um ping entre VLANs: o pc manda o ICMP sem tag para o switch, o switch entrega ao r1 pelo trunk com tag vlan 10, o r1 devolve ao switch com tag vlan 20 e o switch entrega ao pc2 sem tag](./img/vlan-router-on-a-stick.gif)

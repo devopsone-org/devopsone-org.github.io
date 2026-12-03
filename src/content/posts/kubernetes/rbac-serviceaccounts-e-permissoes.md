@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/namespaces-e-rbac]
 related: [kubernetes/networkpolicy-securitycontext-e-pod-security, kubernetes/argo-concept-e-importance]
+fontes:
+  - { titulo: "Kubernetes: Service Accounts", url: "https://kubernetes.io/docs/concepts/security/service-accounts/" }
+  - { titulo: "Kubernetes: Configure Service Accounts for Pods", url: "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/" }
+  - { titulo: "Kubernetes: Using RBAC Authorization", url: "https://kubernetes.io/docs/reference/access-authn-authz/rbac/" }
 ---
 
 ![Terminal animado: um RoleBinding liga a ServiceAccount leitor-config a uma Role que só lê ConfigMaps; kubectl auth can-i list configmaps responde yes e kubectl auth can-i list secrets responde no](./img/serviceaccount-can-i.gif)

@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ethernet-mac-e-switches]
 related: [redes/vlans-e-trunks]
+fontes:
+  - { titulo: "Wikipedia: Spanning Tree Protocol", url: "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol" }
+  - { titulo: "Linux Kernel Docs: Ethernet Bridging", url: "https://docs.kernel.org/networking/bridge.html" }
+  - { titulo: "Cisco: Understanding Rapid Spanning Tree Protocol (802.1w)", url: "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html" }
 ---
 
 ![Máquina de estados animada de uma porta STP: a porta bloqueada do sw3 passa para listening quando a root port cai, para learning depois de 15 segundos, para forwarding aos 31 segundos, e volta a blocking quando o link principal retorna](./img/stp-estados-porta.gif)

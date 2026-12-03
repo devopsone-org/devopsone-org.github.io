@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-01
 prerequisites: [kubernetes/services-e-tipos]
 related: [redes/http-x-https, redes/proxy-reverse-proxy-e-load-balancer]
+fontes:
+  - { titulo: "Kubernetes: Ingress", url: "https://kubernetes.io/pt-br/docs/concepts/services-networking/ingress/" }
+  - { titulo: "Kubernetes Gateway API", url: "https://gateway-api.sigs.k8s.io/" }
+  - { titulo: "Sandeep Dinesh (Medium): Kubernetes NodePort vs LoadBalancer vs Ingress? When should I use what?", url: "https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0" }
 ---
 
 ![Diagrama animado: o cliente chega por HTTPS a um único LoadBalancer, que entrega ao Ingress; o Ingress manda o path / para o Service web e /api para o Service api, cada um com seus Pods](./img/ingress-roteamento.gif)

@@ -4,6 +4,10 @@ description: "A diferença entre monitoramento e observabilidade e como métrica
 date: 2026-09-27
 updatedDate: 2026-12-02
 related: [cloud/sli-slo-sla-error-budget, cloud/incidentes-self-healing-e-postmortem-blameless, redes/snmp-gerenciamento-de-redes]
+fontes:
+  - { titulo: "OpenTelemetry: Observability primer", url: "https://opentelemetry.io/docs/concepts/observability-primer/" }
+  - { titulo: "Prometheus: Metric and label naming", url: "https://prometheus.io/docs/practices/naming/" }
+  - { titulo: "OpenTelemetry: Collector", url: "https://opentelemetry.io/docs/collector/" }
 ---
 
 ![Diagrama animado de um pipeline de observabilidade: a aplicação, instrumentada com o SDK do OpenTelemetry, envia tudo ao OTel Collector, que distribui métricas para o Prometheus, logs para o Loki e traces para o Tempo; o Grafana consulta os três](./img/otel-pipeline.gif)

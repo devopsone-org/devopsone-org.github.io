@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/introducao-a-pods]
 related: [cloud/doze-fatores-12-factor-app, kubernetes/rbac-serviceaccounts-e-permissoes]
+fontes:
+  - { titulo: "Kubernetes: ConfigMaps", url: "https://kubernetes.io/pt-br/docs/concepts/configuration/configmap/" }
+  - { titulo: "Kubernetes: Secrets", url: "https://kubernetes.io/pt-br/docs/concepts/configuration/secret/" }
+  - { titulo: "Kubernetes: Good practices for Kubernetes Secrets", url: "https://kubernetes.io/docs/concepts/security/secrets-good-practices/" }
 ---
 
 ![Comparação animada entre ConfigMap e Secret: no etcd, texto puro contra base64 sem cifra; criptografia e acesso pedem mais cuidado no Secret; os dois atualizam sozinhos quando montados como volume, só mudam com restart quando usados como variável de ambiente, e têm limite de 1 MiB](./img/configmap-vs-secret.gif)

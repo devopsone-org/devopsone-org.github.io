@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/introducao-a-pods]
 related: [kubernetes/statefulset-daemonset-job-cronjob, kubernetes/cni-csi-cri-interfaces-do-kubernetes, docker/redes-e-volumes-no-docker]
+fontes:
+  - { titulo: "Kubernetes: Persistent Volumes", url: "https://kubernetes.io/docs/concepts/storage/persistent-volumes/" }
+  - { titulo: "Kubernetes: Storage Classes", url: "https://kubernetes.io/docs/concepts/storage/storage-classes/" }
+  - { titulo: "Kubernetes Blog: Introducing Single Pod Access Mode for PersistentVolumes", url: "https://kubernetes.io/blog/2021/09/13/read-write-once-pod-access-mode-alpha/" }
 ---
 
 ![Pilha animada das camadas de armazenamento no Kubernetes, de cima para baixo: Pod que monta o volume, PVC com o pedido de 10Gi, PV com o volume real, StorageClass que diz como criar o disco, driver CSI que fala com o storage e o disco onde os bytes moram](./img/storage-camadas.gif)

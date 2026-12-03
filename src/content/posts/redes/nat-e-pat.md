@@ -5,6 +5,10 @@ date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ipv4-enderecamento-essencial]
 related: [redes/access-control-lists-acl, redes/vpn-redes-privadas-virtuais, redes/roteamento-ip-estatico-e-dinamico]
+fontes:
+  - { titulo: "RFC 3022: Traditional IP Network Address Translator", url: "https://datatracker.ietf.org/doc/html/rfc3022" }
+  - { titulo: "AWS: NAT gateways", url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html" }
+  - { titulo: "Wikipedia: Network address translation", url: "https://en.wikipedia.org/wiki/Network_address_translation" }
 ---
 
 ![Diagrama animado de PAT: pc em 192.168.1.10 e pc2 em 192.168.1.11, os dois com porta de origem 40000, passam pelo roteador r1 com IP público 198.51.100.2 e chegam ao srv em 203.0.113.10; o srv vê o mesmo IP com as portas 40000 e 8176](./img/nat-pat-portas.gif)

@@ -5,6 +5,9 @@ date: 2026-09-27
 updatedDate: 2026-12-01
 prerequisites: [redes/redes-fundamentos-topologias-e-tipos]
 related: [redes/modelo-tcpip-camadas-e-protocolos, redes/tcp-x-udp, linux/linux-networking-troubleshooting]
+fontes:
+  - { titulo: "Cloudflare: O que é o modelo OSI?", url: "https://www.cloudflare.com/pt-br/learning/ddos/glossary/open-systems-interconnection-model-osi/" }
+  - { titulo: "Wikipedia: Modelo OSI", url: "https://pt.wikipedia.org/wiki/Modelo_OSI" }
 ---
 
 ![Pilha animada das 7 camadas do modelo OSI montando-se de baixo para cima, com um destaque que desce da Aplicação até a Física; cada camada mostra o que acrescenta, como portas e segmento na Transporte, IP e pacote na Rede, MAC e quadro no Enlace](./img/osi-encapsulamento.gif)
