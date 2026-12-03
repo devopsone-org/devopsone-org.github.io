@@ -1,0 +1,69 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "WEP, WPA, WPA2",
+  "e WPA3"
+ ],
+ "subtitulo": "Quatro gerações, uma só ainda recomendada sozinha.",
+ "colunas": [
+  {
+   "nome": "WEP"
+  },
+  {
+   "nome": "WPA"
+  },
+  {
+   "nome": "WPA2"
+  },
+  {
+   "nome": "WPA3"
+  }
+ ],
+ "linhas": [
+  {
+   "criterio": "Cifra",
+   "valores": [
+    "RC4",
+    "RC4 + TKIP",
+    "AES-CCMP",
+    "AES-CCMP"
+   ],
+   "vencedor": [
+    2,
+    3
+   ]
+  },
+  {
+   "criterio": "Personal",
+   "valores": [
+    "chave fixa",
+    "PSK",
+    "PSK",
+    "SAE"
+   ],
+   "vencedor": 3
+  },
+  {
+   "criterio": "Ataque offline à senha",
+   "valores": [
+    "nem precisa",
+    "sim",
+    "sim",
+    "não"
+   ],
+   "vencedor": 3
+  },
+  {
+   "criterio": "Status",
+   "valores": [
+    "quebrado",
+    "legado",
+    "aceitável",
+    "o atual"
+   ],
+   "vencedor": 3
+  }
+ ],
+ "rodape": "No WPA2-PSK, quem captura o handshake testa senhas offline.",
+ "arquivo_saida": "wifi-seguranca-geracoes.gif"
+}

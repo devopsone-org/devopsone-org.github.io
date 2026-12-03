@@ -1,0 +1,38 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "BGP: política ganha",
+  "do caminho mais curto"
+ ],
+ "subtitulo": "r1 (AS 65001) vendo 203.0.113.0/24 por dois vizinhos.",
+ "janela": "r1# vtysh",
+ "prompt": "r1#",
+ "comandos": [
+  {
+   "cmd": "show bgp ipv4 unicast",
+   "saida": [
+    "   Network          Next Hop      LocPrf Path",
+    " *> 203.0.113.0/24   172.31.13.13         65003 i",
+    " *                   172.31.12.12         65002 65003 i"
+   ],
+   "explicacao": "Sem política: vence o AS-PATH mais curto."
+  },
+  {
+   "cmd": "neighbor 172.31.12.12 route-map VIA-R2 in",
+   "saida": [],
+   "explicacao": "Route-map que marca local-preference 200 no que vem do r2."
+  },
+  {
+   "cmd": "show bgp ipv4 unicast",
+   "saida": [
+    "   Network          Next Hop      LocPrf Path",
+    " *> 203.0.113.0/24   172.31.12.12  200  65002 65003 i",
+    " *                   172.31.13.13         65003 i"
+   ],
+   "explicacao": "LOCAL_PREF é avaliado antes do AS-PATH."
+  }
+ ],
+ "segundos_por_comando": 2.6,
+ "rodape": "Saídas resumidas do FRR 10.6 no laboratório.",
+ "arquivo_saida": "bgp-local-pref.gif"
+}

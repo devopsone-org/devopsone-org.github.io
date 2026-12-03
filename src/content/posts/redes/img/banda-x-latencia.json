@@ -1,0 +1,46 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "Banda não é",
+  "latência"
+ ],
+ "subtitulo": "Dois enlaces simulados com tc netem, mesmo download.",
+ "colunas": [
+  {
+   "nome": "Enlace A",
+   "sub": "100 Mbit/s, RTT 80 ms"
+  },
+  {
+   "nome": "Enlace B",
+   "sub": "5 Mbit/s, RTT 2 ms"
+  }
+ ],
+ "linhas": [
+  {
+   "criterio": "Ping",
+   "valores": [
+    "80 ms",
+    "2,4 ms"
+   ],
+   "vencedor": 1
+  },
+  {
+   "criterio": "Arquivo de 10 KB",
+   "valores": [
+    "0,16 s",
+    "0,02 s"
+   ],
+   "vencedor": 1
+  },
+  {
+   "criterio": "Arquivo de 5 MB",
+   "valores": [
+    "1,0 s",
+    "8,8 s"
+   ],
+   "vencedor": 0
+  }
+ ],
+ "rodape": "Pouco dado: manda a latência. Muito dado: manda a banda.",
+ "arquivo_saida": "banda-x-latencia.gif"
+}

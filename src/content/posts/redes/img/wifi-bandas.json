@@ -1,0 +1,62 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "Wi-Fi: 2,4, 5",
+  "e 6 GHz"
+ ],
+ "subtitulo": "Mais frequência: mais canais, menos alcance.",
+ "colunas": [
+  {
+   "nome": "2,4 GHz",
+   "sub": "b/g/n/ax"
+  },
+  {
+   "nome": "5 GHz",
+   "sub": "a/n/ac/ax"
+  },
+  {
+   "nome": "6 GHz",
+   "sub": "Wi-Fi 6E/7"
+  }
+ ],
+ "linhas": [
+  {
+   "criterio": "Canais sem sobreposição",
+   "valores": [
+    "3 (1, 6, 11)",
+    "~25",
+    "até 59"
+   ],
+   "vencedor": 2
+  },
+  {
+   "criterio": "Alcance e paredes",
+   "valores": [
+    "melhor",
+    "médio",
+    "menor"
+   ],
+   "vencedor": 0
+  },
+  {
+   "criterio": "Interferência",
+   "valores": [
+    "alta",
+    "média",
+    "baixa"
+   ],
+   "vencedor": 2
+  },
+  {
+   "criterio": "Clientes antigos",
+   "valores": [
+    "todos",
+    "maioria",
+    "só novos"
+   ],
+   "vencedor": 0
+  }
+ ],
+ "rodape": "Contagem de canais varia com o país e a regulamentação.",
+ "arquivo_saida": "wifi-bandas.gif"
+}

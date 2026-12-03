@@ -1,0 +1,77 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "MPLS: o rótulo troca",
+  "a cada salto"
+ ],
+ "subtitulo": "Do CE de origem ao CE de destino, um LSP.",
+ "etapas": [
+  {
+   "nome": "CE A",
+   "descricao": "cliente",
+   "detalhe": "IP puro"
+  },
+  {
+   "nome": "PE1",
+   "descricao": "borda de entrada",
+   "detalhe": "PUSH 20"
+  },
+  {
+   "nome": "P1",
+   "descricao": "núcleo",
+   "detalhe": "20 → 35"
+  },
+  {
+   "nome": "P2",
+   "descricao": "núcleo",
+   "detalhe": "35 → pop"
+  },
+  {
+   "nome": "PE2",
+   "descricao": "borda de saída",
+   "detalhe": "IP lookup"
+  },
+  {
+   "nome": "CE B",
+   "descricao": "cliente",
+   "detalhe": "IP puro"
+  }
+ ],
+ "passos": [
+  {
+   "tipo": "ida",
+   "de": 0,
+   "para": 1,
+   "texto": "Pacote IP comum chega à borda do provedor."
+  },
+  {
+   "tipo": "ida",
+   "de": 1,
+   "para": 2,
+   "texto": "PE1 classifica o destino (FEC) e empilha o rótulo 20."
+  },
+  {
+   "tipo": "ida",
+   "de": 2,
+   "para": 3,
+   "texto": "P1 olha só o rótulo: troca 20 por 35, sem ler o IP."
+  },
+  {
+   "tipo": "ida",
+   "de": 3,
+   "para": 4,
+   "texto": "P2 é o penúltimo salto: remove o rótulo (PHP)."
+  },
+  {
+   "tipo": "ida",
+   "de": 4,
+   "para": 5,
+   "texto": "PE2 faz o lookup IP e entrega ao cliente."
+  }
+ ],
+ "legenda": {
+  "ida": "pacote",
+  "volta": "volta"
+ },
+ "arquivo_saida": "mpls-push-swap-pop.gif"
+}

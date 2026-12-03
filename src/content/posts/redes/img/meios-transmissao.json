@@ -1,0 +1,65 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "Cobre, multimodo",
+  "e monomodo"
+ ],
+ "subtitulo": "Valores típicos de Ethernet; cada padrão tem os seus.",
+ "colunas": [
+  {
+   "nome": "Par trançado",
+   "sub": "Cat 6A"
+  },
+  {
+   "nome": "Fibra MMF",
+   "sub": "OM4, 850 nm"
+  },
+  {
+   "nome": "Fibra SMF",
+   "sub": "OS2, 1310 nm"
+  }
+ ],
+ "linhas": [
+  {
+   "criterio": "10 Gbit/s até",
+   "valores": [
+    "100 m",
+    "~400 m",
+    "10 km ou mais"
+   ],
+   "vencedor": 2
+  },
+  {
+   "criterio": "Interferência EM",
+   "valores": [
+    "sofre",
+    "imune",
+    "imune"
+   ],
+   "vencedor": [
+    1,
+    2
+   ]
+  },
+  {
+   "criterio": "Energia (PoE)",
+   "valores": [
+    "sim",
+    "não",
+    "não"
+   ],
+   "vencedor": 0
+  },
+  {
+   "criterio": "Custo da porta",
+   "valores": [
+    "menor",
+    "médio",
+    "maior"
+   ],
+   "vencedor": 0
+  }
+ ],
+ "rodape": "Dentro do rack, cobre. Entre prédios e cidades, fibra.",
+ "arquivo_saida": "meios-transmissao.gif"
+}

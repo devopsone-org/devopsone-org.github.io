@@ -1,0 +1,67 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "SDN: quem decide",
+  "não é o switch"
+ ],
+ "subtitulo": "Regras OpenFlow instaladas num Open vSwitch pelo ovs-ofctl.",
+ "nos": [
+  {
+   "id": "ctl",
+   "nome": "controle",
+   "col": 1,
+   "lin": 0,
+   "detalhe": "ovs-ofctl add-flow",
+   "destaque": true
+  },
+  {
+   "id": "sw",
+   "nome": "br0 (OVS)",
+   "col": 1,
+   "lin": 1,
+   "detalhe": "tabela de fluxos"
+  },
+  {
+   "id": "a",
+   "nome": "hA",
+   "col": 0,
+   "lin": 2,
+   "detalhe": "10.1.0.1"
+  },
+  {
+   "id": "b",
+   "nome": "hB",
+   "col": 1,
+   "lin": 2,
+   "detalhe": "10.1.0.2"
+  },
+  {
+   "id": "c",
+   "nome": "hC :80",
+   "col": 2,
+   "lin": 2,
+   "detalhe": "10.1.0.3"
+  }
+ ],
+ "ligacoes": [
+  {
+   "de": "ctl",
+   "para": "sw"
+  },
+  {
+   "de": "sw",
+   "para": "a"
+  },
+  {
+   "de": "sw",
+   "para": "b"
+  },
+  {
+   "de": "sw",
+   "para": "c",
+   "tipo": "bloqueado"
+  }
+ ],
+ "rodape": "priority=200, tcp, hA → hC:80, actions=drop. O resto segue as regras por destino.",
+ "arquivo_saida": "sdn-openflow.gif"
+}
