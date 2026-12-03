@@ -1,0 +1,32 @@
+{
+  "categoria": "Docker",
+  "titulo": ["Compose: subir não", "é estar pronto"],
+  "subtitulo": "depends_on sozinho não espera o banco aceitar conexões.",
+  "janela": "dev@lab: ~/app",
+  "prompt": "$",
+  "comandos": [
+    {
+      "cmd": "docker compose up   # service_started",
+      "saida": [
+        " Container lab-db-1 Started",
+        " Container lab-app-1 Started",
+        "app-1 | psql: error: ... port 5432 failed: Connection refused",
+        "app-1 exited with code 2"
+      ],
+      "explicacao": "O app subiu antes de o Postgres terminar de inicializar."
+    },
+    {
+      "cmd": "docker compose up   # service_healthy",
+      "saida": [
+        " Container lab-db-1 Waiting",
+        " Container lab-db-1 Healthy",
+        " Container lab-app-1 Started",
+        "app-1 |  conectado ao banco"
+      ],
+      "explicacao": "O Compose esperou o healthcheck (pg_isready) passar."
+    }
+  ],
+  "segundos_por_comando": 2.6,
+  "rodape": "condition: service_healthy + healthcheck no serviço do banco.",
+  "arquivo_saida": "compose-healthcheck.gif"
+}

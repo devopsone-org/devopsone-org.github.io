@@ -1,0 +1,17 @@
+{
+  "categoria": "CI/CD",
+  "titulo": ["GitHub Actions:", "jobs em paralelo"],
+  "subtitulo": "lint e test juntos; build só depois dos dois.",
+  "raias": ["job lint", "job test", "job build"],
+  "estado": {"rotulo": "needs do build", "inicial": "0 de 2"},
+  "eventos": [
+    {"raia": 0, "t": 1, "texto": "runner 1: lint"},
+    {"raia": 1, "t": 1, "texto": "runner 2: test"},
+    {"raia": 0, "t": 2, "texto": "lint ok", "estado": "1 de 2"},
+    {"raia": 1, "t": 3, "texto": "test ok", "estado": "2 de 2"},
+    {"raia": 2, "t": 4, "texto": "needs ok: inicia"},
+    {"raia": 2, "t": 5, "texto": "build ok", "estado": "pronto"}
+  ],
+  "rodape": "Cada job roda numa máquina limpa. needs define a ordem.",
+  "arquivo_saida": "gha-jobs-paralelos.gif"
+}

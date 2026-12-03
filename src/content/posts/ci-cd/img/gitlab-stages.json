@@ -1,0 +1,19 @@
+{
+  "categoria": "CI/CD",
+  "titulo": ["GitLab CI: stages", "em fila, jobs juntos"],
+  "subtitulo": "Um stage só começa quando o anterior inteiro passa.",
+  "nos": [
+    {"id": "lint",   "nome": "lint",   "col": 0, "lin": 0, "detalhe": "stage test"},
+    {"id": "test",   "nome": "test",   "col": 0, "lin": 2, "detalhe": "stage test"},
+    {"id": "build",  "nome": "build",  "col": 1, "lin": 1, "detalhe": "stage build", "destaque": true},
+    {"id": "deploy", "nome": "deploy", "col": 2, "lin": 1, "detalhe": "só na main"}
+  ],
+  "ligacoes": [
+    {"de": "lint",  "para": "build"},
+    {"de": "test",  "para": "build"},
+    {"de": "build", "para": "deploy", "rotulo": "dist/"}
+  ],
+  "grupos": [{"nome": "em paralelo", "nos": ["lint", "test"]}],
+  "rodape": "needs: [lint] deixa o build começar sem esperar o test.",
+  "arquivo_saida": "gitlab-stages.gif"
+}

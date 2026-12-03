@@ -1,0 +1,16 @@
+{
+  "categoria": "CI/CD",
+  "titulo": ["Gitea Actions:", "quem roda o job?"],
+  "subtitulo": "O act_runner busca trabalho; o Gitea só entrega.",
+  "participantes": ["Gitea", "act_runner", "Docker"],
+  "mensagens": [
+    {"de": 1, "para": 0, "texto": "register (token)"},
+    {"de": 0, "para": 1, "texto": "ok: runner-lab"},
+    {"de": 1, "para": 0, "texto": "FetchTask? (polling)", "rtt": 1},
+    {"de": 0, "para": 1, "texto": "task: job lint"},
+    {"de": 1, "para": 2, "texto": "container node:22"},
+    {"de": 1, "para": 0, "texto": "logs + status: ok"}
+  ],
+  "rodape": "Sem runner online com a label do runs-on, o job fica na fila.",
+  "arquivo_saida": "gitea-runner-sequencia.gif"
+}
