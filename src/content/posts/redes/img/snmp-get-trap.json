@@ -1,0 +1,46 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "SNMP: o gerente",
+  "pergunta, o agente avisa"
+ ],
+ "subtitulo": "GET na UDP 161, trap na UDP 162.",
+ "participantes": [
+  "NMS (pc)",
+  "agente (srv)"
+ ],
+ "mensagens": [
+  {
+   "de": 0,
+   "para": 1,
+   "texto": "GET sysName, C=\"lab-ro\"",
+   "alerta": true,
+   "rtt": 1
+  },
+  {
+   "de": 1,
+   "para": 0,
+   "texto": "RESPONSE \"srv\""
+  },
+  {
+   "de": 0,
+   "para": 1,
+   "texto": "GET v3 authPriv",
+   "cifrada": true,
+   "rtt": 2
+  },
+  {
+   "de": 1,
+   "para": 0,
+   "texto": "RESPONSE cifrada",
+   "cifrada": true
+  },
+  {
+   "de": 1,
+   "para": 0,
+   "texto": "TRAP linkDown → 162"
+  }
+ ],
+ "rodape": "v2c: community em texto claro na captura. v3: só o nome do usuário.",
+ "arquivo_saida": "snmp-get-trap.gif"
+}

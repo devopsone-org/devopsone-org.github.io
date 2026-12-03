@@ -1,0 +1,52 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "ACL: a primeira",
+  "regra que casa vence"
+ ],
+ "subtitulo": "Bloquear o pc2 (192.168.20.10) no r1, em duas ordens.",
+ "colunas": [
+  {
+   "nome": "Ordem errada",
+   "sub": "geral antes"
+  },
+  {
+   "nome": "Ordem certa",
+   "sub": "específica antes"
+  }
+ ],
+ "linhas": [
+  {
+   "criterio": "Regra 1",
+   "valores": [
+    "ACCEPT 192.168.0.0/16",
+    "DROP 192.168.20.10"
+   ]
+  },
+  {
+   "criterio": "Regra 2",
+   "valores": [
+    "DROP 192.168.20.10",
+    "ACCEPT 192.168.0.0/16"
+   ]
+  },
+  {
+   "criterio": "pc2 acessa o srv?",
+   "valores": [
+    "sim",
+    "não"
+   ],
+   "vencedor": 1
+  },
+  {
+   "criterio": "Pacotes no DROP",
+   "valores": [
+    "0",
+    "2"
+   ],
+   "vencedor": 1
+  }
+ ],
+ "rodape": "Contadores reais do iptables -L FORWARD -v no laboratório.",
+ "arquivo_saida": "acl-ordem-regras.gif"
+}

@@ -1,0 +1,66 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "QoS: o mesmo upload,",
+  "três filas"
+ ],
+ "subtitulo": "Link de 10 Mbit/s saturado por iperf3; ping medido junto.",
+ "colunas": [
+  {
+   "nome": "FIFO",
+   "sub": "pfifo 1000"
+  },
+  {
+   "nome": "Prioridade",
+   "sub": "HTB + DSCP EF"
+  },
+  {
+   "nome": "fq_codel",
+   "sub": "AQM"
+  }
+ ],
+ "linhas": [
+  {
+   "criterio": "Ping ocioso",
+   "valores": [
+    "0,1 ms",
+    "0,1 ms",
+    "0,1 ms"
+   ]
+  },
+  {
+   "criterio": "Ping com upload",
+   "valores": [
+    "1.303 ms",
+    "0,1 ms (EF)",
+    "3,2 ms"
+   ],
+   "vencedor": [
+    1,
+    2
+   ]
+  },
+  {
+   "criterio": "Vazão do upload",
+   "valores": [
+    "9,5 Mbit/s",
+    "9,5 Mbit/s",
+    "9,5 Mbit/s"
+   ]
+  },
+  {
+   "criterio": "Quem ganha",
+   "valores": [
+    "ninguém",
+    "só o marcado",
+    "todos os fluxos"
+   ],
+   "vencedor": [
+    1,
+    2
+   ]
+  }
+ ],
+ "rodape": "QoS não cria banda: escolhe quem espera na fila.",
+ "arquivo_saida": "qos-fila-prioridade.gif"
+}

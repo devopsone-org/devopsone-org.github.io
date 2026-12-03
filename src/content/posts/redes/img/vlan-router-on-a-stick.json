@@ -1,0 +1,38 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "VLAN: a tag só",
+  "existe no trunk"
+ ],
+ "subtitulo": "pc na VLAN 10, pc2 na VLAN 20, r1 roteando no trunk.",
+ "participantes": [
+  "pc",
+  "switch",
+  "r1",
+  "pc2"
+ ],
+ "mensagens": [
+  {
+   "de": 0,
+   "para": 1,
+   "texto": "ICMP sem tag"
+  },
+  {
+   "de": 1,
+   "para": 2,
+   "texto": "vlan 10 (trunk)"
+  },
+  {
+   "de": 2,
+   "para": 1,
+   "texto": "vlan 20 (trunk)"
+  },
+  {
+   "de": 1,
+   "para": 3,
+   "texto": "ICMP sem tag"
+  }
+ ],
+ "rodape": "Porta access: sem tag. Trunk: tag 802.1Q. Entre VLANs, só roteando.",
+ "arquivo_saida": "vlan-router-on-a-stick.gif"
+}

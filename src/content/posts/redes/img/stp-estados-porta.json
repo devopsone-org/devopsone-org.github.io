@@ -1,0 +1,63 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "STP: 30 segundos até",
+  "a porta encaminhar"
+ ],
+ "subtitulo": "A porta bloqueada do sw3 depois que o link principal caiu.",
+ "estados": [
+  {
+   "id": "blk",
+   "nome": "Blocking",
+   "detalhe": "só escuta BPDU",
+   "alerta": true
+  },
+  {
+   "id": "lis",
+   "nome": "Listening",
+   "detalhe": "t = 0 s"
+  },
+  {
+   "id": "lea",
+   "nome": "Learning",
+   "detalhe": "t = 15 s"
+  },
+  {
+   "id": "fwd",
+   "nome": "Forwarding",
+   "detalhe": "t = 31 s"
+  }
+ ],
+ "transicoes": [
+  {
+   "de": "blk",
+   "para": "lis",
+   "evento": "root port caiu",
+   "falha": true
+  },
+  {
+   "de": "lis",
+   "para": "lea",
+   "evento": "forward delay 15 s"
+  },
+  {
+   "de": "lea",
+   "para": "fwd",
+   "evento": "mais 15 s"
+  },
+  {
+   "de": "fwd",
+   "para": "blk",
+   "evento": "link volta"
+  }
+ ],
+ "roteiro": [
+  "blk",
+  "lis",
+  "lea",
+  "fwd",
+  "blk"
+ ],
+ "rodape": "Medido no laboratório com a bridge do Linux (802.1D). RSTP converge em segundos.",
+ "arquivo_saida": "stp-estados-porta.gif"
+}

@@ -1,0 +1,44 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "E-mail: SMTP entrega,",
+  "POP3 e IMAP leem"
+ ],
+ "subtitulo": "Sessões manuais com Postfix e Dovecot no laboratório.",
+ "participantes": [
+  "Bob (cliente)",
+  "Postfix",
+  "Dovecot",
+  "Ana (cliente)"
+ ],
+ "mensagens": [
+  {
+   "de": 0,
+   "para": 1,
+   "texto": "SMTP 25: para ana"
+  },
+  {
+   "de": 1,
+   "para": 2,
+   "texto": "Maildir/new"
+  },
+  {
+   "de": 3,
+   "para": 2,
+   "texto": "POP3 110: RETR 1"
+  },
+  {
+   "de": 3,
+   "para": 2,
+   "texto": "IMAP 143: CREATE"
+  },
+  {
+   "de": 0,
+   "para": 1,
+   "texto": "RCPT de fora: 454",
+   "alerta": true
+  }
+ ],
+ "rodape": "Relay só para quem é da rede ou autenticado. O resto: Relay access denied.",
+ "arquivo_saida": "smtp-pop3-imap.gif"
+}

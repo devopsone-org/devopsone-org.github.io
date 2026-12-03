@@ -1,0 +1,42 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "Switch: aprende pela",
+  "origem, inunda o resto"
+ ],
+ "subtitulo": "Uma bridge Linux fazendo o papel do switch.",
+ "janela": "root@sw: ~",
+ "prompt": "#",
+ "comandos": [
+  {
+   "cmd": "bridge fdb show br br0 dynamic",
+   "saida": [],
+   "explicacao": "Tabela MAC vazia: nada aprendido."
+  },
+  {
+   "cmd": "ping -c1 192.168.1.11   # no pc",
+   "saida": [
+    "64 bytes from 192.168.1.11: icmp_seq=1 ttl=64"
+   ],
+   "explicacao": "Um quadro em cada sentido."
+  },
+  {
+   "cmd": "bridge fdb show br br0 dynamic",
+   "saida": [
+    "02:00:00:00:00:10 dev p1 master br0",
+    "02:00:00:00:00:11 dev p2 master br0"
+   ],
+   "explicacao": "Cada MAC de origem ficou associado à porta de entrada."
+  },
+  {
+   "cmd": "tcpdump -nei lan0 icmp   # no r1",
+   "saida": [
+    "02:..:10 > 02:..:11 ... ICMP echo request, seq 1"
+   ],
+   "explicacao": "Com a tabela vazia, só o 1º quadro é inundado para o r1."
+  }
+ ],
+ "segundos_por_comando": 2.2,
+ "rodape": "Destino conhecido: uma porta. Desconhecido: todas, menos a de entrada.",
+ "arquivo_saida": "ethernet-fdb-aprendizado.gif"
+}
