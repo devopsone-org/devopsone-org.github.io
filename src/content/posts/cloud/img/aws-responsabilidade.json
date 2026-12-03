@@ -1,0 +1,17 @@
+{
+  "categoria": "Cloud",
+  "titulo": ["AWS: quem protege", "cada camada?"],
+  "subtitulo": "Segurança da nuvem é da AWS. Na nuvem, é sua.",
+  "camadas": [
+    {"nome": "Dados",              "descricao": "classificação, criptografia",  "detalhe": "você"},
+    {"nome": "IAM e acessos",      "descricao": "usuários, roles, políticas",   "detalhe": "você"},
+    {"nome": "SO e aplicação",     "descricao": "patches, config (no EC2)",     "detalhe": "você"},
+    {"nome": "Rede da VPC",        "descricao": "Security Groups, NACLs",       "detalhe": "você"},
+    {"nome": "Virtualização",      "descricao": "hypervisor, isolamento",       "detalhe": "AWS"},
+    {"nome": "Hardware e rede",    "descricao": "servidores, backbone global",  "detalhe": "AWS"},
+    {"nome": "Data centers",       "descricao": "acesso físico, energia",       "detalhe": "AWS"}
+  ],
+  "destaque": "cima_para_baixo",
+  "rodape": "Bucket público e chave vazada são sempre do lado do cliente.",
+  "arquivo_saida": "aws-responsabilidade.gif"
+}

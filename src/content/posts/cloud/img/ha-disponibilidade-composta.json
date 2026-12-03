@@ -1,0 +1,14 @@
+{
+  "categoria": "Cloud",
+  "titulo": ["Mais réplicas da app", "não salvam o banco"],
+  "subtitulo": "Disponibilidade em série multiplica; em paralelo, soma redundância.",
+  "numero": {"valor": 315, "decimais": 0, "sufixo": "min/ano", "rotulo": "fora do ar com 3 instâncias da app e um banco único."},
+  "itens": [
+    {"valor": "99,440%", "rotulo": "1 instância"},
+    {"valor": "99,938%", "rotulo": "2 instâncias"},
+    {"valor": "99,940%", "rotulo": "3 instâncias"},
+    {"valor": "99,990%", "rotulo": "3 + banco Multi-AZ"}
+  ],
+  "rodape": "LB 99,99% · app 99,5% · banco 99,95%. O gargalo é o componente único.",
+  "arquivo_saida": "ha-disponibilidade-composta.gif"
+}

@@ -1,0 +1,15 @@
+{
+  "categoria": "SRE",
+  "titulo": ["Quanto do seu tempo", "é toil?"],
+  "subtitulo": "Trabalho manual e repetitivo que cresce junto com o sistema.",
+  "numero": {"valor": 54, "decimais": 0, "sufixo": "%", "rotulo": "da semana de on-call foi toil (10,1 h de 18,6 h)."},
+  "barra": {"rotulo": "Toil na semana", "valor": 54, "alerta": 50, "rotulo_alerta": "teto de 50%"},
+  "itens": [
+    {"valor": "2,2 h", "rotulo": "restart manual (9x)"},
+    {"valor": "2,0 h", "rotulo": "criar acessos (3x)"},
+    {"valor": "2,0 h", "rotulo": "deploy à mão (6x)"},
+    {"valor": "1,2 h", "rotulo": "alerta inútil (14x)"}
+  ],
+  "rodape": "Automatize a maior fonte primeiro: o restart vira health check.",
+  "arquivo_saida": "sre-toil.gif"
+}

@@ -2,7 +2,7 @@
 title: "SLI, SLO, SLA e Error Budget: medindo confiabilidade"
 description: "Como transformar 'o sistema está bom' em números concretos que orientam decisões de engenharia."
 date: 2026-09-27
-updatedDate: 2026-12-01
+updatedDate: 2026-12-02
 prerequisites: [cloud/sre-confiabilidade-e-toil]
 related: [cloud/observabilidade-metricas-logs-traces, cloud/incidentes-self-healing-e-postmortem-blameless]
 ---
@@ -119,6 +119,16 @@ $ for slo in 99 99.9 99.99; do
 - **Comece com poucos SLOs**: um de disponibilidade e um de latência por jornada importante (login, checkout) já mudam a conversa.
 
 100% de disponibilidade é caro e quase sempre irreal: o usuário nem perceberia, porque a rede dele e o celular dele já falham mais que isso. A meta é uma confiabilidade suficiente para o negócio, com uma margem conhecida para poder mudar as coisas.
+
+## Quando dá errado
+
+| Sintoma | Causa provável | Como confirmar |
+|---|---|---|
+| SLO sempre em 100%, mas os usuários reclamam | SLI medido no lugar errado (só no servidor, ou só em health check) | compare com a taxa de erro no load balancer ou no cliente |
+| alerta de error budget dispara toda hora e ninguém age | alerta por valor instantâneo, sem burn rate | revise as regras: janelas longa e curta, como no burn rate multijanela |
+| budget estourado e o time continua lançando mudanças | política do error budget não combinada com produto | existe um acordo escrito do que acontece quando o budget acaba? |
+| SLI de latência ótimo com usuários lentos | média, ou percentil sobre poucas requisições | use p95/p99 e confira o volume de requisições da janela |
+| SLO de 99,99% que nunca é cumprido | meta acima do que as dependências entregam | disponibilidade composta das dependências (banco, DNS, provedor) |
 
 ## Teste seu entendimento
 

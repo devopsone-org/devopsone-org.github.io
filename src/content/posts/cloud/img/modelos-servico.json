@@ -1,0 +1,21 @@
+{
+  "categoria": "Cloud",
+  "titulo": ["IaaS, PaaS, SaaS:", "o que sobra para você"],
+  "subtitulo": "Cada modelo move a linha de responsabilidade para cima.",
+  "colunas": [
+    {"nome": "On-prem", "sub": "tudo seu"},
+    {"nome": "IaaS",    "sub": "EC2, VM"},
+    {"nome": "PaaS",    "sub": "Cloud Run"},
+    {"nome": "SaaS",    "sub": "Workspace"}
+  ],
+  "linhas": [
+    {"criterio": "Hardware",   "valores": ["você", "provedor", "provedor", "provedor"]},
+    {"criterio": "SO e patch", "valores": ["você", "você", "provedor", "provedor"]},
+    {"criterio": "Runtime",    "valores": ["você", "você", "provedor", "provedor"]},
+    {"criterio": "Escalar",    "valores": ["você", "você", "provedor", "provedor"]},
+    {"criterio": "Código",     "valores": ["você", "você", "você", "provedor"]},
+    {"criterio": "Dados e IAM","valores": ["você", "você", "você", "você"]}
+  ],
+  "rodape": "Em nenhum modelo os dados e os acessos deixam de ser seus.",
+  "arquivo_saida": "modelos-servico.gif"
+}

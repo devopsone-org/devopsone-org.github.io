@@ -1,0 +1,31 @@
+{
+  "categoria": "SRE",
+  "titulo": ["Caos: matar um Pod", "sob tráfego real"],
+  "subtitulo": "Hipótese: com 3 réplicas, ninguém percebe a falha.",
+  "janela": "sre@lab: ~/caos",
+  "prompt": "$",
+  "comandos": [
+    {
+      "cmd": "kubectl delete pod web-77c7c978c6-gbqv4",
+      "saida": ["sonda: ok=224 falhas=0"],
+      "explicacao": "Delete gracioso: o Pod sai do Service antes de parar."
+    },
+    {
+      "cmd": "kubectl exec web-... -- kill -STOP nginx",
+      "saida": [
+        "wget: download timed out  (x5)",
+        "sonda: ok=220 falhas=5",
+        "web-77c7c978c6-lrttc   0/1   Running   0"
+      ],
+      "explicacao": "Travado: 6 s até a readiness tirar o Pod. E ninguém o reinicia."
+    },
+    {
+      "cmd": "kubectl scale deploy web --replicas=1",
+      "saida": ["sonda: ok=191 falhas=4   (após apagar o único Pod)"],
+      "explicacao": "Com uma réplica, qualquer troca de Pod derruba o serviço."
+    }
+  ],
+  "segundos_por_comando": 2.4,
+  "rodape": "Hipótese refutada no 2º teste: falta liveness probe.",
+  "arquivo_saida": "caos-pod.gif"
+}

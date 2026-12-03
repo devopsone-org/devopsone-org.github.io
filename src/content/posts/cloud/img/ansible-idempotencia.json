@@ -1,0 +1,41 @@
+{
+  "categoria": "Cloud",
+  "titulo": [
+    "Ansible: rodar de novo",
+    "não muda nada"
+  ],
+  "subtitulo": "Idempotência: o playbook descreve o estado, não os passos.",
+  "janela": "ops@control-node: ~/infra",
+  "prompt": "$",
+  "comandos": [
+    {
+      "cmd": "ansible-playbook site.yml",
+      "saida": [
+        "TASK [Arquivo de configuração a partir do template]",
+        "changed: [localhost]",
+        "RUNNING HANDLER [Reiniciar a aplicação]",
+        "localhost : ok=5  changed=3  failed=0"
+      ],
+      "explicacao": "Primeira execução: o servidor converge para o estado descrito."
+    },
+    {
+      "cmd": "ansible-playbook site.yml",
+      "saida": [
+        "localhost : ok=4  changed=0  failed=0"
+      ],
+      "explicacao": "Segunda: nada a fazer, e o handler não roda."
+    },
+    {
+      "cmd": "ansible-playbook site.yml --check --diff",
+      "saida": [
+        "-workers=16",
+        "+workers=4",
+        "localhost : ok=5  changed=1  failed=0"
+      ],
+      "explicacao": "Alguém editou à mão: o dry-run mostra o drift."
+    }
+  ],
+  "segundos_por_comando": 2.4,
+  "rodape": "changed=0 na segunda execução é o teste de um bom playbook.",
+  "arquivo_saida": "ansible-idempotencia.gif"
+}
