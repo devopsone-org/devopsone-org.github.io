@@ -1,0 +1,50 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "Traceroute:",
+  "um TTL de cada vez"
+ ],
+ "subtitulo": "Cada roteador que zera o TTL se denuncia com um ICMP.",
+ "participantes": [
+  "pc",
+  "r1",
+  "r2",
+  "srv"
+ ],
+ "mensagens": [
+  {
+   "de": 0,
+   "para": 1,
+   "texto": "TTL=1"
+  },
+  {
+   "de": 1,
+   "para": 0,
+   "texto": "Time exceeded",
+   "alerta": true
+  },
+  {
+   "de": 0,
+   "para": 2,
+   "texto": "TTL=2"
+  },
+  {
+   "de": 2,
+   "para": 0,
+   "texto": "Time exceeded",
+   "alerta": true
+  },
+  {
+   "de": 0,
+   "para": 3,
+   "texto": "TTL=3"
+  },
+  {
+   "de": 3,
+   "para": 0,
+   "texto": "chegou: resposta"
+  }
+ ],
+ "rodape": "1 192.168.1.1 · 2 198.51.100.1 · 3 203.0.113.10",
+ "arquivo_saida": "icmp-ttl-traceroute.gif"
+}

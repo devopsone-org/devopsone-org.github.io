@@ -1,0 +1,33 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "Um curl, quatro",
+  "camadas"
+ ],
+ "subtitulo": "O mesmo pacote capturado com tcpdump, de cima para baixo.",
+ "camadas": [
+  {
+   "nome": "Aplicação",
+   "descricao": "GET / HTTP/1.1 · Host: 203.0.113.10",
+   "detalhe": "HTTP"
+  },
+  {
+   "nome": "Transporte",
+   "descricao": "porta 60738 → 80, flag SYN",
+   "detalhe": "TCP"
+  },
+  {
+   "nome": "Internet",
+   "descricao": "192.168.1.10 → 203.0.113.10, TTL 64",
+   "detalhe": "IP"
+  },
+  {
+   "nome": "Acesso à rede",
+   "descricao": "MAC 3e:0f:… → ae:b3:… (gateway)",
+   "detalhe": "Ethernet"
+  }
+ ],
+ "destaque": "cima_para_baixo",
+ "rodape": "A cada roteador, o quadro Ethernet é refeito; o IP de destino segue.",
+ "arquivo_saida": "tcpip-captura-camadas.gif"
+}

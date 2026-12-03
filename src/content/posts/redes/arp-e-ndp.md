@@ -2,52 +2,107 @@
 title: "ARP e NDP: descobrindo vizinhos na rede"
 description: "Como um host descobre o endereço MAC correspondente a um IP na mesma rede local."
 date: 2026-09-27
+updatedDate: 2026-12-02
 prerequisites: [redes/ethernet-mac-e-switches, redes/ipv4-enderecamento-essencial]
-related: [redes/ipv6-enderecamento]
+related: [redes/ipv6-enderecamento, redes/roteamento-ip-estatico-e-dinamico]
 ---
 
-## ARP: Address Resolution Protocol (IPv4)
+![Diagrama de sequência animado entre pc, r1 e srv: o pc pergunta em broadcast quem tem 192.168.1.1, o gateway r1 responde com o próprio MAC, o pc manda o pacote para 203.0.113.10 usando o MAC do r1, e o r1 repassa ao srv com um quadro novo](./img/arp-gateway.gif)
 
-Descobre qual endereço MAC corresponde a um determinado IPv4 dentro do enlace local.
+## Em 30 segundos
+
+- Para mandar um quadro Ethernet, o host precisa do **MAC** do próximo salto. O **ARP** descobre esse MAC a partir do IP, com uma pergunta em broadcast.
+- Se o destino está em **outra rede**, o host não pergunta pelo destino: pergunta pelo MAC do **gateway**.
+- No IPv6, o **NDP** faz o mesmo trabalho com ICMPv6 em multicast, e ainda descobre roteadores e prefixos.
+
+## ARP
 
 ```
-Host A: "Quem possui 192.168.1.20?" (ARP Request, broadcast)
-Host B: "192.168.1.20 está em AA:BB:CC:DD:EE:FF" (ARP Reply, unicast ao solicitante)
+pc: "quem tem 192.168.1.1? responda para 192.168.1.10"   (broadcast, ff:ff:ff:ff:ff:ff)
+r1: "192.168.1.1 está em ae:b3:86:4f:a5:cb"              (unicast, direto ao pc)
 ```
 
-- **ARP Request**: normalmente enviado em broadcast Ethernet no domínio local.
-- **ARP Reply**: resposta normalmente unicast, direcionada ao solicitante.
-- **ARP Cache**: tabela temporária com associações IP ↔ MAC, evitando repetir a consulta a cada pacote.
+A resposta vai para o **cache ARP** (a tabela de vizinhos), que evita repetir a pergunta a cada pacote. No Linux, as entradas passam por estados: `REACHABLE` (confirmada há pouco), `STALE` (válida, mas precisa ser reconfirmada no próximo uso), `FAILED` (ninguém respondeu).
 
 ## Quando o destino está em outra rede
 
-O host não precisa descobrir o MAC do host remoto diretamente. Ele descobre o MAC do **gateway padrão** e envia o quadro para ele. O IP de destino pode ser remoto; o MAC de destino no quadro Ethernet é sempre o próximo salto local.
+O host compara o IP de destino com a própria rede. Se estiver fora, consulta a tabela de rotas, acha o gateway e resolve o MAC **dele**. O pacote IP vai com o destino final; o quadro Ethernet vai com o MAC do roteador. A cada salto, o roteador monta um quadro novo, com os MACs do próximo enlace.
 
+## Na prática: capturando ARP e NDP
+
+Num laboratório com namespaces de rede do Linux: `pc` (192.168.1.10) e `pc2` (192.168.1.11) na mesma LAN, `r1` como gateway (192.168.1.1) e um servidor em outra rede, 203.0.113.10. Com o cache vazio, um ping para o servidor:
+
+```console
+$ ip neigh flush all
+$ tcpdump -lni eth0 -e arp &
+$ ping -c1 203.0.113.10
+3e:0f:e9:8b:46:27 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.1.1 tell 192.168.1.10, length 28
+ae:b3:86:4f:a5:cb > 3e:0f:e9:8b:46:27, ethertype ARP (0x0806), length 42: Reply 192.168.1.1 is-at ae:b3:86:4f:a5:cb, length 28
+
+$ ip neigh
+192.168.1.1 dev eth0 lladdr ae:b3:86:4f:a5:cb REACHABLE
 ```
-Host → MAC do Gateway → Roteador → Rede Remota
+
+O ping foi para 203.0.113.10, e a pergunta ARP foi pelo 192.168.1.1, o gateway. O servidor nem aparece na tabela de vizinhos. Para um host da mesma rede, o `arping` faz a pergunta diretamente:
+
+```console
+$ arping -c 2 -I eth0 192.168.1.11
+ARPING 192.168.1.11
+42 bytes from 76:f2:6f:45:c2:43 (192.168.1.11): index=0 time=24.725 usec
+42 bytes from 76:f2:6f:45:c2:43 (192.168.1.11): index=1 time=21.513 usec
 ```
 
-## Gratuitous ARP e ARP Spoofing
+O `arping` é útil quando o ping falha: se o ARP responde, o host está vivo na camada 2 e o problema é firewall ou camada acima. Agora em IPv6, com endereços `fd00:1::10` e `fd00:1::11`:
 
-- **Gratuitous ARP**: o host anuncia ou verifica sua própria associação de endereço, usado para atualização de caches, detecção de conflitos e failover.
-- **ARP Spoofing**: um atacante envia associações ARP falsas para manipular o cache ARP de outros hosts, causando interceptação ou redirecionamento de tráfego, um ataque clássico de camada 2.
+```console
+$ ping -c1 fd00:1::11
+IP6 fd00:1::10 > ff02::1:ff00:11: ICMP6, neighbor solicitation, who has fd00:1::11, length 32
+IP6 fd00:1::11 > fd00:1::10: ICMP6, neighbor advertisement, tgt is fd00:1::11, length 32
 
-## NDP: Neighbor Discovery Protocol (IPv6)
+$ ip -6 neigh
+fd00:1::11 dev eth0 lladdr 76:f2:6f:45:c2:43 REACHABLE
+```
 
-Baseado em ICMPv6, substitui as funções do ARP no mundo IPv6, além de descoberta de roteadores, resolução de endereços de enlace, detecção de endereços duplicados e descoberta de prefixos.
+A pergunta não foi para todo mundo: foi para `ff02::1:ff00:11`, o grupo multicast *solicited-node* formado com o final do endereço procurado. Num switch com MLD snooping, só as portas interessadas recebem.
 
-### Mensagens importantes
+## NDP: mais que ARP
 
-- **Neighbor Solicitation (NS)**: solicita informação de vizinho/endereço.
-- **Neighbor Advertisement (NA)**: responde anunciando a informação.
-- **Router Solicitation (RS)**: host solicita anúncios do roteador.
-- **Router Advertisement (RA)**: roteador anuncia prefixos e parâmetros.
+| Mensagem ICMPv6 | Papel |
+|---|---|
+| Neighbor Solicitation (135) | "quem tem este IPv6?" e detecção de endereço duplicado (DAD) |
+| Neighbor Advertisement (136) | a resposta com o MAC |
+| Router Solicitation (133) | o host pede anúncios de roteadores |
+| Router Advertisement (134) | prefixos, gateway, MTU e flags para SLAAC/DHCPv6 |
+| Redirect (137) | indica um próximo salto melhor |
 
-## Comparação rápida
+## Gratuitous ARP e ARP spoofing
 
-| | ARP | NDP |
+- **Gratuitous ARP**: o host anuncia o próprio par IP/MAC sem ninguém perguntar. Clusters com IP virtual (keepalived, VRRP) usam isso no failover para os vizinhos atualizarem o cache na hora.
+- **ARP spoofing**: um atacante na mesma rede anuncia o IP do gateway com o próprio MAC e passa a receber o tráfego dos outros. A defesa fica no switch (Dynamic ARP Inspection, apoiada no DHCP snooping) e na criptografia ponta a ponta, que torna o tráfego interceptado inútil. No IPv6, o equivalente são RAs falsos, bloqueados com RA Guard.
+
+## Quando dá errado
+
+| Sintoma | Causa provável | Como confirmar |
 |---|---|---|
-| Versão IP | IPv4 | IPv6 |
-| Mecanismo | Broadcast Ethernet | Multicast + ICMPv6 |
+| vizinho em `FAILED` ou `INCOMPLETE` | host desligado, VLAN errada ou cabo | `ip neigh` e `arping` |
+| conectividade "pisca" e o MAC do gateway muda | IP duplicado ou ARP spoofing | `ip neigh` repetidas vezes; `arping -D` para detectar duplicidade |
+| failover de IP virtual demora minutos | vizinhos com cache antigo, gratuitous ARP bloqueado | captura de ARP no momento do failover |
+| IPv6 não ganha endereço global | Router Advertisement não chega | `tcpdump icmp6` procurando o tipo 134 |
+| ping falha e `arping` responde | firewall no host bloqueando ICMP | regras de entrada do host |
 
-> Para chegar a um destino remoto em Ethernet, o host normalmente resolve o **MAC do gateway**, e não o do host remoto. O IP de destino é o mesmo do início ao fim, mas o MAC de destino muda a cada salto.
+## Teste seu entendimento
+
+<details>
+<summary>Um host pinga um servidor em outra rede. Por qual IP ele faz a pergunta ARP?</summary>
+<p>Pelo IP do gateway. O pacote IP leva o endereço do servidor, mas o quadro Ethernet só vai até o próximo salto, que é o roteador.</p>
+</details>
+
+<details>
+<summary>Por que o NDP é mais eficiente que o ARP numa rede grande?</summary>
+<p>Porque a pergunta vai para um grupo multicast formado com o final do endereço procurado, e não para todos os hosts. Só as interfaces daquele grupo processam a mensagem.</p>
+</details>
+
+<details>
+<summary>Para que serve o gratuitous ARP num failover de IP virtual?</summary>
+<p>O servidor que assume o IP anuncia o novo par IP/MAC sem esperar perguntas. Os vizinhos atualizam o cache imediatamente e passam a mandar o tráfego para a máquina nova.</p>
+</details>

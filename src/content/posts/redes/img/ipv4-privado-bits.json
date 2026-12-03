@@ -1,0 +1,41 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "172.20.1.5 é",
+  "endereço privado?"
+ ],
+ "subtitulo": "A faixa privada 172.16.0.0/12 em binário.",
+ "agrupamento": 8,
+ "linhas": [
+  {
+   "rotulo": "IP",
+   "decimal": "172.20.1.5",
+   "bits": "10101100000101000000000100000101"
+  },
+  {
+   "rotulo": "Máscara /12",
+   "decimal": "255.240.0.0",
+   "bits": "11111111111100000000000000000000"
+  },
+  {
+   "rotulo": "Rede",
+   "operacao": "AND",
+   "destaque": true
+  }
+ ],
+ "faixas": [
+  {
+   "inicio": 0,
+   "fim": 11,
+   "nome": "12 bits fixos"
+  },
+  {
+   "inicio": 12,
+   "fim": 31,
+   "nome": "livres",
+   "alerta": true
+  }
+ ],
+ "rodape": "Deu 172.16.0.0: é privado. 172.32.0.1 daria 172.32.0.0: público.",
+ "arquivo_saida": "ipv4-privado-bits.gif"
+}

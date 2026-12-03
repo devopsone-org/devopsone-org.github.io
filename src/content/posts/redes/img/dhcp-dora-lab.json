@@ -1,0 +1,38 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "DHCP em quatro",
+  "mensagens: DORA"
+ ],
+ "subtitulo": "Capturado no laboratório: um cliente novo na LAN.",
+ "participantes": [
+  "Cliente (sem IP)",
+  "Servidor DHCP"
+ ],
+ "mensagens": [
+  {
+   "de": 0,
+   "para": 1,
+   "texto": "Discover (broadcast)",
+   "rtt": 1
+  },
+  {
+   "de": 1,
+   "para": 0,
+   "texto": "Offer: 192.168.1.130"
+  },
+  {
+   "de": 0,
+   "para": 1,
+   "texto": "Request: quero o .130",
+   "rtt": 2
+  },
+  {
+   "de": 1,
+   "para": 0,
+   "texto": "ACK: seu por 86400 s"
+  }
+ ],
+ "rodape": "Junto vêm gateway (192.168.1.1), máscara e DNS.",
+ "arquivo_saida": "dhcp-dora-lab.gif"
+}

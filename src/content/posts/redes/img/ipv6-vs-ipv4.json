@@ -1,0 +1,64 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "IPv6 não é só",
+  "um endereço maior"
+ ],
+ "subtitulo": "O que muda no dia a dia de quem opera a rede.",
+ "colunas": [
+  {
+   "nome": "IPv4",
+   "sub": "32 bits"
+  },
+  {
+   "nome": "IPv6",
+   "sub": "128 bits"
+  }
+ ],
+ "linhas": [
+  {
+   "criterio": "Notação",
+   "valores": [
+    "192.168.1.10",
+    "fd00:1::10"
+   ]
+  },
+  {
+   "criterio": "Achar o MAC",
+   "valores": [
+    "ARP (broadcast)",
+    "NDP (multicast)"
+   ]
+  },
+  {
+   "criterio": "Broadcast",
+   "valores": [
+    "existe",
+    "não existe"
+   ]
+  },
+  {
+   "criterio": "Endereço",
+   "valores": [
+    "DHCP",
+    "SLAAC ou DHCPv6"
+   ]
+  },
+  {
+   "criterio": "NAT",
+   "valores": [
+    "regra geral",
+    "em geral desnecessário"
+   ]
+  },
+  {
+   "criterio": "Rede local",
+   "valores": [
+    "/24 comum",
+    "/64 sempre"
+   ]
+  }
+ ],
+ "rodape": "Uma /64 tem 18 quintilhões de endereços: varrer a rede deixa de ser viável.",
+ "arquivo_saida": "ipv6-vs-ipv4.gif"
+}
