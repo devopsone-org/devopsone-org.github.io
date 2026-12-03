@@ -45,7 +45,7 @@ Categoria maior suporta características superiores dentro das condições espec
 
 ### Conector RJ-45
 
-Nome popular do conector modular associado ao par trançado Ethernet. Tecnicamente existem nomenclaturas mais específicas, mas "RJ-45" é o termo comum em provas e no dia a dia.
+Nome popular do conector modular associado ao par trançado Ethernet. Tecnicamente existem nomenclaturas mais específicas, mas "RJ-45" é o termo comum no dia a dia.
 
 ### T568A x T568B e cabo direto x crossover
 
@@ -62,8 +62,6 @@ Utiliza luz, em vez de sinal elétrico. Vantagens: alta capacidade, grande alcan
 
 - **Multimodo (MMF)**: núcleo maior, múltiplos modos de propagação, geralmente distâncias menores que monomodo, fontes comuns LED/VCSEL.
 - **Monomodo (SMF)**: núcleo menor, propagação em um único modo, adequado para longas distâncias, fonte comum laser.
-
-Mnemônico: multi = menor distância relativa; mono = maior distância.
 
 ### Conectores e transceivers
 
@@ -140,8 +138,6 @@ Transmite via ondas eletromagnéticas. Vantagens: mobilidade e implantação fle
 ## PoE (Power over Ethernet)
 
 Permite enviar energia elétrica e dados pelo mesmo cabeamento Ethernet compatível. É usado em access points, câmeras IP e telefones VoIP.
-
-Fibra não sofre interferência eletromagnética como o cabo metálico. Mas velocidade nominal maior não garante o mesmo throughput na aplicação: congestionamento e o próprio equipamento também pesam no desempenho real.
 
 ## Quando dá errado
 

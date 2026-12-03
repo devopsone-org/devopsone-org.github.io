@@ -115,10 +115,10 @@ IGP do tipo Distance Vector, usa como métrica o **número de saltos (hop count)
 
 - **RIPv1**: histórico, classful, não transporta máscara/prefixo nas atualizações.
 - **RIPv2**: classless, envia máscara, suporta VLSM/CIDR.
-- **Split Horizon**: evita anunciar uma rota de volta pela mesma interface da qual ela foi aprendida. Mnemônico: "não conte ao vizinho aquilo que aprendeu dele".
+- **Split Horizon**: evita anunciar uma rota de volta pela mesma interface da qual ela foi aprendida. Em outras palavras: não conte ao vizinho aquilo que aprendeu dele.
 - **Route Poisoning**: anuncia explicitamente uma rota inválida com métrica infinita (16).
 
-O RIPv2 suporta VLSM e usa hop count como métrica. 15 saltos ainda é uma rota válida; 16 é que significa inalcançável. Na prática, o RIP sobrevive em redes pequenas e em prova; dentro de empresas e provedores, o IGP costuma ser **OSPF** ou IS-IS, que conhecem a topologia inteira (link-state) e convergem em segundos, e entre redes o [[bgp-border-gateway-protocol|BGP]].
+O RIPv2 suporta VLSM e usa hop count como métrica. 15 saltos ainda é uma rota válida; 16 é que significa inalcançável. Na prática, o RIP sobrevive em redes pequenas e em laboratórios; dentro de empresas e provedores, o IGP costuma ser **OSPF** ou IS-IS, que conhecem a topologia inteira (link-state) e convergem em segundos, e entre redes o [[bgp-border-gateway-protocol|BGP]].
 
 ## Quando dá errado
 

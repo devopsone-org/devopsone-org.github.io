@@ -109,7 +109,7 @@ Link falha → STP recalcula → caminho redundante assume
 
 O custo do STP é baseado na velocidade dos enlaces, conforme valores definidos pelo protocolo. O caminho de menor custo total até a raiz é o preferido.
 
-> O STP não é protocolo de roteamento; ele só evita loops na camada 2. E a Root Bridge é escolhida pelo **menor** Bridge ID, não pelo maior, outro ponto que costuma inverter na prova.
+> O STP não é protocolo de roteamento; ele só evita loops na camada 2. E a Root Bridge é escolhida pelo **menor** Bridge ID, não pelo maior.
 
 ## Quando dá errado
 

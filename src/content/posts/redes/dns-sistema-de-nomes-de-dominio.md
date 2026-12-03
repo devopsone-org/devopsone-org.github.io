@@ -114,12 +114,12 @@ resolvectl status                  # qual resolver o systemd-resolved usa
 | mudou o IP e parte dos usuários ainda cai no antigo | caches respeitando o TTL antigo | `dig nome +noall +answer` em resolvers diferentes |
 | funciona pelo IP, falha pelo nome só na sua máquina | entrada esquecida em `/etc/hosts` | `getent hosts nome` |
 
-## Pegadinhas comuns
+## Confusões comuns
 
 - **DNS usa UDP ou TCP na porta 53**: UDP nas consultas comuns; TCP em respostas grandes e transferência de zona.
 - **DNSSEC** garante autenticidade e integridade com assinaturas, mas **não criptografa** as consultas. Para privacidade existem DoT (DNS over TLS) e DoH (DNS over HTTPS).
 - **CNAME aponta para outro nome**, não para um IP, e não pode coexistir com outros registros no mesmo nome (por isso não se usa CNAME no apex `exemplo.com`).
-- **MX é e-mail; PTR é reverso.** É fácil trocar um pelo outro sob pressão de prova.
+- **MX é e-mail; PTR é reverso.** Um diz quem recebe as mensagens do domínio; o outro traduz IP em nome.
 
 Quase todo serviço de rede depende de DNS, desde abrir um site até achar os Domain Controllers do Active Directory pelos registros SRV. Quando o DNS quebra, parece que "tudo parou", mesmo que o problema seja só a resolução de nomes.
 

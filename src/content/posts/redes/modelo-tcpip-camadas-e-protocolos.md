@@ -39,7 +39,7 @@ OSI (7 camadas)          TCP/IP (4 camadas)
 1. Física       ┴──→    Acesso à Rede
 ```
 
-Alguns materiais dividem "Acesso à Rede" em Enlace e Física separadamente. O importante é seguir o modelo explícito indicado no contexto (prova, documentação, discussão técnica), pois não há uma única convenção universal de quantas camadas o TCP/IP "oficialmente" tem.
+Alguns materiais dividem "Acesso à Rede" em Enlace e Física separadamente. O importante é seguir o modelo explícito indicado no contexto (documentação, curso, discussão técnica), pois não há uma única convenção universal de quantas camadas o TCP/IP "oficialmente" tem.
 
 ## Encapsulamento simplificado
 
@@ -90,13 +90,11 @@ Repetindo o `curl` e capturando o SYN agora na interface do servidor:
 
 O quadro Ethernet é outro: do MAC do último roteador para o MAC do servidor. O TTL chegou em 62, menos um por roteador. A origem IP virou 198.51.100.2, porque o primeiro roteador faz [[nat-e-pat|NAT]] (a porta 37208 é a dessa segunda conexão). O destino IP e a porta 80 seguem iguais de ponta a ponta. É por isso que, para diagnosticar, ajuda pensar por camada: MAC só importa dentro de cada enlace, IP importa de ponta a ponta, porta importa nas pontas.
 
-## Pegadinhas comuns
+## Confusões comuns
 
 - No modelo TCP/IP clássico de 4 camadas, **não existem camadas separadas de Sessão e Apresentação**. Essas funções ficam dentro da camada de Aplicação.
 - **DNS está na camada de Aplicação**, não em uma camada inferior. Mesmo resolvendo algo tão "básico" quanto um nome, ele opera como um protocolo de aplicação.
 - **TCP é apenas um protocolo da camada de Transporte**: nem todo tráfego usa TCP; DNS, por exemplo, frequentemente usa UDP para consultas simples.
-
-O TCP/IP importa porque é a base da internet e de praticamente toda rede moderna. Entender as quatro camadas ajuda a descobrir onde um problema de rede realmente está.
 
 ## Quando dá errado
 

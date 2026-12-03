@@ -110,7 +110,7 @@ $ aws iam list-users
 An error occurred (AccessDenied) when calling the ListUsers operation: User: arn:aws:iam::123456789012:user/leitor-relatorios is not authorized to perform: iam:ListUsers
 ```
 
-Ler um arquivo conhecido funciona; listar, apagar e qualquer outra coisa, não. A listagem é a pegadinha clássica: `s3:ListBucket` vale para o **bucket** (`arn:aws:s3:::relatorios-lab`), e não para os objetos (`relatorios-lab/*`). Para liberar a listagem, é preciso um segundo statement com o ARN do bucket.
+Ler um arquivo conhecido funciona; listar, apagar e qualquer outra coisa, não. A listagem é o detalhe que mais confunde: `s3:ListBucket` vale para o **bucket** (`arn:aws:s3:::relatorios-lab`), e não para os objetos (`relatorios-lab/*`). Para liberar a listagem, é preciso um segundo statement com o ARN do bucket.
 
 Na AWS real, o **IAM Policy Simulator** e o `aws iam simulate-principal-policy` fazem esse mesmo teste sem executar a ação.
 

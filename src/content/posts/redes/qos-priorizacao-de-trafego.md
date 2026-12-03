@@ -34,8 +34,6 @@ Enlace congestionado → QoS → fluxo priorizado e organizado
 - **Jitter**: variação da latência.
 - **Packet Loss**: percentual/quantidade de pacotes perdidos.
 
-Mnemônico: voz odeia atraso, variação e perda.
-
 ## Classificação e marcação
 
 - **Classificação**: identifica o tráfego pelo que ele é (IP de origem/destino, porta, protocolo, aplicação, marcações existentes).
@@ -53,8 +51,8 @@ Prioridade absoluta deve ser controlada para evitar **starvation** de outras cla
 
 ## Shaping x Policing
 
-- **Shaping**: suaviza o tráfego excedente, armazenando temporariamente (buffer/fila) para respeitar uma taxa. Mnemônico: shaping segura e envia depois.
-- **Policing**: aplica um limite e, geralmente, descarta ou remarca o tráfego que excede a política. Mnemônico: policing corta/remarca o que excede.
+- **Shaping**: suaviza o tráfego excedente, armazenando temporariamente (buffer/fila) para respeitar uma taxa.
+- **Policing**: aplica um limite e, geralmente, descarta ou remarca o tráfego que excede a política.
 
 > Shaping e policing não são a mesma coisa. O shaping costuma enfileirar o excedente; o policing descarta ou remarca na hora.
 
@@ -112,8 +110,6 @@ O upload continuou em 9,5 Mbit/s nos três cenários. O fq_codel descartou 129 p
 - **Best Effort**: tratamento tradicional, sem garantias especiais. Pacotes competem na fila sem priorização.
 - **IntServ x DiffServ**: IntServ reserva recursos fim a fim por fluxo (garantia forte, pouco escalável); DiffServ usa classes e marcações por salto, o que escala melhor e é o mais usado na prática.
 - **SLA**: pode definir metas de disponibilidade, latência, perda de pacotes e desempenho geral que o QoS ajuda a cumprir.
-
-Jitter é a variação do atraso; DSCP é a marcação da classe de tratamento no cabeçalho IP. A ordem do QoS é: classificar → marcar → enfileirar → priorizar → controlar a taxa.
 
 ## Quando dá errado
 

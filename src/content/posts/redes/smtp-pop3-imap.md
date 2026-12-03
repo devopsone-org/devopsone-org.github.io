@@ -23,7 +23,7 @@ Remetente → Cliente de E-mail → Servidor do Remetente (SMTP) → Servidor do
 
 ## SMTP (Simple Mail Transfer Protocol)
 
-Função principal: **envio** de mensagens e transferência entre servidores de e-mail. Palavra-chave: enviar.
+Função principal: **envio** de mensagens e transferência entre servidores de e-mail.
 
 - **TCP 25**: transferência SMTP entre servidores em muitos cenários.
 - **TCP 587**: submissão autenticada de mensagens (o mais comum para clientes enviarem hoje).
@@ -35,14 +35,14 @@ MX + SMTP: o remetente consulta o DNS por registros **MX** do domínio de destin
 
 ## POP3 (Post Office Protocol version 3)
 
-Função: acessar mensagens mantidas em servidor, com filosofia clássica de **baixar** as mensagens para o cliente, com possibilidade de remoção do servidor conforme configuração. Palavra-chave: baixar.
+Função: acessar mensagens mantidas em servidor, com filosofia clássica de **baixar** as mensagens para o cliente, com possibilidade de remoção do servidor conforme configuração.
 
 - **TCP 110**: POP3 tradicional.
 - **TCP 995**: POP3 sobre TLS.
 
 ## IMAP (Internet Message Access Protocol)
 
-Função: manter mensagens organizadas **no servidor**; clientes sincronizam o estado (pastas, mensagens, sinalizadores/flags, status de leitura). Palavra-chave: sincronizar.
+Função: manter mensagens organizadas **no servidor**; clientes sincronizam o estado (pastas, mensagens, sinalizadores/flags, status de leitura).
 
 - **TCP 143**: IMAP tradicional.
 - **TCP 993**: IMAP sobre TLS.
@@ -187,8 +187,6 @@ MUA (cliente) → MTA (transfere entre servidores) → MTA → MDA (entrega na c
 
 - **Open Relay**: servidor configurado para retransmitir mensagens indiscriminadamente pode ser abusado para envio de spam. Deve ser evitado.
 - **Autenticação**: submissão de e-mail pelo usuário normalmente exige autenticação, diferente da simples retransmissão aberta que caracteriza o risco acima.
-
-Resumindo: SMTP envia, POP3 baixa, IMAP sincroniza e o registro MX diz qual servidor recebe os e-mails do domínio. Por isso a mesma caixa de entrada aparece igual em vários dispositivos com IMAP, mas não com POP3.
 
 ## Quando dá errado
 

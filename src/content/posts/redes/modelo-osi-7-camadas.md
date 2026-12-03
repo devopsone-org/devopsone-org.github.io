@@ -110,12 +110,12 @@ Se quiser ver todas as camadas de um mesmo pacote, capture com `sudo tcpdump -i 
 | erro de certificado | 6 | `openssl s_client -connect host:443` |
 | `HTTP 502` ou `404` | 7 | logs da aplicação e do proxy |
 
-## Pegadinhas comuns
+## Confusões comuns
 
 - **HTTP pertence à camada de Aplicação**, não à de Transporte.
 - **TCP pertence à camada de Transporte**, não à de Aplicação.
 - **Roteamento está associado à camada de Rede**, não à de Enlace.
-- **TLS** é ensinado na camada 6, mas na prática roda entre a 4 e a 7, e muita gente o chama de L7. Em prova, a resposta esperada costuma ser Apresentação.
+- **TLS** é ensinado na camada 6, mas na prática roda entre a 4 e a 7, e muita gente o chama de L7. Em material de referência, costuma aparecer na Apresentação.
 
 O OSI é um modelo de referência com sete camadas; o [[modelo-tcpip-camadas-e-protocolos|TCP/IP]] resume isso em quatro, que são as que de fato existem nos sistemas operacionais. O OSI serve para pensar em responsabilidades, e não como implementação literal.
 

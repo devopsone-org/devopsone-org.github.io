@@ -1,6 +1,6 @@
 ---
 title: "Subnetting IPv4: dividindo redes com máscaras"
-description: "Como quebrar uma rede grande em sub-redes menores, e o cálculo que aparece em toda prova de redes."
+description: "Como quebrar uma rede grande em sub-redes menores, e o cálculo que todo mundo de infraestrutura acaba fazendo."
 date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/ipv4-enderecamento-essencial]
@@ -56,9 +56,9 @@ Os outros endereços saem dos bits de host:
 
 Fórmula geral: endereços = `2^(32 − prefixo)`; hosts utilizáveis = endereços − 2 (rede e broadcast). As exceções são o `/31`, usado em enlaces ponto a ponto com os dois endereços utilizáveis (RFC 3021), e o `/32`, que identifica um único host.
 
-## Macete do salto
+## O atalho do salto
 
-Na prova ou na planilha, o binário pode ser pulado com o salto:
+Na conta de cabeça, o binário pode ser pulado com o salto:
 
 ```
 256 − valor da máscara no octeto que não é 255 = tamanho do bloco
@@ -111,7 +111,7 @@ Num pipeline de IaC, a mesma conta evita sobreposição de subnets. No Terraform
 | peering ou VPN entre redes não funciona | as duas pontas usam o mesmo bloco privado | planeje faixas distintas por ambiente |
 | cluster Kubernetes sem IPs para Pods | CIDR de Pods pequeno demais para os nós | `kubectl get nodes -o jsonpath='{..podCIDR}'` |
 
-> `/26` não quer dizer 26 hosts. O 26 é a quantidade de **bits de prefixo**. Uma rede `/26` tem 64 endereços, sendo 62 utilizáveis. É a pegadinha mais comum de subnetting.
+> `/26` não quer dizer 26 hosts. O 26 é a quantidade de **bits de prefixo**. Uma rede `/26` tem 64 endereços, sendo 62 utilizáveis. É a confusão mais comum de subnetting.
 
 ## Teste seu entendimento
 

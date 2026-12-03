@@ -44,7 +44,7 @@ MAC B → Porta 2
 MAC C → Porta 3
 ```
 
-> O switch não aprende olhando o MAC de destino. Ele aprende pelo MAC de **origem** dos quadros que recebe. Pegadinha clássica de prova.
+> O switch não aprende olhando o MAC de destino. Ele aprende pelo MAC de **origem** dos quadros que recebe.
 
 ## Comportamento de encaminhamento
 
@@ -99,8 +99,6 @@ As entradas aprendidas expiram depois de um tempo sem tráfego (300 segundos é 
 | Camada | Física | Enlace |
 | Comportamento | Repete sinal para todas as portas | Aprende MACs, encaminha seletivamente |
 | Domínio de colisão | Compartilhado | Cada porta pode ser um domínio separado |
-
-Quando o destino é desconhecido, o switch faz flooding dentro do domínio de broadcast/VLAN. Isso é o plano B: primeiro ele procura o destino na tabela e só inunda se não encontrar.
 
 ## Quando dá errado
 

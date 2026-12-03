@@ -46,7 +46,7 @@ Em uma rede `192.168.10.0/24`:
 
 Não são roteados diretamente na internet pública. Precisam de NAT para acessar redes externas.
 
-> `172.0.0.0/8` inteiro **não é** privado. Só `172.16.0.0` até `172.31.255.255` (`172.16.0.0/12`). Pegadinha clássica de prova.
+> `172.0.0.0/8` inteiro **não é** privado. Só `172.16.0.0` até `172.31.255.255` (`172.16.0.0/12`).
 
 ## Faixas especiais
 

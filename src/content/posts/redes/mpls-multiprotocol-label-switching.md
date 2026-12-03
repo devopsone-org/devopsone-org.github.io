@@ -101,8 +101,6 @@ O isolamento lógico do MPLS **não é confidencialidade criptográfica**. Se fo
 
 Não são mutuamente excludentes: **podem coexistir** na mesma arquitetura de rede.
 
-O MPLS usa labels para acelerar o encaminhamento, mas por baixo normalmente continua transportando IP. E MPLS VPN não criptografa nada automaticamente: o isolamento lógico entre clientes não substitui criptografia quando ela é requisito.
-
 ## Quando dá errado
 
 | Sintoma | Causa provável | Como confirmar |

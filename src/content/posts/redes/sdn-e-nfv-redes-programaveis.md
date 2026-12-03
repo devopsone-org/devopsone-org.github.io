@@ -122,7 +122,7 @@ Encadeia funções de rede virtualizadas em sequência (ex: Firewall → IDS →
 
 Aplicação dos princípios de controle baseado em software em WANs: política centralizada, seleção dinâmica de caminhos, uso de múltiplos links. **SD-WAN não é sinônimo de SDN**. É uma aplicação específica de princípios similares em um contexto de WAN.
 
-SDN não significa "rede sem hardware": os equipamentos continuam encaminhando o tráfego, o que muda é onde e como as decisões de controle são tomadas. E NFV é bem mais que criar VLANs; é rodar funções de rede inteiras de forma virtualizada.
+SDN não significa "rede sem hardware": os equipamentos continuam encaminhando o tráfego, o que muda é onde e como as decisões de controle são tomadas.
 
 ## Quando dá errado
 

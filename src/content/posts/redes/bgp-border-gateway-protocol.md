@@ -149,7 +149,7 @@ Na tabela do `r3`, aliás, não existe nenhum caminho alternativo para o própri
 | Tipo | Link State | Path Vector |
 | Decisão | Custo | Atributos e políticas |
 
-O BGP não usa UDP: as sessões são TCP na porta 179. E a convergência dele prioriza estabilidade e política em escala global, bem diferente da convergência rápida dos IGPs em redes internas.
+A convergência do BGP prioriza estabilidade e política em escala global, bem diferente da convergência rápida dos IGPs em redes internas.
 
 ## Quando dá errado
 

@@ -55,7 +55,7 @@ Resultado final: 2001:db8::ff00:42:8329
 
 **Neighbor Discovery Protocol (NDP)** substitui várias funções tradicionalmente realizadas pelo ARP no IPv4, usando ICMPv6: descoberta de vizinhos, de roteadores e resolução de endereços.
 
-> IPv6 não usa pontos decimais: o formato é hexadecimal separado por dois-pontos. E atenção: `::1` é loopback e `fe80::/10` é link-local. Confundir as duas é erro comum em prova.
+> IPv6 não usa pontos decimais: o formato é hexadecimal separado por dois-pontos. E atenção: `::1` é loopback e `fe80::/10` é link-local. Confundir as duas é um erro comum.
 
 ## Na prática: endereços reais do laboratório
 

@@ -16,7 +16,7 @@ related: [cloud/devops-cultura-calms-e-metricas-dora, cloud/cicd-estrategias-blu
 
 ## CI (Continuous Integration)
 
-Desenvolvedores integram mudanças com frequência num repositório compartilhado, e cada mudança dispara validações automatizadas. Palavra-chave: integrar e validar.
+Desenvolvedores integram mudanças com frequência num repositório compartilhado, e cada mudança dispara validações automatizadas.
 
 ```
 Commit → Build → Test → Analyze → Package → Staging → Production
@@ -28,8 +28,8 @@ Uma consequência que pouca gente lembra: CI é uma prática, não uma ferrament
 
 ## Continuous Delivery x Continuous Deployment
 
-- **Continuous Delivery**: o software passa por um pipeline automatizado e fica em estado implantável. Colocar em produção pode depender de decisão manual, janela de negócio ou aprovação. Palavra-chave: pronto para deploy.
-- **Continuous Deployment**: toda mudança aprovada por todos os gates é implantada automaticamente em produção. Palavra-chave: deploy automático.
+- **Continuous Delivery**: o software passa por um pipeline automatizado e fica em estado implantável. Colocar em produção pode depender de decisão manual, janela de negócio ou aprovação.
+- **Continuous Deployment**: toda mudança aprovada por todos os gates é implantada automaticamente em produção.
 
 A diferença está só no último passo do GIF. E Continuous Deployment só é seguro com testes confiáveis, [[cicd-estrategias-blue-green-canary-rolling|estratégias de deploy]] que limitem o estrago e monitoramento que dispare o rollback.
 

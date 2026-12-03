@@ -45,7 +45,7 @@ Ordem correta:
 2. permitir toda a rede
 ```
 
-> Uma regra específica colocada depois de uma regra geral que já permite o tráfego pode nunca ser avaliada. É a pegadinha de prova mais comum sobre ACL.
+> Uma regra específica colocada depois de uma regra geral que já permite o tráfego pode nunca ser avaliada. É o erro mais comum ao montar uma ACL.
 
 ## Na prática: ordem de regras no iptables
 

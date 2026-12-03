@@ -120,7 +120,7 @@ Subinterface VLAN 10: 192.168.10.1/24
 Subinterface VLAN 20: 192.168.20.1/24
 ```
 
-VLAN é conceito de camada 2 e sub-rede IP é de camada 3. Normalmente cada VLAN fica associada a uma sub-rede, mas isso é convenção, não obrigação técnica. E o trunk carrega várias VLANs, enquanto a porta access costuma atender só uma.
+VLAN é conceito de camada 2 e sub-rede IP é de camada 3. Normalmente cada VLAN fica associada a uma sub-rede, mas isso é convenção, não obrigação técnica.
 
 ## Quando dá errado
 
