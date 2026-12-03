@@ -1,0 +1,17 @@
+{
+  "categoria": "Linux",
+  "titulo": ["Endereço virtual:", "página + offset"],
+  "subtitulo": "Com páginas de 4 KiB, os 12 bits finais passam direto.",
+  "agrupamento": 4,
+  "linhas": [
+    {"rotulo": "Endereço", "decimal": "0x08049A3C", "bits": "00001000000001001001101000111100"},
+    {"rotulo": "4 KiB − 1", "decimal": "0x00000FFF", "bits": "00000000000000000000111111111111"},
+    {"rotulo": "Offset", "decimal": "0x00000A3C", "operacao": "AND", "destaque": true}
+  ],
+  "faixas": [
+    {"inicio": 0,  "fim": 19, "nome": "nº da página: vai para a page table"},
+    {"inicio": 20, "fim": 31, "nome": "offset", "alerta": true}
+  ],
+  "rodape": "A page table troca a página pelo frame físico; o offset não muda.",
+  "arquivo_saida": "memoria-pagina-offset.gif"
+}

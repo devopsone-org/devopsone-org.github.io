@@ -1,0 +1,21 @@
+{
+  "categoria": "Linux",
+  "titulo": ["O nome não é", "o arquivo"],
+  "subtitulo": "Diretórios ligam nomes a inodes. O inode aponta os dados.",
+  "nos": [
+    {"id": "rel",   "nome": "relatorio.txt",  "col": 0, "lin": 0, "detalhe": "nome"},
+    {"id": "hard",  "nome": "copia-hard.txt", "col": 0, "lin": 1, "detalhe": "hard link"},
+    {"id": "sym",   "nome": "atalho.txt",     "col": 0, "lin": 2, "detalhe": "symlink"},
+    {"id": "ino",   "nome": "inode 20452246", "col": 1, "lin": 0, "detalhe": "links=2", "destaque": true},
+    {"id": "dados", "nome": "blocos",         "col": 2, "lin": 0, "detalhe": "receita: 42"},
+    {"id": "cam",   "nome": "\"relatorio.txt\"", "col": 1, "lin": 2, "detalhe": "só um caminho"}
+  ],
+  "ligacoes": [
+    {"de": "rel",  "para": "ino"},
+    {"de": "hard", "para": "ino"},
+    {"de": "ino",  "para": "dados"},
+    {"de": "sym",  "para": "cam"}
+  ],
+  "rodape": "Renomeou o alvo? O hard link segue; o symlink quebra.",
+  "arquivo_saida": "inode-links.gif"
+}

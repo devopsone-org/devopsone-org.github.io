@@ -2,7 +2,7 @@
 title: "Troubleshooting de rede no Linux em 7 passos"
 description: "Diagnosticar uma camada de cada vez, de interface a serviço, evita perder tempo testando a coisa errada primeiro."
 date: 2026-09-27
-updatedDate: 2026-12-01
+updatedDate: 2026-12-02
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos, redes/icmp-ping-e-traceroute]
 related: [redes/dns-sistema-de-nomes-de-dominio, redes/tcp-x-udp]
 ---
@@ -136,6 +136,16 @@ $ ./diag-rede.sh nao-existe.invalid 443
 ```
 
 O gateway que não responde a ping gera só um aviso, porque muitos roteadores filtram ICMP e o resto da rede funciona mesmo assim. O script usa `getent` de propósito: ele resolve o nome do mesmo jeito que a aplicação resolveria.
+
+## Quando dá errado
+
+| Sintoma | Causa provável | Como confirmar |
+|---|---|---|
+| `Network is unreachable` | sem rota para o destino, nem default | `ip route get <destino>` |
+| `No route to host` com rota existente | ARP sem resposta no próximo salto, ou firewall rejeitando com ICMP | `ip neigh` (`FAILED`) e `tcpdump` na interface |
+| `Connection refused` | o host respondeu, mas nada escuta na porta | `ss -ltnp` no servidor |
+| conexão fica pendurada até o timeout | firewall descartando em silêncio, ou resposta voltando por outro caminho | `tcpdump` nas duas pontas: o SYN chega? o SYN-ACK sai? |
+| `ping` por IP funciona e por nome não | DNS: `/etc/resolv.conf`, servidor inalcançável ou nome inexistente | `getent hosts <nome>` e `dig <nome>` |
 
 ## Teste seu entendimento
 
