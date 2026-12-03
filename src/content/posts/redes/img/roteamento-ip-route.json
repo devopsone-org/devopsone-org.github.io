@@ -1,0 +1,43 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "Roteamento: vence",
+  "o prefixo mais longo"
+ ],
+ "subtitulo": "O kernel escolhe a rota mais específica que casa.",
+ "janela": "root@r1: ~",
+ "prompt": "#",
+ "comandos": [
+  {
+   "cmd": "ip route",
+   "saida": [
+    "default via 198.51.100.1 dev wan0",
+    "192.168.1.0/24 dev lan0 ... src 192.168.1.1",
+    "198.51.100.0/30 dev wan0 ... src 198.51.100.2"
+   ],
+   "explicacao": "Redes conectadas e uma rota padrão."
+  },
+  {
+   "cmd": "ip route add 203.0.113.0/25 via 192.168.1.11",
+   "saida": [],
+   "explicacao": "Uma rota mais específica para metade da rede."
+  },
+  {
+   "cmd": "ip route get 203.0.113.10",
+   "saida": [
+    "203.0.113.10 via 192.168.1.11 dev lan0"
+   ],
+   "explicacao": "Casa com o /25: ganha da default."
+  },
+  {
+   "cmd": "ip route get 203.0.113.200",
+   "saida": [
+    "203.0.113.200 via 198.51.100.1 dev wan0"
+   ],
+   "explicacao": "Fora do /25: sobra a default."
+  }
+ ],
+ "segundos_por_comando": 2.0,
+ "rodape": "/25 ganha de /0. Sem nenhuma rota: Network unreachable.",
+ "arquivo_saida": "roteamento-ip-route.gif"
+}

@@ -1,0 +1,75 @@
+{
+ "categoria": "Redes",
+ "titulo": [
+  "SSH, FTP, SFTP",
+  "e FTPS"
+ ],
+ "subtitulo": "Nomes parecidos, protocolos bem diferentes.",
+ "colunas": [
+  {
+   "nome": "SSH",
+   "sub": "shell remoto"
+  },
+  {
+   "nome": "FTP",
+   "sub": "arquivos"
+  },
+  {
+   "nome": "SFTP",
+   "sub": "arquivos via SSH"
+  },
+  {
+   "nome": "FTPS",
+   "sub": "FTP + TLS"
+  }
+ ],
+ "linhas": [
+  {
+   "criterio": "Senha na rede",
+   "valores": [
+    "cifrada",
+    "texto claro",
+    "cifrada",
+    "cifrada"
+   ],
+   "vencedor": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "criterio": "Porta",
+   "valores": [
+    "22",
+    "21 + dados",
+    "22",
+    "990 ou 21"
+   ]
+  },
+  {
+   "criterio": "Firewall",
+   "valores": [
+    "1 porta",
+    "várias",
+    "1 porta",
+    "várias"
+   ],
+   "vencedor": [
+    0,
+    2
+   ]
+  },
+  {
+   "criterio": "Base",
+   "valores": [
+    "SSH",
+    "FTP",
+    "SSH",
+    "FTP"
+   ]
+  }
+ ],
+ "rodape": "SFTP não é FTP com S: é um subsistema do SSH.",
+ "arquivo_saida": "ssh-ftp-sftp-ftps.gif"
+}
