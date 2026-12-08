@@ -1,0 +1,20 @@
+{
+  "categoria": "Kubernetes",
+  "titulo": ["OpenShift:", "o que vem sobre o Kubernetes"],
+  "subtitulo": "Nove recursos que a Red Hat empacota na plataforma.",
+  "colunas": 3,
+  "legenda_destaque": "o núcleo",
+  "cartoes": [
+    {"titulo": "Orquestração",      "texto": "Kubernetes no centro", "destaque": true},
+    {"titulo": "API",               "texto": "automação de deploy e recursos"},
+    {"titulo": "Build e CI/CD",     "texto": "construir, testar e implantar"},
+    {"titulo": "Isolamento",        "texto": "containers isolados e RBAC"},
+    {"titulo": "Escalabilidade",    "texto": "réplicas, CPU e memória"},
+    {"titulo": "Catálogo",          "texto": "bancos e web servers prontos"},
+    {"titulo": "Monitoramento",     "texto": "métricas e logs integrados"},
+    {"titulo": "Ecossistema",       "texto": "RHEL, Marketplace, suporte"},
+    {"titulo": "Multi-cloud",       "texto": "nuvem pública e privada"}
+  ],
+  "rodape": "Tudo roda sobre um cluster Kubernetes.",
+  "arquivo_saida": "openshift-recursos.gif"
+}
