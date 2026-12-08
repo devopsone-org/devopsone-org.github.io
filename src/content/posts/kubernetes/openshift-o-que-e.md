@@ -6,6 +6,11 @@ prerequisites: [kubernetes/arquitetura-do-cluster]
 related: [kubernetes/namespaces-e-rbac, kubernetes/horizontal-pod-autoscaler, kubernetes/argo-concept-e-importance]
 fontes:
   - { titulo: "RTM: OpenShift, o que é, para que serve e quais as vantagens?", url: "https://rtm.net.br/openshift/" }
+  - { titulo: "Red Hat: OpenShift and Kubernetes, what's the difference?", url: "https://www.redhat.com/en/blog/openshift-and-kubernetes-whats-difference" }
+  - { titulo: "Red Hat: Red Hat OpenShift vs. OKD", url: "https://www.redhat.com/en/topics/containers/red-hat-openshift-okd" }
+  - { titulo: "Red Hat: About monitoring (OpenShift 4.21)", url: "https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/4.21/html-single/about_monitoring/" }
+  - { titulo: "Red Hat: Automatically scaling pods with the horizontal pod autoscaler", url: "https://docs.redhat.com/zh-cn/documentation/openshift_container_platform/4.5/html/nodes/nodes-pods-autoscaling" }
+  - { titulo: "CNCF: Annual Cloud Native Survey 2025", url: "https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025/" }
 ---
 
 ![Grade animada com nove cartões dos recursos do OpenShift: orquestração com Kubernetes no centro (em destaque), API, build e CI/CD, isolamento com RBAC, escalabilidade, catálogo de serviços, monitoramento, ecossistema Red Hat e multi-cloud](./img/openshift-recursos.gif)
@@ -18,9 +23,9 @@ fontes:
 
 ## O problema
 
-Containers empacotam a aplicação junto com as dependências, e isso resolve o "na minha máquina funciona". Mas rodar centenas de containers em vários servidores exige um orquestrador, e o padrão de mercado é o [[arquitetura-do-cluster|Kubernetes]], projeto de código aberto criado originalmente no Google.
+Containers empacotam a aplicação junto com as dependências. Para rodar muitos deles em vários servidores é preciso um orquestrador, e o mais usado é o [[arquitetura-do-cluster|Kubernetes]], projeto de código aberto criado originalmente no Google. Na pesquisa anual da CNCF de 2025, 82% de quem usa containers roda Kubernetes em produção.
 
-O Kubernetes é eficaz, só que implantar e manter um cluster pede bastante conhecimento. Rede, segurança, pipeline de build, monitoramento e catálogo de serviços ficam por conta de quem monta a plataforma. O OpenShift entra aí: ele pega o Kubernetes e entrega essas peças já integradas.
+O Kubernetes é eficaz, só que implantar e manter um cluster pede bastante conhecimento. O OpenShift entra aí: ele usa o Kubernetes como base e acrescenta uma camada de abstração e recursos extras para facilitar o uso.
 
 ## Como o OpenShift funciona
 
@@ -38,25 +43,25 @@ O OpenShift não substitui o Kubernetes. O cluster continua sendo Kubernetes, e 
 | Ecossistema Red Hat | Integração com Red Hat Enterprise Linux, Red Hat Marketplace e serviços de suporte |
 | Portabilidade | Roda em nuvens públicas e privadas |
 
-Na prática, o que muda para o time é o ponto de partida. Em vez de escolher e integrar cada ferramenta, ele recebe uma plataforma onde essas funções já conversam entre si.
+O monitoramento é um bom exemplo: o OpenShift já vem com uma pilha baseada em Prometheus e Alertmanager instalada e atualizada pela própria plataforma.
 
 ## Onde ele ajuda: o exemplo do setor financeiro
 
-A fonte usa o mercado financeiro como caso, porque é um setor com picos de carga, entregas frequentes e muita regulação.
+O texto da RTM usa o mercado financeiro como caso, porque é um setor com picos de carga, entregas frequentes e muita regulação.
 
-**Escalabilidade.** Um banco on-line pode ver o volume de transações subir de repente por causa de um evento econômico. Com escala automática, a plataforma aumenta os recursos para atender ao pico, no mesmo espírito do [[horizontal-pod-autoscaler|HPA]] do Kubernetes.
+**Escalabilidade.** Um banco on-line pode ver o volume de transações subir de repente por causa de um evento econômico. Com escala automática, a plataforma aumenta os recursos para atender ao pico, usando o mesmo [[horizontal-pod-autoscaler|HPA]] do Kubernetes.
 
 **Automação.** Um app bancário que recebe atualizações com frequência se beneficia de pipelines de entrega contínua. Tarefas repetitivas saem das mãos do time e o ciclo entre desenvolver e implantar fica mais curto.
 
 **Segurança.** Isolamento de containers, políticas de acesso granulares, integração com soluções de segurança e auditoria de acesso ajudam a cumprir regras de segurança e privacidade.
 
-Além disso, a fonte cita menos burocracia para a equipe de TI, facilidade para criar ambientes de teste e um ciclo de atualização mais rápido.
+Além disso, o texto da RTM cita menos burocracia para a equipe de TI, facilidade para criar ambientes de teste e um ciclo de atualização mais rápido.
 
 ## Cuidados
 
-- **OpenShift é Kubernetes por baixo.** Conceitos como Pod, Deployment, Service e RBAC continuam valendo. Aprender o Kubernetes primeiro facilita entender o que a plataforma está automatizando.
-- **A fonte é material de um parceiro Red Hat.** Ela lista só vantagens e não fala de custo, licenciamento ou limitações. Antes de adotar, compare com montar a mesma pilha em um Kubernetes puro.
-- **Integração tem dois lados.** Ter build, catálogo e monitoramento prontos acelera o começo, mas também liga o time ao jeito da plataforma de fazer essas coisas.
+- **OpenShift é Kubernetes por baixo.** Pod, Deployment, Service e RBAC continuam valendo. Aprender o Kubernetes primeiro facilita entender o que a plataforma está automatizando.
+- **OpenShift é um produto pago.** A Red Hat vende o OpenShift por assinatura, com suporte incluído. A versão comunitária e gratuita é o OKD, projeto upstream do OpenShift. A fonte principal deste post é de um parceiro Red Hat e não fala de custo.
+- **Há recursos que só existem no OpenShift.** O Route, por exemplo, expõe um Service para fora do cluster e é uma alternativa própria ao Ingress do Kubernetes. Manifests que usam esses recursos não rodam do mesmo jeito em outro cluster.
 
 ## Teste seu entendimento
 
