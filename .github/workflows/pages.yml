@@ -30,6 +30,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Cache do Astro (imagens otimizadas e data store). Sem ele, todo deploy
+      # reconverte os GIFs e imagens do zero (~2min20s). Vem depois do npm ci,
+      # que apaga a node_modules. A chave muda a cada run para salvar o cache
+      # atualizado; o restore pega o mais recente pelo prefixo.
+      - name: Cache Astro
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
+          restore-keys: |
+            astro-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            astro-${{ runner.os }}-
+
       - name: Check blog images
         run: npm run images:check
 
