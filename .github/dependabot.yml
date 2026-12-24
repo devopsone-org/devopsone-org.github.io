@@ -7,6 +7,10 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    ignore:
+      # @astrojs/check ainda não aceita o TypeScript 7; remover quando aceitar
+      - dependency-name: typescript
+        versions: [">=7"]
     commit-message:
       prefix: "chore(deps)"
     groups:
