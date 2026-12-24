@@ -4,7 +4,7 @@ description: "Como funciona a sincronização de horário com NTP e por que rel�
 date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos]
-related: [redes/snmp-gerenciamento-de-redes, cloud/observabilidade-metricas-logs-traces]
+related: [redes/snmp-gerenciamento-de-redes, sre/observabilidade-metricas-logs-traces]
 fontes:
   - { titulo: "NTP.br (NIC.br)", url: "https://ntp.br/" }
   - { titulo: "chrony: documentação", url: "https://chrony-project.org/documentation.html" }

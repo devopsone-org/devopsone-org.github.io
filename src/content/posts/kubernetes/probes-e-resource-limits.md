@@ -4,7 +4,7 @@ description: "Liveness, readiness, startup probes e como requests/limits afetam 
 date: 2026-09-27
 updatedDate: 2026-12-01
 prerequisites: [kubernetes/introducao-a-pods]
-related: [kubernetes/services-e-tipos, kubernetes/horizontal-pod-autoscaler, cloud/incidentes-self-healing-e-postmortem-blameless]
+related: [kubernetes/services-e-tipos, kubernetes/horizontal-pod-autoscaler, sre/incidentes-self-healing-e-postmortem-blameless]
 fontes:
   - { titulo: "Kubernetes: Configure Liveness, Readiness and Startup Probes", url: "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/" }
   - { titulo: "Kubernetes: Resource Management for Pods and Containers", url: "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" }

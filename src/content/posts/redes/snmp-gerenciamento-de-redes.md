@@ -4,7 +4,7 @@ description: "Como um sistema central consulta e recebe alertas de centenas de d
 date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [redes/modelo-tcpip-camadas-e-protocolos]
-related: [redes/ntp-sincronizacao-de-horario, cloud/observabilidade-metricas-logs-traces]
+related: [redes/ntp-sincronizacao-de-horario, sre/observabilidade-metricas-logs-traces]
 fontes:
   - { titulo: "Net-SNMP: Tutorials", url: "http://www.net-snmp.org/wiki/index.php/Tutorials" }
   - { titulo: "Wikipedia: Simple Network Management Protocol", url: "https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol" }

@@ -4,7 +4,7 @@ description: "Threads, concorrência e os mecanismos de sincronização para evi
 date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [linux/memoria-virtual-paginacao-e-page-fault]
-related: [cloud/resiliencia-timeout-retry-circuit-breaker, kubernetes/probes-e-resource-limits]
+related: [sre/resiliencia-timeout-retry-circuit-breaker, kubernetes/probes-e-resource-limits]
 fontes:
   - { titulo: "OSTEP: Concurrency, An Introduction", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf" }
   - { titulo: "OSTEP: Common Concurrency Problems", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf" }

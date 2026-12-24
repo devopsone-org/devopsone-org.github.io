@@ -2,8 +2,8 @@
 title: "Incidentes, Self-Healing e Postmortem Blameless"
 description: "O ciclo de vida de um incidente em SRE: identificar, registrar, priorizar, responder com auto-cura e aprender com a análise de causa."
 date: 2026-10-17
-prerequisites: [cloud/sre-confiabilidade-e-toil, cloud/observabilidade-metricas-logs-traces]
-related: [cloud/sli-slo-sla-error-budget, cloud/teste-do-caos-e-testes-de-resiliencia, kubernetes/probes-e-resource-limits]
+prerequisites: [sre/sre-confiabilidade-e-toil, sre/observabilidade-metricas-logs-traces]
+related: [sre/sli-slo-sla-error-budget, sre/teste-do-caos-e-testes-de-resiliencia, kubernetes/probes-e-resource-limits]
 updatedDate: 2026-12-01
 fontes:
   - { titulo: "Google SRE Book: Postmortem Culture", url: "https://sre.google/sre-book/postmortem-culture/" }

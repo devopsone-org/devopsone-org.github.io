@@ -4,7 +4,7 @@ description: "Como reduzir o risco de cada implantação escolhendo a estratégi
 date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [ci-cd/integracao-entrega-e-implantacao-continuas]
-related: [kubernetes/deployments-e-replicasets, kubernetes/argo-concept-e-importance, cloud/sli-slo-sla-error-budget]
+related: [kubernetes/deployments-e-replicasets, kubernetes/argo-concept-e-importance, sre/sli-slo-sla-error-budget]
 fontes:
   - { titulo: "Martin Fowler: BlueGreenDeployment", url: "https://martinfowler.com/bliki/BlueGreenDeployment.html" }
   - { titulo: "Danilo Sato: CanaryRelease", url: "https://martinfowler.com/bliki/CanaryRelease.html" }

@@ -3,7 +3,7 @@ title: "Alta disponibilidade e escalabilidade em nuvem"
 description: "Diferença entre escalar vertical e horizontalmente, e como eliminar pontos únicos de falha."
 date: 2026-09-27
 updatedDate: 2026-12-02
-related: [kubernetes/horizontal-pod-autoscaler, redes/proxy-reverse-proxy-e-load-balancer, cloud/fundamentos-aws-nuvem-custos-e-seguranca, cloud/sli-slo-sla-error-budget]
+related: [kubernetes/horizontal-pod-autoscaler, redes/proxy-reverse-proxy-e-load-balancer, cloud/fundamentos-aws-nuvem-custos-e-seguranca, sre/sli-slo-sla-error-budget]
 fontes:
   - { titulo: "AWS Well-Architected: Pilar de confiabilidade", url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html" }
   - { titulo: "Red Hat: O que é alta disponibilidade?", url: "https://www.redhat.com/pt-br/topics/linux/what-is-high-availability" }

@@ -10,6 +10,8 @@ export function url(path: string): string {
 
 const CATEGORY_NAMES: Record<string, string> = {
   'ci-cd': 'CI/CD',
+  devops: 'DevOps',
+  sre: 'SRE',
 };
 
 export function getCategorySlug(post: Post): string {

@@ -29,6 +29,7 @@ for (const file of await walk(dist)) {
   const rel = path.relative(dist, file);
   if (rel === '404.html') continue;
   const html = await readFile(file, 'utf8');
+  if (html.includes('http-equiv="refresh"')) continue; // página de redirecionamento
   pages++;
   for (const p of ['og:title', 'og:description', 'og:image', 'og:url', 'og:type']) {
     if (!meta(html, p)) errors.push(`${rel}: falta ${p}`);

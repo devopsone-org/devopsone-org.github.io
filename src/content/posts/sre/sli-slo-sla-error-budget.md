@@ -3,8 +3,8 @@ title: "SLI, SLO, SLA e Error Budget: medindo confiabilidade"
 description: "Como transformar 'o sistema está bom' em números concretos que orientam decisões de engenharia."
 date: 2026-09-27
 updatedDate: 2026-12-02
-prerequisites: [cloud/sre-confiabilidade-e-toil]
-related: [cloud/observabilidade-metricas-logs-traces, cloud/incidentes-self-healing-e-postmortem-blameless]
+prerequisites: [sre/sre-confiabilidade-e-toil]
+related: [sre/observabilidade-metricas-logs-traces, sre/incidentes-self-healing-e-postmortem-blameless]
 fontes:
   - { titulo: "Google SRE Book: Service Level Objectives", url: "https://sre.google/sre-book/service-level-objectives/" }
   - { titulo: "Google SRE Workbook: Alerting on SLOs", url: "https://sre.google/workbook/alerting-on-slos/" }

@@ -3,7 +3,7 @@ title: "Observabilidade: métricas, logs e traces"
 description: "A diferença entre monitoramento e observabilidade e como métricas, logs e traces se complementam."
 date: 2026-09-27
 updatedDate: 2026-12-02
-related: [cloud/sli-slo-sla-error-budget, cloud/incidentes-self-healing-e-postmortem-blameless, redes/snmp-gerenciamento-de-redes]
+related: [sre/sli-slo-sla-error-budget, sre/incidentes-self-healing-e-postmortem-blameless, redes/snmp-gerenciamento-de-redes]
 fontes:
   - { titulo: "OpenTelemetry: Observability primer", url: "https://opentelemetry.io/docs/concepts/observability-primer/" }
   - { titulo: "Prometheus: Metric and label naming", url: "https://prometheus.io/docs/practices/naming/" }

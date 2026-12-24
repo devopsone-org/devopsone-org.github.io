@@ -43,8 +43,8 @@ draft: false      # opcional, esconde a página quando true
 - **Pré-requisitos e relacionados** (frontmatter, ids `categoria/slug`; o build falha se o id não existir):
 
   ```yaml
-  prerequisites: [cloud/sre-confiabilidade-e-toil]
-  related: [cloud/sli-slo-sla-error-budget]
+  prerequisites: [sre/sre-confiabilidade-e-toil]
+  related: [sre/sli-slo-sla-error-budget]
   ```
 
 - **Wikilinks** no corpo, como no Obsidian: `[[slug]]`, `[[categoria/slug]]` ou `[[slug|texto]]`.

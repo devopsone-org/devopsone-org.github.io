@@ -3,8 +3,8 @@ title: "Teste do Caos e Testes de Resiliência"
 description: "Teste de carga e teste do caos: como descobrir o limite e o comportamento da aplicação antes que o cliente descubra."
 date: 2026-10-17
 updatedDate: 2026-12-02
-prerequisites: [cloud/sre-confiabilidade-e-toil]
-related: [cloud/incidentes-self-healing-e-postmortem-blameless, cloud/resiliencia-timeout-retry-circuit-breaker, kubernetes/probes-e-resource-limits]
+prerequisites: [sre/sre-confiabilidade-e-toil]
+related: [sre/incidentes-self-healing-e-postmortem-blameless, sre/resiliencia-timeout-retry-circuit-breaker, kubernetes/probes-e-resource-limits]
 fontes:
   - { titulo: "Principles of Chaos Engineering", url: "https://principlesofchaos.org/" }
   - { titulo: "Netflix TechBlog (Medium): The Netflix Simian Army", url: "https://netflixtechblog.com/the-netflix-simian-army-16e57fbab116" }

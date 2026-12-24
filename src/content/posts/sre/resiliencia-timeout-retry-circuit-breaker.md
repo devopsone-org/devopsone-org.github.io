@@ -3,7 +3,7 @@ title: "Resiliência: Timeout, Retry, Circuit Breaker e Bulkhead"
 description: "Padrões de timeout, retry, circuit breaker e bulkhead para que a falha de um serviço não derrube o sistema inteiro."
 date: 2026-09-27
 updatedDate: 2026-12-02
-related: [cloud/teste-do-caos-e-testes-de-resiliencia, kubernetes/probes-e-resource-limits, cloud/observabilidade-metricas-logs-traces]
+related: [sre/teste-do-caos-e-testes-de-resiliencia, kubernetes/probes-e-resource-limits, sre/observabilidade-metricas-logs-traces]
 fontes:
   - { titulo: "Martin Fowler: CircuitBreaker", url: "https://martinfowler.com/bliki/CircuitBreaker.html" }
   - { titulo: "Amazon Builders' Library: Timeouts, retries, and backoff with jitter", url: "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" }

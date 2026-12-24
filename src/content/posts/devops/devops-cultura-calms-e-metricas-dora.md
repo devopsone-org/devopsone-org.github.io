@@ -3,7 +3,7 @@ title: "DevOps: cultura, automação e as métricas DORA"
 description: "O que é DevOps, o modelo CALMS e as quatro métricas DORA para medir entrega."
 date: 2026-09-27
 updatedDate: 2026-12-02
-related: [cloud/sre-confiabilidade-e-toil, ci-cd/integracao-entrega-e-implantacao-continuas, cloud/incidentes-self-healing-e-postmortem-blameless]
+related: [sre/sre-confiabilidade-e-toil, ci-cd/integracao-entrega-e-implantacao-continuas, sre/incidentes-self-healing-e-postmortem-blameless]
 fontes:
   - { titulo: "DORA: as métricas de entrega de software", url: "https://dora.dev/guides/dora-metrics-four-keys/" }
   - { titulo: "Atlassian: O que é DevOps?", url: "https://www.atlassian.com/br/devops" }

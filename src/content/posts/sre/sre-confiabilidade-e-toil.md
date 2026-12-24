@@ -3,8 +3,8 @@ title: "SRE: Engenharia de Confiabilidade de Sites"
 description: "Como o SRE aplica engenharia de software aos problemas de operação, e por que reduzir toil é o objetivo central."
 date: 2026-09-27
 updatedDate: 2026-12-02
-prerequisites: [cloud/devops-cultura-calms-e-metricas-dora]
-related: [cloud/sli-slo-sla-error-budget, cloud/observabilidade-metricas-logs-traces, cloud/incidentes-self-healing-e-postmortem-blameless]
+prerequisites: [devops/devops-cultura-calms-e-metricas-dora]
+related: [sre/sli-slo-sla-error-budget, sre/observabilidade-metricas-logs-traces, sre/incidentes-self-healing-e-postmortem-blameless]
 fontes:
   - { titulo: "Google SRE Book: Eliminating Toil", url: "https://sre.google/sre-book/eliminating-toil/" }
   - { titulo: "Google SRE Book: Introduction", url: "https://sre.google/sre-book/introduction/" }

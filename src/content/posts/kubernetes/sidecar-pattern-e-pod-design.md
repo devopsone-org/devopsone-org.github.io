@@ -4,7 +4,7 @@ description: "Quando faz sentido colocar mais de um container no mesmo Pod, e o 
 date: 2026-09-27
 updatedDate: 2026-12-02
 prerequisites: [kubernetes/introducao-a-pods]
-related: [cloud/observabilidade-metricas-logs-traces, kubernetes/probes-e-resource-limits]
+related: [sre/observabilidade-metricas-logs-traces, kubernetes/probes-e-resource-limits]
 fontes:
   - { titulo: "Kubernetes Blog: Patterns for Composite Containers", url: "https://kubernetes.io/blog/2015/06/the-distributed-system-toolkit-patterns/" }
   - { titulo: "Kubernetes: Sidecar Containers", url: "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/" }

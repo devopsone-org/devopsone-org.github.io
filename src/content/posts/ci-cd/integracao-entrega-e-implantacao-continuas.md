@@ -3,7 +3,7 @@ title: "CI/CD: Integração, Entrega e Implantação Contínuas"
 description: "A diferença entre CI, Continuous Delivery e Continuous Deployment e até onde cada um automatiza o pipeline."
 date: 2026-09-27
 updatedDate: 2026-12-02
-related: [cloud/devops-cultura-calms-e-metricas-dora, cloud/cicd-estrategias-blue-green-canary-rolling, ci-cd/gitflow-trunk-based-e-versionamento-semantico, ci-cd/sonarqube-qualidade-de-codigo-no-pipeline]
+related: [devops/devops-cultura-calms-e-metricas-dora, cloud/cicd-estrategias-blue-green-canary-rolling, ci-cd/gitflow-trunk-based-e-versionamento-semantico, ci-cd/sonarqube-qualidade-de-codigo-no-pipeline]
 fontes:
   - { titulo: "Martin Fowler: Continuous Integration", url: "https://martinfowler.com/articles/continuousIntegration.html" }
   - { titulo: "Red Hat: O que é CI/CD?", url: "https://www.redhat.com/pt-br/topics/devops/what-is-ci-cd" }
